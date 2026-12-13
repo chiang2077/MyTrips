@@ -80,6 +80,7 @@
             <p class="day-date">2 月 9 日，週二</p>
             <h3 id="d1-title">落地、補眠、市區散步</h3>
             <p class="day-gist">凌晨出門，所以白天只排走路就到的地方。下午入住後先睡，晚上吃鮪魚。</p>
+            <a class="day-maplink" href="#map" data-map-day="1">在地圖上看這一天</a>
           </header>
           <ol class="stops">
             <li class="stop">
@@ -130,6 +131,7 @@
             <p class="day-date">2 月 10 日，週三</p>
             <h3 id="d2-title">西表、由布、竹富三島一日團</h3>
             <p class="day-gist">交給旅行社帶：紅樹林遊船、水牛車渡海、紅瓦聚落一次走完，不用自己轉船。</p>
+            <a class="day-maplink" href="#map" data-map-day="2">在地圖上看這一天</a>
           </header>
           <ol class="stops">
             <li class="stop">
@@ -163,6 +165,7 @@
             <p class="day-date">2 月 11 日，週四（日本建國紀念日）</p>
             <h3 id="d3-title">包車環島，傍晚入住洲際</h3>
             <p class="day-gist">日本放假，公車班次少又擠，包一台計程車 5–6 小時。行李放後車廂，玩完直接送到下一間飯店。</p>
+            <a class="day-maplink" href="#map" data-map-day="3">在地圖上看這一天</a>
           </header>
           <ol class="stops">
             <li class="stop">
@@ -217,6 +220,7 @@
             <p class="day-date">2 月 12 日，週五</p>
             <h3 id="d4-title">度假村慢活，晚上吃石垣牛</h3>
             <p class="day-gist">整天沒有行程。若 2/10 的船停開，今天改去三島一日團。</p>
+            <a class="day-maplink" href="#map" data-map-day="4">在地圖上看這一天</a>
           </header>
           <ol class="stops">
             <li class="stop">
@@ -247,6 +251,7 @@
             <p class="day-date">2 月 13 日，週六</p>
             <h3 id="d5-title">早班機回台</h3>
             <p class="day-gist">洲際到機場只要 15 分鐘，這是選它的原因之一。</p>
+            <a class="day-maplink" href="#map" data-map-day="5">在地圖上看這一天</a>
           </header>
           <ol class="stops">
             <li class="stop">
@@ -284,7 +289,7 @@
           <div id="leaflet" class="map-canvas" role="region" aria-label="石垣島路線地圖"></div>
           <ol id="map-list" class="map-list" aria-label="地圖上的地點"></ol>
         </div>
-        <p class="map-fallback" hidden>地圖載入失敗，右側清單的每個地點都可以直接在 Google 地圖開啟。</p>
+        <p class="map-fallback" hidden>地圖載入失敗，清單裡的每個地點都可以直接在 Google 地圖開啟。</p>
       </div>
     </section>
 
@@ -297,18 +302,20 @@
         </div>
 
         <div class="stay-grid">
-          <section class="stay-block" aria-labelledby="fly-title">
+          <section class="stay-block stay-fly" aria-labelledby="fly-title">
             <h3 id="fly-title">台灣虎航直飛</h3>
             <table class="fly">
               <caption class="sr">去回程航班時刻</caption>
               <thead><tr><th scope="col">航班</th><th scope="col">日期</th><th scope="col">起飛</th><th scope="col">抵達</th></tr></thead>
               <tbody>
-                <tr><th scope="row">IT736</th><td>2/9 週二</td><td>06:35 桃園第一航廈</td><td>08:35 新石垣</td></tr>
-                <tr><th scope="row">IT737</th><td>2/13 週六</td><td>09:25 新石垣</td><td>09:35 桃園第一航廈</td></tr>
+                <tr><th scope="row">IT736</th><td class="nw">2/9 週二</td><td><b>06:35</b><small>桃園第一航廈</small></td><td><b>08:35</b><small>新石垣機場</small></td></tr>
+                <tr><th scope="row">IT737</th><td class="nw">2/13 週六</td><td><b>09:25</b><small>新石垣機場</small></td><td><b>09:35</b><small>桃園第一航廈</small></td></tr>
               </tbody>
             </table>
+            <div class="fly-notes">
             <p>冬季班表（2026/10/25–2027/3/27）每週二、三、五、六飛，去回兩天都有班機。這條線只有虎航直飛，華航 2026 年已停飛。</p>
             <p class="closed">虎航官網還沒公布冬季時刻表，訂票時再確認 IT737 是 09:25 還是 10:45 起飛。</p>
+            </div>
           </section>
 
           <section class="stay-block" aria-labelledby="h1-title">

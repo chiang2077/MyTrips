@@ -126,6 +126,11 @@
   });
   filterBtns.forEach((b) => b.addEventListener('click', () => selectDay(b.dataset.day)));
 
+  // 每日行程的「在地圖上看這一天」：先切到那一天，再交給錨點捲到地圖
+  document.querySelectorAll('[data-map-day]').forEach((a) => {
+    a.addEventListener('click', () => selectDay(a.dataset.mapDay));
+  });
+
   /* ---------------- 預算 ---------------- */
   // 住宿為 2026-12-13 jalan／樂天實查；機票為先前 Trip.com 查價；其餘為估算（est: true）
   const FLIGHT_NTD = { bare: 17074, shared: 19676, each: 22278 };
