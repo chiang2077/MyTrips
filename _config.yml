@@ -1,0 +1,6 @@
+# GitHub Pages 發布設定。列在這裡的資料夾留在 repo，但不會放上網站（2026-12-14 使用者裁示）。
+# 要恢復某一頁，把那一行刪掉即可。
+exclude:
+  - 2026Niigata
+  - 2026fukuoka
+  - 2026singapore
