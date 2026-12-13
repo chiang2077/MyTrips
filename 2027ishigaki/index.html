@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script defer src="app.js"></script>
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <a class="skip" href="#days">跳到每日行程</a>
@@ -36,34 +37,32 @@
   <main id="top">
     <!-- 封面 -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="hero-date"><time datetime="2027-02-09">2027 年 2 月 9 日</time>到 <time datetime="2027-02-13">13 日</time>，夫妻兩人，全程不開車</p>
-          <h1 id="hero-title">石垣島<br><em>慢慢來</em></h1>
-          <p class="hero-lead">早班機落地先補眠，第二天跳三座島，第三天包車繞北半島，最後兩晚住進海灣邊的度假村。</p>
-          <dl class="hero-facts">
-            <div><dt>去程</dt><dd>虎航 IT736，06:35 桃園起飛，08:35 抵達石垣</dd></div>
-            <div><dt>回程</dt><dd>虎航 IT737，09:25 石垣起飛，09:35 回到桃園</dd></div>
-            <div><dt>住宿</dt><dd>貝賽爾飯店 2 晚，全日空洲際海灣翼 2 晚</dd></div>
-            <div><dt>雙人預估</dt><dd><span data-total-hero>計算中</span></dd></div>
-          </dl>
-        </div>
-        <figure class="hero-photo">
-          <div class="frame">
-            <img src="images/hero.webp" width="1200" height="1500" alt="川平灣的淺灘，近岸是透明的碧綠色、往外轉成深藍，水面停著一艘白色遊船，左側有長滿樹的礁岩，對岸是綠色小島、樹林與遠方山稜，天上有積雲" fetchpriority="high">
-            <div class="minsa-weave" aria-hidden="true"><span class="m5"></span><span class="m4"></span><span class="m5"></span></div>
-          </div>
-          <figcaption>川平灣</figcaption>
-        </figure>
+      <img class="hero-bg" src="images/hero.webp" width="1200" height="1500" alt="川平灣的淺灘，近岸是透明的碧綠色、往外轉成深藍，水面停著一艘白色遊船，對岸是綠色小島與遠方山稜" fetchpriority="high">
+      <div class="wrap hero-inner">
+        <svg class="postmark" viewBox="0 0 160 120" aria-hidden="true">
+          <defs><path id="pm-ring" d="M100,60 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
+          <g fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="100" cy="60" r="52"/><circle cx="100" cy="60" r="32"/>
+            <path d="M2 38 q10 -7 20 0 t20 0 t20 0 M2 52 q10 -7 20 0 t20 0 t20 0 M2 66 q10 -7 20 0 t20 0 t20 0 M2 80 q10 -7 20 0 t20 0 t20 0"/>
+          </g>
+          <text font-size="10" letter-spacing="2.6" fill="currentColor"><textPath href="#pm-ring">ISHIGAKI · YAEYAMA · OKINAWA ·</textPath></text>
+          <text x="100" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">2027</text>
+          <text x="100" y="73" text-anchor="middle" font-size="9.5" letter-spacing="1" fill="currentColor">02.09–02.13</text>
+        </svg>
+        <h1 id="hero-title">石垣島<br><em>慢慢來</em></h1>
+        <p class="hero-lead">早班機落地先補眠，第二天跳三座島，第三天包車繞北半島，最後兩晚住進海灣邊的度假村。</p>
+        <p class="hero-credit">川平灣</p>
       </div>
-      <ol class="week wrap" aria-label="五天概覽">
-        <li><a href="#d1"><b>2/9 週二</b>落地補眠、市區散步</a></li>
-        <li><a href="#d2"><b>2/10 週三</b>西表、由布、竹富三島</a></li>
-        <li><a href="#d3"><b>2/11 週四</b>包車環島，入住洲際</a></li>
-        <li><a href="#d4"><b>2/12 週五</b>度假村慢活、石垣牛</a></li>
-        <li><a href="#d5"><b>2/13 週六</b>早班機回台</a></li>
-      </ol>
     </section>
+
+    <div class="wrap">
+      <dl class="facts" aria-label="行程重點">
+        <div><dt>去程</dt><dd><b>IT736</b> 06:35 桃園 → 08:35 石垣</dd></div>
+        <div><dt>回程</dt><dd><b>IT737</b> 09:25 石垣 → 09:35 桃園</dd></div>
+        <div><dt>住宿</dt><dd>貝賽爾 2 晚＋洲際海灣翼 2 晚</dd></div>
+        <div class="facts-total"><dt>雙人預估</dt><dd><span data-total-hero>計算中</span></dd></div>
+      </dl>
+    </div>
 
     <!-- 每日行程 -->
     <section id="days" class="section" aria-labelledby="days-title">
@@ -71,198 +70,269 @@
         <div class="section-head">
           <h2 id="days-title">每日行程</h2>
         </div>
+        <div class="tickets" role="tablist" aria-label="選擇日期">
+          <button type="button" role="tab" id="tab-d1" aria-controls="d1" aria-selected="true" data-tab="1" style="--day: var(--d1)"><span class="t-no">DAY 01</span><span class="t-date">2/9 <span class="t-wd">週二</span></span><span class="t-what">落地補眠</span></button>
+          <button type="button" role="tab" id="tab-d2" aria-controls="d2" aria-selected="false" data-tab="2" style="--day: var(--d2)"><span class="t-no">DAY 02</span><span class="t-date">2/10 <span class="t-wd">週三</span></span><span class="t-what">三島一日團</span></button>
+          <button type="button" role="tab" id="tab-d3" aria-controls="d3" aria-selected="false" data-tab="3" style="--day: var(--d3)"><span class="t-no">DAY 03</span><span class="t-date">2/11 <span class="t-wd">週四</span></span><span class="t-what">包車環島</span></button>
+          <button type="button" role="tab" id="tab-d4" aria-controls="d4" aria-selected="false" data-tab="4" style="--day: var(--d4)"><span class="t-no">DAY 04</span><span class="t-date">2/12 <span class="t-wd">週五</span></span><span class="t-what">度假村慢活</span></button>
+          <button type="button" role="tab" id="tab-d5" aria-controls="d5" aria-selected="false" data-tab="5" style="--day: var(--d5)"><span class="t-no">DAY 05</span><span class="t-date">2/13 <span class="t-wd">週六</span></span><span class="t-what">早班機回台</span></button>
+        </div>
 
         <article class="day" id="d1" style="--day: var(--d1)" aria-labelledby="d1-title">
-          <header class="day-head">
-            <figure class="day-photo"><img src="images/d1.webp" width="960" height="600" alt="石垣市區的尤格雷那商店街，有頂棚的拱廊兩側是土產店，掛著紅色看板" loading="lazy"><figcaption>尤格雷那商店街</figcaption></figure>
-            <div class="day-weave" aria-hidden="true"><i></i></div>
-            <p class="day-date">2 月 9 日，週二</p>
-            <h3 id="d1-title">落地、補眠、市區散步</h3>
-            <p class="day-gist">凌晨出門，所以白天只排走路就到的地方。下午入住後先睡，晚上吃鮪魚。</p>
-            <a class="day-maplink" href="#map" data-map-day="1">在地圖上看這一天</a>
-          </header>
-          <ol class="stops">
-            <li class="stop">
-              <time>03:30</time>
-              <div><h4>起床，04:00 搭計程車去桃園機場第一航廈</h4>
-              <p>2/9 是春節補假出國高峰，04:45 前到櫃台比較保險。</p></div>
-            </li>
-            <li class="stop key">
-              <time>06:35</time>
-              <div><h4>虎航 IT736 飛石垣</h4>
-              <p>08:35 抵達新石垣機場，飛行約 1 小時（石垣比台灣快 1 小時）。</p></div>
-            </li>
-            <li class="ride">機場 → 貝賽爾飯店：計程車 14.9 公里，約 28 分</li>
-            <li class="stop">
-              <time>09:30</time>
-              <div><h4>貝賽爾飯店石垣島寄放行李</h4>
-              <p>入住時間是 14:00，先寄放行李再出門。</p>
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%99%E3%83%83%E3%82%BB%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB%E7%9F%B3%E5%9E%A3%E5%B3%B6">地圖</a></div>
-            </li>
-            <li class="stop">
-              <time>10:00</time>
-              <div><h4>石垣市公設市場、尤格雷那商店街</h4>
-              <p>市場週二營業 9:00–20:00，二樓有用餐區可以吃早午餐。順便先看好伴手禮，最後一天再買。</p>
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9F%B3%E5%9E%A3%E5%B8%82%E5%85%AC%E8%A8%AD%E5%B8%82%E5%A0%B4">地圖</a></div>
-            </li>
-            <li class="stop">
-              <time>14:00</time>
-              <div><h4>入住，補眠到傍晚</h4></div>
-            </li>
-            <li class="ride">飯店 → 餐廳：步行 726 公尺，約 10 分</li>
-            <li class="stop key">
-              <time>18:30</time>
-              <div><h4>晚餐：鮪魚居酒屋（ひとし 本店）</h4>
-              <p>16:30–22:00，店小，要先訂位。</p>
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%82%B0%E3%83%AD%E5%B0%82%E9%96%80%E5%B1%85%E9%85%92%E5%B1%8B%E3%81%B2%E3%81%A8%E3%81%97+%E6%9C%AC%E5%BA%97">地圖</a></div>
-            </li>
-          </ol>
-          <aside class="note">
-            <h4>想一落地就進房間？</h4>
-            <p>多訂 2/8 那一晚（約 ¥17,146），09:30 到飯店就能直接進房睡覺。</p>
-          </aside>
+          <figure class="day-photo">
+            <img src="images/d1.webp" width="960" height="600" alt="石垣市區的尤格雷那商店街，有頂棚的拱廊兩側是土產店，掛著紅色看板" loading="lazy">
+            <span class="day-no" aria-hidden="true">01</span>
+            <figcaption>尤格雷那商店街</figcaption>
+          </figure>
+          <div class="day-body">
+            <header class="day-head">
+              <p class="day-date">2 月 9 日，週二</p>
+              <h3 id="d1-title">落地、補眠、市區散步</h3>
+              <p class="day-gist">凌晨出門，所以白天只排走路就到的地方。下午入住後先睡，晚上吃鮪魚。</p>
+              <div class="tonight">
+                <p class="tonight-label">今晚住這裡</p>
+                <p class="tonight-name">貝賽爾飯店石垣島</p>
+                <p class="tonight-sub">市區・走路到港口與商店街</p>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%99%E3%83%83%E3%82%BB%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB%E7%9F%B3%E5%9E%A3%E5%B3%B6">地圖</a>
+              </div>
+              <a class="day-maplink" href="#map" data-map-day="1">在地圖上看這一天</a>
+            </header>
+            <div class="day-main">
+            <ol class="stops">
+              <li class="stop">
+                <time>03:30</time>
+                <div><h4>起床，04:00 搭計程車去桃園機場第一航廈 <span class="tag tag-book">要預約</span></h4>
+                <p>2/9 是春節補假出國高峰，04:45 前到櫃台比較保險。</p></div>
+              </li>
+              <li class="stop key">
+                <time>06:35</time>
+                <div><h4>虎航 IT736 飛石垣 <span class="tag tag-book">要訂票</span></h4>
+                <p>08:35 抵達新石垣機場，飛行約 1 小時（石垣比台灣快 1 小時）。</p></div>
+              </li>
+              <li class="ride">機場 → 貝賽爾飯店：計程車 14.9 公里，約 28 分</li>
+              <li class="stop">
+                <time>09:30</time>
+                <div><h4>貝賽爾飯店石垣島寄放行李</h4>
+                <p>入住時間是 14:00，先寄放行李再出門。</p>
+                <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%99%E3%83%83%E3%82%BB%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB%E7%9F%B3%E5%9E%A3%E5%B3%B6">地圖</a></div>
+              </li>
+              <li class="stop">
+                <time>10:00</time>
+                <div><h4>石垣市公設市場、尤格雷那商店街</h4>
+                <p>市場週二營業 9:00–20:00，二樓有用餐區可以吃早午餐。順便先看好伴手禮，最後一天再買。</p>
+                <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9F%B3%E5%9E%A3%E5%B8%82%E5%85%AC%E8%A8%AD%E5%B8%82%E5%A0%B4">地圖</a></div>
+              </li>
+              <li class="stop">
+                <time>14:00</time>
+                <div><h4>入住，補眠到傍晚</h4></div>
+              </li>
+              <li class="ride">飯店 → 餐廳：步行 726 公尺，約 10 分</li>
+              <li class="stop key">
+                <time>18:30</time>
+                <div><h4>晚餐：鮪魚居酒屋（ひとし 本店） <span class="tag tag-book">要訂位</span></h4>
+                <p>16:30–22:00，店小，要先訂位。</p>
+                <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%82%B0%E3%83%AD%E5%B0%82%E9%96%80%E5%B1%85%E9%85%92%E5%B1%8B%E3%81%B2%E3%81%A8%E3%81%97+%E6%9C%AC%E5%BA%97">地圖</a></div>
+              </li>
+            </ol>
+            <aside class="note">
+              <h4>想一落地就進房間？</h4>
+              <p>多訂 2/8 那一晚（約 ¥17,146），09:30 到飯店就能直接進房睡覺。</p>
+            </aside>
+            </div>
+          </div>
         </article>
-
         <article class="day" id="d2" style="--day: var(--d2)" aria-labelledby="d2-title">
-          <header class="day-head">
-            <figure class="day-photo"><img src="images/d2.webp" width="960" height="600" alt="由布島的水牛車一輛接一輛走過淺灘，背景是西表島的山" loading="lazy"><figcaption>由布島水牛車</figcaption></figure>
-            <div class="day-weave" aria-hidden="true"><i></i><i></i></div>
-            <p class="day-date">2 月 10 日，週三</p>
-            <h3 id="d2-title">西表、由布、竹富三島一日團</h3>
-            <p class="day-gist">交給旅行社帶，不用自己轉船。</p>
-            <a class="day-maplink" href="#map" data-map-day="2">在地圖上看這一天</a>
-          </header>
-          <ol class="stops">
-            <li class="stop">
-              <time>07:30</time>
-              <div><h4>飯店早餐</h4></div>
-            </li>
-            <li class="ride">飯店 → 離島碼頭：步行 1.4 公里約 19 分，帶著背包建議坐計程車</li>
-            <li class="stop key">
-              <time>08:30</time>
-              <div><h4>三島一日團（八重山觀光或安榮觀光）</h4>
-              <p>西表島仲間川紅樹林遊船、坐水牛車過淺灘到由布島、竹富島紅瓦聚落，傍晚回到石垣港。集合時間依旅行社而定。</p>
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9F%B3%E5%9E%A3%E6%B8%AF%E9%9B%A2%E5%B3%B6%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB">集合地點：石垣港離島碼頭</a></div>
-            </li>
-            <li class="ride">飯店 → 石垣屋：計程車 3.7 公里，約 11 分</li>
-            <li class="stop key">
-              <time>19:00</time>
-              <div><h4>晚餐：石垣牛燒肉 石垣屋</h4>
-              <p>17:00–21:30（週二公休），每人 ¥10,000 起，有包廂，要先訂位。</p>
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9F%B3%E5%9E%A3%E7%89%9B+%E7%84%BC%E8%82%89+%E7%9F%B3%E5%9E%A3%E5%B1%8B">地圖</a></div>
-            </li>
-          </ol>
-          <aside class="note warn">
-            <h4>船停航怎麼辦</h4>
-            <p>2 月吹東北季風，往西表島大原港的航線比較容易停開。報名時先確認能不能改期；停航就跟 2/12 對調，那天本來就是空檔。</p>
-          </aside>
+          <figure class="day-photo">
+            <img src="images/d2.webp" width="960" height="600" alt="由布島的水牛車一輛接一輛走過淺灘，背景是西表島的山" loading="lazy">
+            <span class="day-no" aria-hidden="true">02</span>
+            <figcaption>由布島水牛車</figcaption>
+          </figure>
+          <div class="day-body">
+            <header class="day-head">
+              <p class="day-date">2 月 10 日，週三</p>
+              <h3 id="d2-title">西表、由布、竹富三島一日團</h3>
+              <p class="day-gist">交給旅行社帶，不用自己轉船。</p>
+              <div class="tonight">
+                <p class="tonight-label">今晚住這裡</p>
+                <p class="tonight-name">貝賽爾飯店石垣島</p>
+                <p class="tonight-sub">市區・走路到港口與商店街</p>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%99%E3%83%83%E3%82%BB%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB%E7%9F%B3%E5%9E%A3%E5%B3%B6">地圖</a>
+              </div>
+              <a class="day-maplink" href="#map" data-map-day="2">在地圖上看這一天</a>
+            </header>
+            <div class="day-main">
+            <ol class="stops">
+              <li class="stop">
+                <time>07:30</time>
+                <div><h4>飯店早餐</h4></div>
+              </li>
+              <li class="ride">飯店 → 離島碼頭：步行 1.4 公里約 19 分，帶著背包建議坐計程車</li>
+              <li class="stop key">
+                <time>08:30</time>
+                <div><h4>三島一日團（八重山觀光或安榮觀光） <span class="tag tag-book">要報名</span></h4>
+                <p>西表島仲間川紅樹林遊船、坐水牛車過淺灘到由布島、竹富島紅瓦聚落，傍晚回到石垣港。集合時間依旅行社而定。</p>
+                <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9F%B3%E5%9E%A3%E6%B8%AF%E9%9B%A2%E5%B3%B6%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB">集合地點：石垣港離島碼頭</a></div>
+              </li>
+              <li class="ride">飯店 → 石垣屋：計程車 3.7 公里，約 11 分</li>
+              <li class="stop key">
+                <time>19:00</time>
+                <div><h4>晚餐：石垣牛燒肉 石垣屋 <span class="tag tag-book">要訂位</span></h4>
+                <p>17:00–21:30（週二公休），每人 ¥10,000 起，有包廂，要先訂位。</p>
+                <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9F%B3%E5%9E%A3%E7%89%9B+%E7%84%BC%E8%82%89+%E7%9F%B3%E5%9E%A3%E5%B1%8B">地圖</a></div>
+              </li>
+            </ol>
+            <aside class="note warn">
+              <h4>船停航怎麼辦</h4>
+              <p>2 月吹東北季風，往西表島大原港的航線比較容易停開。報名時先確認能不能改期；停航就跟 2/12 對調，那天本來就是空檔。</p>
+            </aside>
+            </div>
+          </div>
         </article>
-
         <article class="day" id="d3" style="--day: var(--d3)" aria-labelledby="d3-title">
-          <header class="day-head">
-            <figure class="day-photo"><img src="images/d3.webp" width="960" height="600" alt="玉取崎展望台的紅瓦亭子，前面是木頭圍欄與草坡，藍天白雲" loading="lazy"><figcaption>玉取崎展望台</figcaption></figure>
-            <div class="day-weave" aria-hidden="true"><i></i><i></i><i></i></div>
-            <p class="day-date">2 月 11 日，週四（日本建國紀念日）</p>
-            <h3 id="d3-title">包車環島，傍晚入住洲際</h3>
-            <p class="day-gist">日本放假，公車班次少又擠，包一台計程車 5–6 小時。行李放後車廂，玩完直接送到下一間飯店。</p>
-            <a class="day-maplink" href="#map" data-map-day="3">在地圖上看這一天</a>
-          </header>
-          <ol class="stops">
-            <li class="stop">
-              <time>09:30</time>
-              <div><h4>退房，包車出發</h4></div>
-            </li>
-            <li class="ride">貝賽爾 → 玉取崎：25.8 公里，約 36 分</li>
-            <li class="stop">
-              <time>10:10</time>
-              <div><h4>玉取崎展望台</h4>
-              <p>同時看得到太平洋和東海。</p>
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8E%89%E5%8F%96%E5%B4%8E%E5%B1%95%E6%9C%9B%E5%8F%B0">地圖</a></div>
-            </li>
-            <li class="ride">玉取崎 → 川平灣：23.6 公里，約 32 分</li>
-            <li class="stop key">
-              <time>11:15</time>
-              <div><h4>川平灣，搭玻璃底船</h4>
-              <p>一趟約 30 分鐘，每 15 分鐘一班，現場買票。不用下水就看得到珊瑚。</p>
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B7%9D%E5%B9%B3%E5%85%AC%E5%9C%92+%E3%82%B0%E3%83%A9%E3%82%B9%E3%83%9C%E3%83%BC%E3%83%88">地圖</a></div>
-            </li>
-            <li class="stop">
-              <time>12:15</time>
-              <div><h4>午餐：川平食堂（KABIRA ごはん屋）</h4>
-              <p>川平公園旁，11:30–14:30（週二、週三公休）。</p>
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=KABIRA+%E3%81%94%E3%81%AF%E3%82%93%E5%B1%8B">地圖</a></div>
-            </li>
-            <li class="ride">川平灣 → 八重山民俗村：9.3 公里，約 13 分</li>
-            <li class="stop">
-              <time>13:45</time>
-              <div><h4>石垣八重山民俗村（石垣やいま村）</h4>
-              <p>紅瓦古民家、紅樹林步道和松鼠猴，9:00–17:30 營業。</p>
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9F%B3%E5%9E%A3%E3%82%84%E3%81%84%E3%81%BE%E6%9D%91">地圖</a></div>
-            </li>
-            <li class="ride">民俗村 → 洲際：12.7 公里，約 20 分</li>
-            <li class="stop key">
-              <time>15:30</time>
-              <div><h4>入住全日空洲際度假村海灣翼</h4>
-              <p>晚餐在館內吃。晴天到海灘看獵戶座和老人星（南十字星 2 月晚上看不到）。</p>
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=ANA%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%B3%E3%83%B3%E3%83%81%E3%83%8D%E3%83%B3%E3%82%BF%E3%83%AB%E7%9F%B3%E5%9E%A3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88">地圖</a></div>
-            </li>
-          </ol>
+          <figure class="day-photo">
+            <img src="images/d3.webp" width="960" height="600" alt="玉取崎展望台的紅瓦亭子，前面是木頭圍欄與草坡，藍天白雲" loading="lazy">
+            <span class="day-no" aria-hidden="true">03</span>
+            <figcaption>玉取崎展望台</figcaption>
+          </figure>
+          <div class="day-body">
+            <header class="day-head">
+              <p class="day-date">2 月 11 日，週四（日本建國紀念日）</p>
+              <h3 id="d3-title">包車環島，傍晚入住洲際</h3>
+              <p class="day-gist">日本放假，公車班次少又擠，包一台計程車 5–6 小時。行李放後車廂，玩完直接送到下一間飯店。</p>
+              <div class="tonight">
+                <p class="tonight-label">今晚住這裡</p>
+                <p class="tonight-name">全日空洲際度假村海灣翼</p>
+                <p class="tonight-sub">真榮里海灘前・到機場 15 分</p>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=ANA%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%B3%E3%83%B3%E3%83%81%E3%83%8D%E3%83%B3%E3%82%BF%E3%83%AB%E7%9F%B3%E5%9E%A3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88">地圖</a>
+              </div>
+              <a class="day-maplink" href="#map" data-map-day="3">在地圖上看這一天</a>
+            </header>
+            <div class="day-main">
+            <ol class="stops">
+              <li class="stop">
+                <time>09:30</time>
+                <div><h4>退房，包車出發 <span class="tag tag-book">要預約</span></h4></div>
+              </li>
+              <li class="ride">貝賽爾 → 玉取崎：25.8 公里，約 36 分</li>
+              <li class="stop">
+                <time>10:10</time>
+                <div><h4>玉取崎展望台</h4>
+                <p>同時看得到太平洋和東海。</p>
+                <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8E%89%E5%8F%96%E5%B4%8E%E5%B1%95%E6%9C%9B%E5%8F%B0">地圖</a></div>
+              </li>
+              <li class="ride">玉取崎 → 川平灣：23.6 公里，約 32 分</li>
+              <li class="stop key">
+                <time>11:15</time>
+                <div><h4>川平灣，搭玻璃底船 <span class="tag tag-walk">現場買票</span></h4>
+                <p>一趟約 30 分鐘，每 15 分鐘一班，現場買票。不用下水就看得到珊瑚。</p>
+                <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B7%9D%E5%B9%B3%E5%85%AC%E5%9C%92+%E3%82%B0%E3%83%A9%E3%82%B9%E3%83%9C%E3%83%BC%E3%83%88">地圖</a></div>
+              </li>
+              <li class="stop">
+                <time>12:15</time>
+                <div><h4>午餐：川平食堂（KABIRA ごはん屋）</h4>
+                <p>川平公園旁，11:30–14:30（週二、週三公休）。</p>
+                <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=KABIRA+%E3%81%94%E3%81%AF%E3%82%93%E5%B1%8B">地圖</a></div>
+              </li>
+              <li class="ride">川平灣 → 八重山民俗村：9.3 公里，約 13 分</li>
+              <li class="stop">
+                <time>13:45</time>
+                <div><h4>石垣八重山民俗村（石垣やいま村）</h4>
+                <p>紅瓦古民家、紅樹林步道和松鼠猴，9:00–17:30 營業。</p>
+                <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9F%B3%E5%9E%A3%E3%82%84%E3%81%84%E3%81%BE%E6%9D%91">地圖</a></div>
+              </li>
+              <li class="ride">民俗村 → 洲際：12.7 公里，約 20 分</li>
+              <li class="stop key">
+                <time>15:30</time>
+                <div><h4>入住全日空洲際度假村海灣翼</h4>
+                <p>晚餐在館內吃。晴天到海灘看獵戶座和老人星（南十字星 2 月晚上看不到）。</p>
+                <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=ANA%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%B3%E3%83%B3%E3%83%81%E3%83%8D%E3%83%B3%E3%82%BF%E3%83%AB%E7%9F%B3%E5%9E%A3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88">地圖</a></div>
+              </li>
+            </ol>
+            </div>
+          </div>
         </article>
-
         <article class="day" id="d4" style="--day: var(--d4)" aria-labelledby="d4-title">
-          <header class="day-head">
-            <figure class="day-photo"><img src="images/d4.webp" width="960" height="600" alt="從山上遠望全日空洲際度假村，白色飯店建築後方是整片藍色海面" loading="lazy"><figcaption>全日空洲際度假村一帶海岸</figcaption></figure>
-            <div class="day-weave" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <p class="day-date">2 月 12 日，週五</p>
-            <h3 id="d4-title">度假村慢活，晚上吃石垣牛</h3>
-            <p class="day-gist">整天沒有行程，也是 2/10 船停開時的備用日。</p>
-            <a class="day-maplink" href="#map" data-map-day="4">在地圖上看這一天</a>
-          </header>
-          <ol class="stops">
-            <li class="stop">
-              <time>上午</time>
-              <div><h4>飯店泳池、海灘、睡到自然醒</h4></div>
-            </li>
-            <li class="ride">洲際 → 唐吉訶德：1.3 公里，約 3 分</li>
-            <li class="stop">
-              <time>15:00</time>
-              <div><h4>唐吉訶德石垣島店採買</h4>
-              <p>營業到凌晨 2:00，藥妝、零食、伴手禮一次買齊。</p>
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86+%E7%9F%B3%E5%9E%A3%E5%B3%B6%E5%BA%97">地圖</a></div>
-            </li>
-            <li class="ride">洲際 → 燒肉 山本：4.9 公里，約 14 分</li>
-            <li class="stop key">
-              <time>17:30</time>
-              <div><h4>晚餐：燒肉 山本（焼肉やまもと）</h4>
-              <p>17:00–20:45（週三公休），肉賣完就打烊，一定要訂位。每人約 ¥5,000–10,000。</p>
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%84%BC%E8%82%89%E3%82%84%E3%81%BE%E3%82%82%E3%81%A8+%E7%9F%B3%E5%9E%A3">地圖</a></div>
-            </li>
-          </ol>
+          <figure class="day-photo">
+            <img src="images/d4.webp" width="960" height="600" alt="從山上遠望全日空洲際度假村，白色飯店建築後方是整片藍色海面" loading="lazy">
+            <span class="day-no" aria-hidden="true">04</span>
+            <figcaption>全日空洲際度假村一帶海岸</figcaption>
+          </figure>
+          <div class="day-body">
+            <header class="day-head">
+              <p class="day-date">2 月 12 日，週五</p>
+              <h3 id="d4-title">度假村慢活，晚上吃石垣牛</h3>
+              <p class="day-gist">整天沒有行程，也是 2/10 船停開時的備用日。</p>
+              <div class="tonight">
+                <p class="tonight-label">今晚住這裡</p>
+                <p class="tonight-name">全日空洲際度假村海灣翼</p>
+                <p class="tonight-sub">真榮里海灘前・到機場 15 分</p>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=ANA%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%B3%E3%83%B3%E3%83%81%E3%83%8D%E3%83%B3%E3%82%BF%E3%83%AB%E7%9F%B3%E5%9E%A3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88">地圖</a>
+              </div>
+              <a class="day-maplink" href="#map" data-map-day="4">在地圖上看這一天</a>
+            </header>
+            <div class="day-main">
+            <ol class="stops">
+              <li class="stop">
+                <time>上午</time>
+                <div><h4>飯店泳池、海灘、睡到自然醒</h4></div>
+              </li>
+              <li class="ride">洲際 → 唐吉訶德：1.3 公里，約 3 分</li>
+              <li class="stop">
+                <time>15:00</time>
+                <div><h4>唐吉訶德石垣島店採買</h4>
+                <p>營業到凌晨 2:00，藥妝、零食、伴手禮一次買齊。</p>
+                <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86+%E7%9F%B3%E5%9E%A3%E5%B3%B6%E5%BA%97">地圖</a></div>
+              </li>
+              <li class="ride">洲際 → 燒肉 山本：4.9 公里，約 14 分</li>
+              <li class="stop key">
+                <time>17:30</time>
+                <div><h4>晚餐：燒肉 山本（焼肉やまもと） <span class="tag tag-book">要訂位</span></h4>
+                <p>17:00–20:45（週三公休），肉賣完就打烊，一定要訂位。每人約 ¥5,000–10,000。</p>
+                <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%84%BC%E8%82%89%E3%82%84%E3%81%BE%E3%82%82%E3%81%A8+%E7%9F%B3%E5%9E%A3">地圖</a></div>
+              </li>
+            </ol>
+            </div>
+          </div>
         </article>
-
         <article class="day" id="d5" style="--day: var(--d5)" aria-labelledby="d5-title">
-          <header class="day-head">
-            <figure class="day-photo"><img src="images/d5.webp" width="960" height="600" alt="新石垣機場航廈正面，藍天白雲，前方是車道" loading="lazy"><figcaption>新石垣機場</figcaption></figure>
-            <div class="day-weave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <p class="day-date">2 月 13 日，週六</p>
-            <h3 id="d5-title">早班機回台</h3>
-            <p class="day-gist">洲際到機場 15 分鐘，07:00 退房就來得及。</p>
-            <a class="day-maplink" href="#map" data-map-day="5">在地圖上看這一天</a>
-          </header>
-          <ol class="stops">
-            <li class="stop">
-              <time>07:00</time>
-              <div><h4>退房，付住宿稅</h4>
-              <p>住宿稅 2% 在櫃台現場付。</p></div>
-            </li>
-            <li class="ride">洲際 → 新石垣機場：9.6 公里，約 15 分</li>
-            <li class="stop key">
-              <time>09:25</time>
-              <div><h4>虎航 IT737 回桃園</h4>
-              <p>09:35 抵達桃園第一航廈。</p></div>
-            </li>
-          </ol>
+          <figure class="day-photo">
+            <img src="images/d5.webp" width="960" height="600" alt="新石垣機場航廈正面，藍天白雲，前方是車道" loading="lazy">
+            <span class="day-no" aria-hidden="true">05</span>
+            <figcaption>新石垣機場</figcaption>
+          </figure>
+          <div class="day-body">
+            <header class="day-head">
+              <p class="day-date">2 月 13 日，週六</p>
+              <h3 id="d5-title">早班機回台</h3>
+              <p class="day-gist">洲際到機場 15 分鐘，07:00 退房就來得及。</p>
+              <div class="tonight tonight-home">
+                <p class="tonight-label">今晚</p>
+                <p class="tonight-name">回到台北的家</p>
+              </div>
+              <a class="day-maplink" href="#map" data-map-day="5">在地圖上看這一天</a>
+            </header>
+            <div class="day-main">
+            <ol class="stops">
+              <li class="stop">
+                <time>07:00</time>
+                <div><h4>退房，付住宿稅</h4>
+                <p>住宿稅 2% 在櫃台現場付。</p></div>
+              </li>
+              <li class="ride">洲際 → 新石垣機場：9.6 公里，約 15 分</li>
+              <li class="stop key">
+                <time>09:25</time>
+                <div><h4>虎航 IT737 回桃園</h4>
+                <p>09:35 抵達桃園第一航廈。</p></div>
+              </li>
+            </ol>
+            </div>
+          </div>
         </article>
+        <nav class="day-pager" aria-label="切換日期" hidden>
+          <button type="button" data-step="-1">← 前一天</button>
+          <span class="day-pager-pos" aria-live="polite"></span>
+          <button type="button" data-step="1">後一天 →</button>
+        </nav>
       </div>
     </section>
 
@@ -296,52 +366,82 @@
           <p>房價為 2 人 1 室含稅總價，不含 2% 住宿稅。</p>
         </div>
 
-        <div class="stay-grid">
-          <section class="stay-block stay-fly" aria-labelledby="fly-title">
-            <h3 id="fly-title">台灣虎航直飛</h3>
-            <table class="fly">
-              <caption class="sr">去回程航班時刻</caption>
-              <thead><tr><th scope="col">航班</th><th scope="col">日期</th><th scope="col">起飛</th><th scope="col">抵達</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">IT736</th><td class="nw">2/9 週二</td><td><b>06:35</b><small>桃園第一航廈</small></td><td><b>08:35</b><small>新石垣機場</small></td></tr>
-                <tr><th scope="row">IT737</th><td class="nw">2/13 週六</td><td><b>09:25</b><small>新石垣機場</small></td><td><b>09:35</b><small>桃園第一航廈</small></td></tr>
-              </tbody>
-            </table>
-            <div class="fly-notes">
-            <p>冬季每週二、三、五、六飛，台灣只有虎航直飛石垣。</p>
-            <p class="closed">虎航官網還沒公布冬季時刻表，訂票時再確認 IT737 是 09:25 還是 10:45 起飛。</p>
+        <div class="passes">
+          <article class="pass" aria-label="去程航班">
+            <p class="pass-head"><span>去程</span><span>台灣虎航 IT736</span><span>2/9 週二</span></p>
+            <div class="pass-route">
+              <p><b>TPE</b><time>06:35</time><small>桃園第一航廈</small></p>
+              <span class="pass-line" aria-hidden="true"></span>
+              <p><b>ISG</b><time>08:35</time><small>新石垣機場</small></p>
             </div>
-          </section>
+          </article>
+          <article class="pass" aria-label="回程航班">
+            <p class="pass-head"><span>回程</span><span>台灣虎航 IT737</span><span>2/13 週六</span></p>
+            <div class="pass-route">
+              <p><b>ISG</b><time>09:25</time><small>新石垣機場</small></p>
+              <span class="pass-line" aria-hidden="true"></span>
+              <p><b>TPE</b><time>09:35</time><small>桃園第一航廈</small></p>
+            </div>
+          </article>
+        </div>
+        <p class="pass-note">冬季每週二、三、五、六飛，台灣只有虎航直飛石垣。<span class="closed">虎航還沒公布冬季時刻表，訂票時確認 IT737 是 09:25 還是 10:45 起飛。</span></p>
 
-          <section class="stay-block" aria-labelledby="h1-title">
-            <h3 id="h1-title">2/9–2/11：貝賽爾飯店石垣島</h3>
-            <p class="stay-why">2023 年全館客房翻新，Google 評分 4.3（1,483 則），走路可到市場、居酒屋和碼頭。</p>
-            <table class="price">
-              <caption class="sr">貝賽爾飯店 2 晚價格</caption>
-              <thead><tr><th scope="col">房型（2 晚）</th><th scope="col">jalan</th><th scope="col">樂天</th></tr></thead>
-              <tbody>
-                <tr class="pick"><th scope="row">雙床房 26㎡，含早餐</th><td>¥34,292</td><td>—</td></tr>
-                <tr><th scope="row">雙床房 26㎡，不含早餐</th><td>¥31,040</td><td>¥31,040</td></tr>
-                <tr><th scope="row">一大床 21㎡，含早餐</th><td>¥29,448</td><td>¥29,448</td></tr>
-              </tbody>
-            </table>
-            <p class="small">入住 14:00，退房 11:00。部分優惠方案 12/19 截止受理。</p>
-          </section>
+        <div class="hotels">
+          <article class="hotel" aria-labelledby="h1-title">
+            <figure class="hotel-photo">
+              <img src="images/d1.webp" width="960" height="600" alt="石垣市區的尤格雷那商店街，有頂棚的拱廊兩側是土產店" loading="lazy">
+              <span class="nights">2 晚</span>
+              <figcaption>飯店旁的尤格雷那商店街</figcaption>
+            </figure>
+            <div class="hotel-body">
+              <p class="hotel-dates">2/9 – 2/11</p>
+              <h3 id="h1-title">貝賽爾飯店石垣島</h3>
+              <p class="hotel-why">2023 年全館客房翻新，Google 評分 4.3（1,483 則），走路可到市場、居酒屋和碼頭。</p>
+              <ul class="chips"><li>雙床房 26㎡</li><li>含早餐</li><li>入住 14:00</li></ul>
+              <p class="hotel-price">¥34,292<small>2 晚・jalan</small></p>
+              <details class="hotel-more">
+                <summary>房型比價</summary>
+                <table class="price">
+                  <caption class="sr">貝賽爾飯店 2 晚價格</caption>
+                  <thead><tr><th scope="col">房型（2 晚）</th><th scope="col">jalan</th><th scope="col">樂天</th></tr></thead>
+                  <tbody>
+                    <tr class="pick"><th scope="row">雙床房 26㎡，含早餐</th><td>¥34,292</td><td>—</td></tr>
+                    <tr><th scope="row">雙床房 26㎡，不含早餐</th><td>¥31,040</td><td>¥31,040</td></tr>
+                    <tr><th scope="row">一大床 21㎡，含早餐</th><td>¥29,448</td><td>¥29,448</td></tr>
+                  </tbody>
+                </table>
+                <p class="small">退房 11:00。部分優惠方案 12/19 截止受理。</p>
+              </details>
+            </div>
+          </article>
 
-          <section class="stay-block" aria-labelledby="h2-title">
-            <h3 id="h2-title">2/11–2/13：全日空洲際度假村，海灣翼</h3>
-            <p class="stay-why">2020 年啟用的新館，4 座泳池、7 間餐廳，到機場 15 分鐘。Google 評分 4.3（4,886 則）。</p>
-            <table class="price">
-              <caption class="sr">全日空洲際 2 晚價格</caption>
-              <thead><tr><th scope="col">房型（2 晚，含早餐）</th><th scope="col">jalan</th><th scope="col">樂天</th></tr></thead>
-              <tbody>
-                <tr class="pick"><th scope="row">海灣翼海景雙床房</th><td>¥77,500</td><td>¥77,500</td></tr>
-                <tr><th scope="row">海灣翼海景雙床房，高樓層</th><td>¥82,500</td><td>¥79,000</td></tr>
-                <tr><th scope="row">俱樂部樓層海景房</th><td>¥101,500</td><td>¥101,500</td></tr>
-              </tbody>
-            </table>
-            <p class="closed">房型名稱要有「海灣翼（ベイウィング）」；最便宜的「經典房」在舊館。</p>
-          </section>
+          <article class="hotel" aria-labelledby="h2-title">
+            <figure class="hotel-photo">
+              <img src="images/d4.webp" width="960" height="600" alt="從山上遠望全日空洲際度假村，白色飯店建築後方是整片藍色海面" loading="lazy">
+              <span class="nights">2 晚</span>
+              <figcaption>全日空洲際度假村一帶</figcaption>
+            </figure>
+            <div class="hotel-body">
+              <p class="hotel-dates">2/11 – 2/13</p>
+              <h3 id="h2-title">全日空洲際度假村海灣翼</h3>
+              <p class="hotel-why">2020 年啟用的新館，4 座泳池、7 間餐廳，到機場 15 分鐘。Google 評分 4.3（4,886 則）。</p>
+              <ul class="chips"><li>海景雙床房</li><li>含早餐</li><li>入住 15:00</li></ul>
+              <p class="hotel-price">¥77,500<small>2 晚・jalan／樂天</small></p>
+              <p class="closed">房型名稱要有「海灣翼（ベイウィング）」；最便宜的「經典房」在舊館。</p>
+              <details class="hotel-more">
+                <summary>房型比價</summary>
+                <table class="price">
+                  <caption class="sr">全日空洲際 2 晚價格</caption>
+                  <thead><tr><th scope="col">房型（2 晚，含早餐）</th><th scope="col">jalan</th><th scope="col">樂天</th></tr></thead>
+                  <tbody>
+                    <tr class="pick"><th scope="row">海灣翼海景雙床房</th><td>¥77,500</td><td>¥77,500</td></tr>
+                    <tr><th scope="row">海灣翼海景雙床房，高樓層</th><td>¥82,500</td><td>¥79,000</td></tr>
+                    <tr><th scope="row">俱樂部樓層海景房</th><td>¥101,500</td><td>¥101,500</td></tr>
+                  </tbody>
+                </table>
+              </details>
+            </div>
+          </article>
         </div>
 
         <details class="others">
@@ -447,7 +547,6 @@
 
   <footer class="foot">
     <div class="wrap">
-      <div class="minsa-strip" aria-hidden="true"></div>
       <p>資料查核日期：2026 年 12 月 13 日。房價來自 jalan、樂天旅遊；評分、營業時間、車程來自 Google 地圖；航班與住宿稅來自虎航相關報導與總務省、沖繩縣資料。價格與時刻以訂購當下為準。</p>
       <details class="credits"><summary>照片來源</summary><p>照片皆來自 Wikimedia Commons，依各自授權使用：<a href="https://commons.wikimedia.org/wiki/File:Kabira_Bay_Ishigaki_Island40bs3s4592.jpg" target="_blank" rel="noopener noreferrer">封面川平灣</a> 663highland（CC BY 2.5） · <a href="https://commons.wikimedia.org/wiki/File:Ishigaki_eugrena_mall.jpg" target="_blank" rel="noopener noreferrer">尤格雷那商店街</a> Paipateroma（CC BY-SA 4.0） · <a href="https://commons.wikimedia.org/wiki/File:Water_buffalo_cart_Yubu_Island_01.jpg" target="_blank" rel="noopener noreferrer">由布島水牛車</a> KQuhen（CC BY-SA 4.0） · <a href="https://commons.wikimedia.org/wiki/File:Cape_Tamatori,_Ishigaki.jpg" target="_blank" rel="noopener noreferrer">玉取崎展望台</a> Kzaral（CC BY 2.0） · <a href="https://commons.wikimedia.org/wiki/File:Ishigaki_InterContinental-ANA_Ishigaki_Resort.jpg" target="_blank" rel="noopener noreferrer">洲際度假村一帶海岸</a> Paipateroma（CC BY-SA 4.0） · <a href="https://commons.wikimedia.org/wiki/File:Ishigaki_new_ishigaki_airport.jpg" target="_blank" rel="noopener noreferrer">新石垣機場</a> Paipateroma（CC BY-SA 4.0）。照片經裁切與縮小。</p></details>
     </div>

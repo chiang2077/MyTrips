@@ -212,6 +212,55 @@
     });
   });
 
+  /* ---------------- 每日分頁（一次看一天） ---------------- */
+  const tabs = [...document.querySelectorAll('.tickets [role="tab"]')];
+  const dayEls = [...document.querySelectorAll('.day')];
+  const pager = document.querySelector('.day-pager');
+  const pagerPos = pager.querySelector('.day-pager-pos');
+  const [prevBtn, nextBtn] = pager.querySelectorAll('button');
+  let current = 1;
+
+  function showDay(n, opts = {}) {
+    n = Math.min(Math.max(n, 1), dayEls.length);
+    current = n;
+    dayEls.forEach((el, i) => { el.hidden = i + 1 !== n; });
+    tabs.forEach((t, i) => {
+      const on = i + 1 === n;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    pagerPos.textContent = '0' + n + ' / 0' + dayEls.length;
+    prevBtn.disabled = n === 1;
+    nextBtn.disabled = n === dayEls.length;
+    if (opts.focusTab) tabs[n - 1].focus();
+    if (opts.scroll) dayEls[n - 1].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  dayEls.forEach((el, i) => {
+    el.setAttribute('role', 'tabpanel');
+    el.setAttribute('aria-labelledby', 'tab-d' + (i + 1));
+  });
+  pager.hidden = false;
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => showDay(i + 1));
+    t.addEventListener('keydown', (e) => {
+      const k = { ArrowRight: 1, ArrowLeft: -1, Home: -99, End: 99 }[e.key];
+      if (!k) return;
+      e.preventDefault();
+      showDay(k === -99 ? 1 : k === 99 ? dayEls.length : current + k, { focusTab: true });
+    });
+  });
+  prevBtn.addEventListener('click', () => showDay(current - 1, { scroll: true }));
+  nextBtn.addEventListener('click', () => showDay(current + 1, { scroll: true }));
+
+  function fromHash() {
+    const m = /^#d([1-5])$/.exec(location.hash);
+    if (m) showDay(Number(m[1]), { scroll: true });
+  }
+  window.addEventListener('hashchange', fromHash);
+  showDay(1);
+  fromHash();
+
   /* ---------------- 啟動 ---------------- */
   calc();
   initMap();
