@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 沖繩冬日慢旅｜5 天 4 夜夫妻不開車行程・互動地圖與預算</title>
+  <meta name="description" content="2027年2月9日至13日沖繩5天4夜夫妻不開車自由行：泰越捷機票實查拆解、萬元以下高質感度假村評比、那霸西南大飯店最終夜、MyTimeMap 互動路線地圖與即時預算試算。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23000000' stroke-width='2'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23e3251b'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- 固定頂部導覽列 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>OKINAWA 2027</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主要區塊導覽">
+        <a href="#itinerary">行程地圖</a>
+        <a href="#stay">機票與住宿</a>
+        <a href="#budget">互動預算</a>
+        <a href="#checklist">出發備忘</a>
+        <a href="#gloss">名稱對照</a>
+      </nav>
+
+      <div class="header-meta">2027.02.09 – 02.13 · 夫妻 2 人</div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero 主視覺區塊 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div>
+              <span class="eyebrow">2027 沖繩五日冬旅企劃</span>
+              <h1 id="hero-title" class="hero-title">沖繩冬日慢旅</h1>
+              <p class="hero-sub">2027.02.09 – 02.13 · 5 天 4 夜 · 夫妻不開車行程</p>
+              <p class="hero-desc">
+                前 3 晚入住與海麗客蘭尼同級且壓在萬元內的部瀨名岬海景旗艦，
+                避開日本建國紀念日人潮，於週三平日整日造訪美麗海水族館，
+                週四朝聖剛重啟的首里城正殿與半日購物，最終夜住進 2023 年新開幕的那霸西南大飯店。
+              </p>
+              <div class="hero-actions">
+                <a class="pill-btn pill-btn--solid" href="#itinerary">探索互動地圖 →</a>
+                <a class="pill-btn" href="#budget">試算雙人預算 →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img src="images/hero.jpg" alt="沖繩部瀨名岬冬日碧海與海景度假村木質露台建築">
+            <div class="hero-caption">
+              <span>布森納露台度假飯店（The Busena Terrace）</span>
+              <span>名護・部瀨名岬</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 欄 UMB 風格 KPI 數據列 -->
+        <div class="kpi-strip" role="list" aria-label="行程核心規格">
+          <div class="kpi-item" role="listitem">
+            <div class="kpi-label">旅行日期與天數</div>
+            <div class="kpi-value">05 天 04 夜</div>
+            <div class="kpi-note">2027.02.09（二）午去 – 02.13（六）傍晚回</div>
+          </div>
+          <div class="kpi-item" role="listitem">
+            <div class="kpi-label">飯店挑選結論</div>
+            <div class="kpi-value">NT$7,131 起／晚</div>
+            <div class="kpi-note">布森納露台 × 3 晚 ＋ 那霸西南大飯店 × 1 晚</div>
+          </div>
+          <div class="kpi-item" role="listitem">
+            <div class="kpi-label">全趟移動原則</div>
+            <div class="kpi-value">0 自駕移動</div>
+            <div class="kpi-note">預約專車接機＋半日包車／計程車＋單軌電車</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: 行程 × 互動地圖（MyTimeMap 50/50 雙欄工作台） -->
+    <section id="itinerary" class="workbench-section" aria-labelledby="itinerary-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">01 · 雙欄互動行程地圖</span>
+            <h2 id="itinerary-title" class="section-title">五日動線與不開車接駁地圖</h2>
+          </div>
+          <p class="section-lead">
+            點擊左側行程卡立即於地圖定位並顯示提醒；點擊兩點之間的灰色交通列，可在地圖上直接以紅線高亮該路段交通方式、時間與預估費用。
+          </p>
+        </div>
+
+        <!-- 日篩選分頁列（aria-live 僅置於狀態標籤） -->
+        <div class="day-filter-bar">
+          <div class="day-tabs" role="tablist" aria-label="行程天數篩選">
+            <button type="button" class="day-tab is-active" role="tab" aria-selected="true" data-day="all">
+              全部 5 天
+            </button>
+            <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="1">
+              <span class="day-dot" style="background-color:#0f4c5c" aria-hidden="true"></span>
+              Day 1 · 02.09
+            </button>
+            <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="2">
+              <span class="day-dot" style="background-color:#1b7a78" aria-hidden="true"></span>
+              Day 2 · 02.10
+            </button>
+            <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="3">
+              <span class="day-dot" style="background-color:#8a5a36" aria-hidden="true"></span>
+              Day 3 · 02.11
+            </button>
+            <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="4">
+              <span class="day-dot" style="background-color:#b83227" aria-hidden="true"></span>
+              Day 4 · 02.12
+            </button>
+            <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="5">
+              <span class="day-dot" style="background-color:#383f45" aria-hidden="true"></span>
+              Day 5 · 02.13
+            </button>
+          </div>
+
+          <div id="day-status-live" class="day-status-live" aria-live="polite">
+            目前顯示：全部 5 天行程（2/9–2/13，共 22 個停靠點）
+          </div>
+        </div>
+
+        <!-- 50/50 雙欄：左時間軸、右黏性地圖 -->
+        <div class="workbench-split">
+          <div id="timeline-container" class="timeline-column"></div>
+
+          <aside id="map-column" class="map-column" aria-label="沖繩行程互動地圖">
+            <div class="map-panel">
+              <div class="map-toolbar">
+                <span class="map-toolbar-title">沖繩本島互動路線圖（點擊編號標記與交通線）</span>
+                <button id="map-fullscreen-btn" type="button" class="pill-btn pill-btn--sm">
+                  展開全螢幕地圖 →
+                </button>
+              </div>
+              <div class="map-canvas-wrap">
+                <div id="okinawa-map"></div>
+              </div>
+              <div class="map-legend">
+                <div class="legend-items">
+                  <span class="legend-item"><span class="day-dot" style="background-color:#0f4c5c"></span>D1 抵達入住</span>
+                  <span class="legend-item"><span class="day-dot" style="background-color:#1b7a78"></span>D2 美麗海</span>
+                  <span class="legend-item"><span class="day-dot" style="background-color:#8a5a36"></span>D3 西海岸</span>
+                  <span class="legend-item"><span class="day-dot" style="background-color:#b83227"></span>D4 首里・那霸</span>
+                  <span class="legend-item"><span class="day-dot" style="background-color:#383f45"></span>D5 空港購物</span>
+                </div>
+                <span>紅線：已選取交通接駁段</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 手機專屬懸浮地圖鈕 -->
+    <button id="mobile-map-fab" type="button" class="mobile-map-fab" aria-label="開啟全螢幕互動地圖">
+      檢視路線地圖 →
+    </button>
+
+    <!-- Section 2: 機票實查真相＆萬元以下住宿決策 -->
+    <section id="stay" class="section section--subtle" aria-labelledby="stay-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">02 · 機票與住宿決策實查</span>
+            <h2 id="stay-title" class="section-title">為何 2027 年 2 月機加酒超乎預期貴？怎麼選最聰明？</h2>
+          </div>
+          <p class="section-lead">
+            經實盤比價同航班、同人數（2 成人）僅差一週的票價與房價，直接拆解春節補假、職棒春訓與各國連假交會的真正原因，並選出符合全部條件的高質感飯店組合。
+          </p>
+        </div>
+
+        <!-- 子區塊 A：泰越捷價差實查 -->
+        <div class="sub-block">
+          <h3 class="sub-title">
+            <span>A. 泰越捷（VZ568／VZ569）為何比先前查貴這麼多？</span>
+            <span class="sub-title-note">實查基準：Trip.com 2 成人同行（含稅／台幣每人）</span>
+          </h3>
+
+          <div class="grid-2">
+            <article class="arch-card arch-card--highlight">
+              <div>
+                <div class="card-kicker">
+                  <span>本次日期 · 春節尾段補假</span>
+                  <span class="tag-badge tag-badge--red">基價暴漲 4.67 倍</span>
+                </div>
+                <h4 class="card-headline">2027.02.09（二）– 02.13（六）</h4>
+                <div class="price-callout">NT$10,255–10,358 <small>／人（含稅裸票・7kg 手提）</small></div>
+              </div>
+              <ul class="fact-list">
+                <li><span class="fact-label">航班時刻</span><span class="fact-val">VZ568 14:45–17:10 ／ VZ569 18:10–18:50</span></li>
+                <li><span class="fact-label">基本票價（未稅）</span><span class="fact-val">NT$5,840／人（剩約 8 席）</span></li>
+                <li><span class="fact-label">機場稅＆各項規費</span><span class="fact-val">NT$4,518／人</span></li>
+                <li><span class="fact-label">OTA 含 20kg 託運套票</span><span class="fact-val">NT$13,284–13,418／人</span></li>
+                <li><span class="fact-label">獨立加購 1 件 20kg</span><span class="fact-val">去 NT$1,836 ＋ 回 NT$1,451 ＝ NT$3,287</span></li>
+                <li><span class="fact-label">台灣總代理（AlwaysTravel）含行李</span><span class="fact-val">NT$18,150／人</span></li>
+              </ul>
+            </article>
+
+            <article class="arch-card">
+              <div>
+                <div class="card-kicker">
+                  <span>晚一週同航班對照組 · 純平日</span>
+                  <span class="tag-badge">正常淡季價格</span>
+                </div>
+                <h4 class="card-headline">2027.02.16（二）– 02.20（六）</h4>
+                <div class="price-callout">NT$5,707–5,764 <small>／人（含稅裸票・7kg 手提）</small></div>
+              </div>
+              <ul class="fact-list">
+                <li><span class="fact-label">航班時刻</span><span class="fact-val">完全相同（VZ568 ／ VZ569）</span></li>
+                <li><span class="fact-label">基本票價（未稅）</span><span class="fact-val">僅 NT$1,251／人</span></li>
+                <li><span class="fact-label">機場稅＆各項規費</span><span class="fact-val">NT$4,513／人（幾乎無差別）</span></li>
+                <li><span class="fact-label">OTA 含 20kg 託運套票</span><span class="fact-val">NT$8,235–8,318／人</span></li>
+                <li><span class="fact-label">台灣總代理（AlwaysTravel）含行李</span><span class="fact-val">NT$13,550／人（下旬更降至 NT$12,450）</span></li>
+                <li><span class="fact-label">核心省錢技巧（2/9–2/13 適用）</span><span class="fact-val">兩人共用 1 件 20kg → 約 NT$11,899／人</span></li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="arch-card" style="margin-top:1.5rem">
+            <h4 class="card-headline" style="margin-top:0">三大原因讓 2/9–2/13 看起比平時印象貴一截</h4>
+            <ul class="bullet-list">
+              <li><strong>台灣 2027 春節「補假效應」撞滿尖峰</strong>：2027 年除夕 2/5（五）、初一 2/6（六）、初二 2/7（日），依補假規定 2/9（二）與 2/10（三）皆為國定補假日；上班族只要多請 2/11、2/12 兩天就能湊成 11 天超級長假，導致 2/9 去程被視為「春節連假尾段」搶購，早期萬元以下便宜艙等早已售罄。</li>
+              <li><strong>稅金固定 NT$4,518，差價全在未稅票價（4.67 倍）與託運</strong>：平時泰越捷促銷廣告多只喊出未稅單程破盤價（例如雙程未稅 NT$1,251），但台日來回稅費本身就要 NT$4,518，再加上「含 20kg 託運」往返需再加 NT$3,029–3,287，總價就會從早鳥的 7–8 千一路墊高至 1.3 萬以上。</li>
+              <li><strong>現階段最佳解法（兼顧時間與預算）</strong>：若無法延後一週（2/16 後立刻回落至 NT$5,707／NT$8,235），建議 2/9–2/13 購買 2 張「7kg 手提裸票（NT$10,255／人）」再<strong>僅為其中 1 位加購 1 件 20kg 託運（+NT$3,287）</strong>兩人分擔，合計平均每人約 <strong>NT$11,899</strong>，現省近三千元。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 子區塊 B：為何 2 月飯店淡季不淡 -->
+        <div class="sub-block">
+          <h3 class="sub-title">
+            <span>B. 為什麼 2 月沖繩住宿也「淡季不淡」？</span>
+            <span class="sub-title-note">海邊冷到不能下水，卻是全年商務／運動團訂房最高峰之一</span>
+          </h3>
+          <div class="grid-3">
+            <article class="arch-card">
+              <div>
+                <div class="card-kicker"><span>01_ 運動觀光高峰</span></div>
+                <h4 class="card-headline">日職・韓職春訓 9 隊全面進駐</h4>
+              </div>
+              <p class="stop-desc">整個 2/1–2/28 為日本職棒一軍春訓旺季（日本火腿駐紮名護、阪神虎在宜野座、中日龍在北谷、樂天在金武、DeNA 在宜野灣），球團工作人員、媒體與數萬追星球迷擠滿名護與恩納大型度假村，支撐 2 月房價居高不下。</p>
+            </article>
+            <article class="arch-card">
+              <div>
+                <div class="card-kicker"><span>02_ 連假重疊</span></div>
+                <h4 class="card-headline">台春節補假撞日本建國紀念日</h4>
+              </div>
+              <p class="stop-desc">2/9（二）與 2/10（三）正值台灣春節補假出國潮，緊接著 2/11（四）又是日本國定假日「建國紀念之日（建国記念の日）」，日台兩地渡假客在 2 月第二週正面重疊。</p>
+            </article>
+            <article class="arch-card">
+              <div>
+                <div class="card-kicker"><span>03_ 2027 新政策</span></div>
+                <h4 class="card-headline">2027/2/1 起開徵沖繩 2% 住宿稅</h4>
+              </div>
+              <p class="stop-desc">沖繩縣自 2027 年 2 月 1 日起正式徵收住宿稅（每人每晚未稅房費之 2%，上限 ¥2,000／人／晚）。各訂房網雖大多列「現場另付」，退房時須預留約 ¥2,500–3,000 日圓。</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- 子區塊 C：萬元以下近水族館度假村評比 -->
+        <div class="sub-block">
+          <h3 class="sub-title">
+            <span>C. 每晚 NT$10,000 以下・近美麗海水族館度假村實查（2/9–2/12 連住 3 晚）</span>
+            <span class="sub-title-note">Google 飯店實查雙人含稅費均價（海麗客蘭尼同檔通常破 NT$18,000＋）</span>
+          </h3>
+
+          <div class="grid-3">
+            <article class="arch-card arch-card--highlight">
+              <div>
+                <div class="card-kicker">
+                  <span>首選推薦・海麗客蘭尼同級風範</span>
+                  <span class="tag-badge tag-badge--dark">4.5★（2,974 則）</span>
+                </div>
+                <h4 class="card-headline">布森納露台度假飯店（The Busena Terrace）</h4>
+                <div class="price-callout">NT$7,131 <small>／晚（Klook・官網 NT$8,307）</small></div>
+              </div>
+              <ul class="fact-list">
+                <li><span class="fact-label">地理位置</span><span class="fact-val">名護・部瀨名岬（距水族館 35–40 分）</span></li>
+                <li><span class="fact-label">Day 1 週二晚餐</span><span class="fact-val">館內 4 餐廳皆開至 22:00（龍潭／真南風）</span></li>
+                <li><span class="fact-label">冬季設施</span><span class="fact-val">全年室內溫水泳池（戶外池 2/12 才清洗）</span></li>
+              </ul>
+              <p class="stop-desc">萬元以下最能展現老牌五星奢華氣勢：獨立海岬海岸、夕陽薩克斯風儀式、步行直達海中公園。</p>
+            </article>
+
+            <article class="arch-card">
+              <div>
+                <div class="card-kicker">
+                  <span>備案一・2024 最新全館翻新</span>
+                  <span class="tag-badge">4.5★（9,263 則）</span>
+                </div>
+                <h4 class="card-headline">沖繩東方飯店度假村＆水療中心（Oriental Hotel Okinawa）</h4>
+                <div class="price-callout">NT$5,618 <small>／晚（Klook・含早 NT$7,973）</small></div>
+              </div>
+              <ul class="fact-list">
+                <li><span class="fact-label">地理位置</span><span class="fact-val">名護・喜瀨（緊鄰布森納・距水族館 35 分）</span></li>
+                <li><span class="fact-label">Day 1 週二晚餐</span><span class="fact-val">館內自助燒烤 QWACHI（開至 21:30）</span></li>
+                <li><span class="fact-label">不開車隱藏福利</span><span class="fact-val">搭利木津／巴士入住送 ¥2,000／人館內券</span></li>
+              </ul>
+              <p class="stop-desc">房型與大廳 2024 年全新改裝完成、CP 值極高，搭巴士入住兩人現賺 ¥4,000 餐飲折抵。</p>
+            </article>
+
+            <article class="arch-card">
+              <div>
+                <div class="card-kicker">
+                  <span>備案二・距水族館最近＋晚班直達</span>
+                  <span class="tag-badge">4.6★（1,160 則）</span>
+                </div>
+                <h4 class="card-headline">阿拉瑪哈伊納公寓酒店（Ala Mahaina Condo Hotel）</h4>
+                <div class="price-callout">NT$6,054 <small>／晚（Vio/Booking・官網 NT$6,657）</small></div>
+              </div>
+              <ul class="fact-list">
+                <li><span class="fact-label">地理位置</span><span class="fact-val">本部町（距水族館僅 5 分車程）</span></li>
+                <li><span class="fact-label">Day 1 晚班接駁</span><span class="fact-val">18:40 山原急行巴士 20:56 直達門口</span></li>
+                <li><span class="fact-label">晚餐注意</span><span class="fact-val">樓下美食廣場多 20:30–21:00 最後點餐</span></li>
+              </ul>
+              <p class="stop-desc">2019 年開幕全海景大空間公寓房；若搭 18:40 巴士建議機場先用餐或選專車直達（約 19:20 到）。</p>
+            </article>
+          </div>
+
+          <div class="table-wrap" role="region" aria-label="其他萬元以下及超預算候補飯店一覽">
+            <table class="arch-table">
+              <thead>
+                <tr>
+                  <th>飯店名稱（區域）</th>
+                  <th>實查每晚雙人價</th>
+                  <th>Google 評價</th>
+                  <th>距水族館車程</th>
+                  <th>納入／捨棄說明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>沖繩瀨良垣島凱悅酒店</strong>（恩納村）</td>
+                  <td>NT$5,835–7,382</td>
+                  <td>4.5★</td>
+                  <td>約 50 分</td>
+                  <td>2018 新開幕質感佳，18:00 利木津 19:38 即達。</td>
+                </tr>
+                <tr>
+                  <td><strong>沖繩喜璃癒志 EXES 恩納</strong>（恩納村）</td>
+                  <td>NT$7,096–9,319</td>
+                  <td>4.6★</td>
+                  <td>約 40 分</td>
+                  <td>緊鄰海麗客蘭尼旁、大房型靜謐度假氛圍。</td>
+                </tr>
+                <tr>
+                  <td><strong>沖繩蒙特利水療度假酒店</strong>（恩納村）</td>
+                  <td>NT$6,193–9,531</td>
+                  <td>4.4★</td>
+                  <td>約 55 分</td>
+                  <td>直面老虎海灘，館內有室內溫水泳池與天然溫泉。</td>
+                </tr>
+                <tr>
+                  <td><strong>沖繩日和海景度假酒店</strong>（恩納村）</td>
+                  <td>NT$7,291–8,021</td>
+                  <td>4.6★</td>
+                  <td>約 50 分</td>
+                  <td>2021 開幕全套房海景陽台，備露台廚房與洗衣機。</td>
+                </tr>
+                <tr>
+                  <td><strong>ANA 萬座海濱洲際酒店</strong>（恩納村）</td>
+                  <td>NT$5,037–6,955</td>
+                  <td>4.3★</td>
+                  <td>約 45 分</td>
+                  <td>預算最親民的國際品牌海岬渡假飯店。</td>
+                </tr>
+                <tr class="is-excluded">
+                  <td><strong>沖繩瀨底希爾頓度假酒店</strong>（本部町）</td>
+                  <td>NT$5,068–5,564</td>
+                  <td>4.3★</td>
+                  <td>約 15 分</td>
+                  <td>機場直達巴士僅 14:00 一班，對 17:10 落地不開車不便（次選）。</td>
+                </tr>
+                <tr class="is-excluded">
+                  <td><strong>奧利恩本部度假溫泉飯店</strong>（本部町）</td>
+                  <td>NT$14,276–19,618</td>
+                  <td>4.5★</td>
+                  <td>約 3 分</td>
+                  <td>雖緊鄰水族館，但 2/9–2/12 房價遠超每晚 NT$10,000 上限（淘汰）。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 子區塊 D：最終夜 2/12–2/13 決策卡 -->
+        <div class="sub-block">
+          <h3 class="sub-title">
+            <span>D. 最終夜（2/12–2/13）那霸二選一：依「10 年內整修原則」拍板</span>
+            <span class="sub-title-note">經 Ken Hotels 官方規格表與歷史沿革交叉核實</span>
+          </h3>
+
+          <div class="grid-2">
+            <article class="arch-card arch-card--highlight">
+              <div>
+                <div class="card-kicker">
+                  <span>最終選定・2023 年全新落成</span>
+                  <span class="tag-badge tag-badge--dark">納入行程</span>
+                </div>
+                <h4 class="card-headline">那霸西南大飯店（Southwest Grand Hotel）</h4>
+                <div class="price-callout">NT$8,288 <small>／晚（Klook 可免費取消至 2/3）</small></div>
+              </div>
+              <ul class="fact-list">
+                <li><span class="fact-label">開業／屋齡年份</span><span class="fact-val">2023 年 6 月全新開幕（約 3.7 年）</span></li>
+                <li><span class="fact-label">Google 評價</span><span class="fact-val">4.6★（812 則）｜官網參考 NT$11,630</span></li>
+                <li><span class="fact-label">冬季亮點設施</span><span class="fact-val">頂樓全年溫水無邊際泳池＋熱水按摩池＋桑拿</span></li>
+                <li><span class="fact-label">逛街＆用餐位置</span><span class="fact-val">步行至國際通主街僅 1 分鐘・縣廳前站步行可達</span></li>
+              </ul>
+            </article>
+
+            <article class="arch-card arch-card--rejected">
+              <div>
+                <div class="card-kicker">
+                  <span>核實後淘汰・超過 10 年未全面整修</span>
+                  <span class="tag-badge tag-badge--red">依規則捨棄</span>
+                </div>
+                <h4 class="card-headline">那霸凱悅酒店（Hyatt Regency Naha, Okinawa）</h4>
+                <div class="price-callout">NT$6,703–7,560 <small>／晚（價格較低仍不採用）</small></div>
+              </div>
+              <ul class="fact-list">
+                <li><span class="fact-label">正式開業日期</span><span class="fact-val">2015 年 7 月 2 日（至 2027/2 已逾 11.5 年）</span></li>
+                <li><span class="fact-label">官方規格核實結果</span><span class="fact-val">Ken Hotels 規格表僅註明 2015/7/2 開業，無全館整修紀錄</span></li>
+                <li><span class="fact-label">近況與評價查證</span><span class="fact-val">僅 2023 年局部餐廳與酒廊微調；2026 年住客仍評「老飯店未翻新」</span></li>
+                <li><span class="fact-label">最終處置</span><span class="fact-val">違反「超過 10 年未整修即捨棄」原則 → 正式淘汰</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 互動預算試算 -->
+    <section id="budget" class="section" aria-labelledby="budget-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">03 · 雙人互動預算試算</span>
+            <h2 id="budget-title" class="section-title">機票・飯店・不開車交通即時組合計算</h2>
+          </div>
+          <p class="section-lead">
+            點選以下組合切換方案，右側立即重算夫妻 2 人 5 天 4 夜台幣總花費、每人平均金額，以及 2027/2/1 起須現場支付的沖繩縣 2% 住宿稅日幣金額。
+          </p>
+        </div>
+
+        <div class="budget-grid">
+          <div class="budget-controls">
+            <div>
+              <div class="control-group-title">
+                <span>1. 北部度假村方案（2/9–2/12 連住 3 晚・2 成人）</span>
+                <span class="sub-title-note">全數每晚 NT$10,000 以下</span>
+              </div>
+              <div class="option-grid option-grid--3">
+                <button type="button" class="choice-btn is-active" aria-pressed="true" data-group="resort" data-value="busena">
+                  <span class="choice-name">布森納露台度假飯店</span>
+                  <span class="choice-price">NT$7,131／晚（共 NT$21,393）</span>
+                  <span class="choice-sub">首選旗艦・室內溫水池・4 餐廳開到 22:00</span>
+                </button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-group="resort" data-value="oriental">
+                  <span class="choice-name">沖繩東方飯店</span>
+                  <span class="choice-price">NT$5,618／晚（共 NT$16,854）</span>
+                  <span class="choice-sub">2024 翻新・搭巴士入住贈 ¥4,000 餐飲券</span>
+                </button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-group="resort" data-value="alamahaina">
+                  <span class="choice-name">阿拉瑪哈伊納公寓酒店</span>
+                  <span class="choice-price">NT$6,054／晚（共 NT$18,162）</span>
+                  <span class="choice-sub">距水族館 5 分・18:40 山原急行直達</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="control-group-title">
+                <span>2. 泰越捷來回機票與託運行李（2 成人合計）</span>
+                <span class="sub-title-note">2/9 VZ568 – 2/13 VZ569</span>
+              </div>
+              <div class="option-grid option-grid--3">
+                <button type="button" class="choice-btn" aria-pressed="false" data-group="baggage" data-value="carryon">
+                  <span class="choice-name">僅 7kg 手提隨身</span>
+                  <span class="choice-price">NT$10,255 × 2 ＝ NT$20,510</span>
+                  <span class="choice-sub">裸票最省但需極簡打包（不帶大量藥妝）</span>
+                </button>
+                <button type="button" class="choice-btn is-active" aria-pressed="true" data-group="baggage" data-value="share1">
+                  <span class="choice-name">共用 1 件 20kg 託運（推薦）</span>
+                  <span class="choice-price">合計 NT$23,797（約 NT$11,899／人）</span>
+                  <span class="choice-sub">2 張裸票 ＋ 單件往返 20kg（+NT$3,287）</span>
+                </button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-group="baggage" data-value="both20">
+                  <span class="choice-name">兩人各含 20kg 託運</span>
+                  <span class="choice-price">NT$13,284 × 2 ＝ NT$26,568</span>
+                  <span class="choice-sub">OTA 含行李套票，採買餘裕最寬裕</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="control-group-title">
+                <span>3. 五日不開車當地交通模式（2 成人合計）</span>
+                <span class="sub-title-note">專車舒適度 vs. 巴士省錢備案</span>
+              </div>
+              <div class="option-grid option-grid--2">
+                <button type="button" class="choice-btn is-active" aria-pressed="true" data-group="transit" data-value="comfort">
+                  <span class="choice-name">從容專車＋計程車＋半日包車</span>
+                  <span class="choice-price">預估 NT$14,500／2 人</span>
+                  <span class="choice-sub">含 Day 1/4 機場與飯店直達專車（¥26,000）、Day 2 計程車（¥14,000）、Day 3 半日包車（¥22,000）及市區單軌</span>
+                </button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-group="transit" data-value="value">
+                  <span class="choice-name">高 CP 巴士＋必要短程計程車</span>
+                  <span class="choice-price">預估 NT$7,600／2 人</span>
+                  <span class="choice-sub">Day 1 利木津／山原急行＋許田計程車、Day 4 OAS 巴士、市區單軌與空港計程車</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="budget-summary">
+            <div class="total-banner">
+              <div>
+                <div class="total-label">雙人 5 天 4 夜預估總計</div>
+                <div id="budget-total-twd" class="total-figure">NT$89,478</div>
+              </div>
+              <div>
+                <div class="total-label">平均每人約</div>
+                <div id="budget-per-person-twd" class="total-figure">NT$44,739</div>
+              </div>
+            </div>
+
+            <div id="budget-breakdown-list" class="breakdown-list"></div>
+
+            <div id="budget-tax-jpy" class="tax-notice-box">
+              4 晚雙人住宿稅現地預估約 <strong>¥2,830</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 出發前必辦＆不開車接駁備忘 -->
+    <section id="checklist" class="section section--stone" aria-labelledby="checklist-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">04 · 出發前必辦與不開車實務備忘</span>
+            <h2 id="checklist-title" class="section-title">四大關鍵時間點與 Day 1 接駁攻略</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="arch-card">
+            <div>
+              <div class="card-kicker">
+                <span>01_ 立即搶先預約</span>
+                <span class="tag-badge tag-badge--red">現已開放購票</span>
+              </div>
+              <h4 class="card-headline">首里城正殿（2026/11/23 重啟）Webket 預約</h4>
+            </div>
+            <p class="stop-desc">
+              2027 年 2 月份入殿時段已自 <strong>2026 年 12 月 1 日 13:00</strong> 起開放 Webket 線上購票（¥1,000／人）。請直接預約 <strong>2/12（五）12:30 或 13:00 場次</strong>；入殿須脫鞋自行拎帶，記得隨身準備輕便折疊鞋袋。
+            </p>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="card-kicker">
+                <span>02_ Day 1 17:10 降落實務</span>
+                <span class="tag-badge">三種非自駕比較</span>
+              </div>
+              <h4 class="card-headline">那霸機場往部瀨名岬・無縫轉乘表</h4>
+            </div>
+            <ul class="bullet-list">
+              <li><strong>最穩推薦（預約專車接機）</strong>：約 17:55 出關直接上車，65 分即於 <strong>19:05 到布森納</strong>（約 ¥13,000／車），直接吃 19:30 晚餐。</li>
+              <li><strong>極限趕車（利木津 CD 75 便）</strong>：18:00 發車 → 20:03 到布森納（¥2,100／人）。僅 50 分通關緩衝，僅適合無延誤且搶先拿行李時採用。</li>
+              <li><strong>穩健備案（山原急行 19 便）</strong>：18:40 發車 → 20:18 到許田 IC（¥1,550／人）再轉計程車 10 分（約 ¥2,000），20:30 抵飯店仍趕得上 21:00–21:30 最後點餐。（OAS 末班 17:00 已趕不上）</li>
+            </ul>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="card-kicker">
+                <span>03_ 餐廳預訂與公休避雷</span>
+                <span class="tag-badge">重要排程提醒</span>
+              </div>
+              <h4 class="card-headline">布森納晚餐＆本部町週三避雷</h4>
+            </div>
+            <ul class="bullet-list">
+              <li><strong>Day 1 週二（2/9）館內晚餐</strong>：布森納 4 大餐廳皆開至 22:00，最建議先訂 <strong>鐵板燒 龍潭（Ryutan）</strong> 或 <strong>和食 真南風（Mahae）</strong> 19:30 時段（法餐 范努安 週二公休，週三四六日才開）。</li>
+              <li><strong>Day 2 週三（2/10）本部町避雷</strong>：百年名店 岸本食堂 固定週三公休！改吃 <strong>山原蕎麥麵（やんばるそば）</strong>、<strong>海邦丸</strong> 或 <strong>花人逢（かじんほう）</strong>。</li>
+              <li><strong>Day 5 週六（2/13）海風露台</strong>：想吃 <strong>幸福鬆餅（幸せのパンケーキ）</strong> 務必提前兩週上網搶訂席位。</li>
+            </ul>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="card-kicker">
+                <span>04_ 冬季天氣與現地準備</span>
+                <span class="tag-badge">15–20°C 海風對策</span>
+              </div>
+              <h4 class="card-headline">二月穿搭、叫車 App 與 2% 住宿稅</h4>
+            </div>
+            <ul class="bullet-list">
+              <li><strong>冬季穿搭</strong>：2 月沖繩日間約 18–20°C、早晚海邊 14–16°C 且海風強勁，採洋蔥式穿法（薄長袖＋防風輕羽絨外套最實穿），下水可利用兩間飯店皆配備的<strong>全年室內／頂樓溫水泳池</strong>。</li>
+              <li><strong>叫車工具</strong>：事先安裝日本 <strong>GO</strong> 或 <strong>DiDi</strong> 叫車軟體並綁定信用卡，市區與本部町短途點對點不開車更省時。</li>
+              <li><strong>住宿稅準備</strong>：2027/2/1 起開徵之 2% 住宿稅通常由飯店櫃檯現場另收（約 ¥2,830／4 晚 2 人），退房時備妥日幣或信用卡即可。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 名稱對照表（#gloss — 嚴格依 AGENTS.md 規範） -->
+    <section id="gloss" class="section" aria-labelledby="gloss-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow eyebrow--black">05 · 名稱對照表（Gloss）</span>
+            <h2 id="gloss-title" class="section-title">住宿・餐廳・交通・景點中原文對照</h2>
+          </div>
+          <p class="section-lead">
+            內文標籤皆以中文為主；本表收錄現場訂位、招牌辨識與車站購票所需之日文／英文原名對照。
+          </p>
+        </div>
+
+        <div class="gloss-grid">
+          <div class="gloss-item">
+            <div class="gloss-zh">布森納露台度假飯店</div>
+            <span class="o">ザ・ブセナテラス / The Busena Terrace</span>
+            <div class="gloss-note">前 3 晚首選（名護・部瀨名岬）</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">沖繩東方飯店度假村＆水療中心</div>
+            <span class="o">オリエンタルホテル 沖縄リゾート＆スパ / Oriental Hotel Okinawa</span>
+            <div class="gloss-note">2024 翻新備案一（搭巴士送館內券）</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">阿拉瑪哈伊納公寓酒店</div>
+            <span class="o">アラマハイナ コンドホテル / Ala Mahaina Condo Hotel</span>
+            <div class="gloss-note">距美麗海 5 分鐘備案二（本部町）</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">那霸西南大飯店</div>
+            <span class="o">サウスウエストグランドホテル / Southwest Grand Hotel</span>
+            <div class="gloss-note">第 4 晚選定飯店（2023/6 新開幕）</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">鐵板燒 龍潭</div>
+            <span class="o">鉄板焼「龍潭」 / Ryutan Teppanyaki</span>
+            <div class="gloss-note">布森納館內週二晚餐首推（開至 22:00）</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">和食 真南風</div>
+            <span class="o">和食「真南風」 / Mahae Japanese &amp; Ryukyu Dining</span>
+            <div class="gloss-note">布森納館內沖繩會席與壽司</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">法式料理 范努安</div>
+            <span class="o">メインダイニング「ファヌアン」 / Fanuan</span>
+            <div class="gloss-note">布森納法餐（週三四六日營業，適 Day 2）</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">山原蕎麥麵</div>
+            <span class="o">やんばるそば / Yanbaru Soba</span>
+            <div class="gloss-note">本部町手打沖繩麵名店</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">古民家披薩 花人逢</div>
+            <span class="o">喫茶・ピザ 花人逢（かじんほう）</span>
+            <div class="gloss-note">本部山丘無敵海景披薩</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">岸本食堂</div>
+            <span class="o">きしもと食堂</span>
+            <div class="gloss-note">本部百年名店（提醒：每週三公休）</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">琉球料理 波照間 國際通店</div>
+            <span class="o">琉球料理 波照間（はてるま）国際通り店</span>
+            <div class="gloss-note">三線現場演出琉球鄉土料理</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">沖繩美麗海水族館</div>
+            <span class="o">沖縄美ら海水族館 / Okinawa Churaumi Aquarium</span>
+            <div class="gloss-note">Day 2 全日核心（至 2027/3 底無休館日）</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">首里城公園・正殿</div>
+            <span class="o">首里城公園 正殿 / Shurijo Castle Park</span>
+            <div class="gloss-note">2026/11/23 重建重啟・須用 Webket 預約</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">沖繩 DFS 免稅店</div>
+            <span class="o">T ギャラリア 沖縄 by DFS</span>
+            <div class="gloss-note">歌町站直結精品免稅店（Day 4 購物）</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">瀨長島 海風露台＆幸福鬆餅</div>
+            <span class="o">瀬長島ウミカジテラス / 幸せのパンケーキ</span>
+            <div class="gloss-note">Day 5 空港旁白色露台・鬆餅須兩週前訂位</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-zh">山原急行巴士／機場利木津巴士／OAS</div>
+            <span class="o">やんばる急行バス / 空港リムジンバス / 沖縄エアポートシャトル</span>
+            <div class="gloss-note">非自駕北部接駁三大巴士系統</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>2027 沖繩冬日慢旅｜2027.02.09 – 02.13 · 夫妻 2 人不開車行程企劃</div>
+      <div>價格實查日期：2026.12 · 實際房價與匯率依訂購當下為準</div>
+    </div>
+  </footer>
+</body>
+</html>
