@@ -184,6 +184,9 @@ time, .num { font-variant-numeric: tabular-nums; }
 .day-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--sky-wash); }
 .day-photo figcaption { font-size: var(--fs-s); color: var(--muted); margin-top: 0.35rem; }
 .foot a { color: var(--accent-soft); }
+.credits { margin-top: 1.25rem; max-width: 46rem; }
+.credits summary { cursor: pointer; opacity: 0.85; }
+.credits p { margin-top: 0.6rem; line-height: 1.8; }
 
 /* 五天概覽 */
 .week {
