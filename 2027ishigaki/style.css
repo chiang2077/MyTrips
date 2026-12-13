@@ -172,7 +172,7 @@ time, .num { font-variant-numeric: tabular-nums; }
 /* 照片（檔案補進 images/ 並在 HTML 放上 <figure> 後才會出現） */
 .hero-photo { margin: 0; }
 .hero-photo .frame { position: relative; }
-.hero-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--sky-wash); }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--sky-wash); }
 .hero-photo .minsa-weave { position: absolute; left: 0; bottom: 0; --cell: 0.5rem; --gap: 0.3rem; --pad: 0.7rem; }
 .hero-photo figcaption { margin-top: 0.6rem; font-size: var(--fs-s); color: var(--muted); }
 @media (max-width: 55.99rem) {
@@ -181,7 +181,7 @@ time, .num { font-variant-numeric: tabular-nums; }
   .hero-photo figcaption { padding: 0 var(--gut); }
 }
 .day-photo { margin: 0 0 1rem; }
-.day-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--sky-wash); }
+.day-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--sky-wash); }
 .day-photo figcaption { font-size: var(--fs-s); color: var(--muted); margin-top: 0.35rem; }
 .foot a { color: var(--accent-soft); }
 .credits { margin-top: 1.25rem; max-width: 46rem; }
