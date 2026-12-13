@@ -1,0 +1,29 @@
+{
+  "hero": {
+    "file": "images/hero.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Kabira-Bay-Kabira-park-2019.jpg",
+    "title": "File:Kabira-Bay-Kabira-park-2019.jpg",
+    "author": "Tokyo-Good",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "d4": {
+    "file": "images/d4.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ana_InterContinental_Ishigaki_Resort,_an_Ihg_Hotel.jpg",
+    "title": "File:Ana InterContinental Ishigaki Resort, an Ihg Hotel.jpg",
+    "author": "Syced",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "d5": {
+    "file": "images/d5.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ishigaki_airport_gates_area_3.jpg",
+    "title": "File:Ishigaki airport gates area 3.jpg",
+    "author": "Syced",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  }
+}
