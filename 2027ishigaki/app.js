@@ -30,6 +30,8 @@
     5: { label: '2/13', stops: ['ana', 'airport'] }
   };
 
+  const DAY_COLOR = { 1: '#0369a1', 2: '#0f766e', 3: '#c2410c', 4: '#9d174d', 5: '#475569' };
+
   const gmaps = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 
   /* ---------------- 地圖 ---------------- */
@@ -64,13 +66,13 @@
       const p = P[k];
       const li = document.createElement('li');
       li.innerHTML =
-        '<span class="pin" aria-hidden="true">' + n + '</span>' +
+        '<span class="pin' + (p.hotel ? ' is-hotel' : '') + '" style="--c:' + DAY_COLOR[d] + '" aria-hidden="true">' + n + '</span>' +
         '<div><button type="button" data-k="' + k + '">' + p.name + '</button>' +
         '<small>' + (day === 'all' ? DAYS[d].label + ' 起' : '') +
         ' <a href="' + gmaps(p.q) + '">Google 地圖</a></small></div>';
       listEl.appendChild(li);
     });
-    return [...shown];
+    return items.filter((it, i) => items.findIndex((x) => x.k === it.k) === i);
   }
 
   function renderMap(day, keys) {
@@ -78,11 +80,11 @@
     if (layer) layer.remove();
     layer = L.layerGroup().addTo(map);
     const latlngs = [];
-    keys.forEach((k, i) => {
+    keys.forEach(({ k, day: d }, i) => {
       const p = P[k];
       const icon = L.divIcon({
         className: 'pin-icon' + (p.hotel ? ' is-hotel' : ''),
-        html: String(i + 1),
+        html: '<b style="--c:' + DAY_COLOR[d] + '">' + String(i + 1) + '</b>',
         iconSize: [24, 24]
       });
       L.marker(p.at, { icon, title: p.name, alt: p.name })
@@ -92,7 +94,7 @@
     });
     if (day !== 'all') {
       const route = DAYS[day].stops.map((k) => P[k].at);
-      L.polyline(route, { color: '#17807c', weight: 3, dashArray: '6 6' }).addTo(layer);
+      L.polyline(route, { color: DAY_COLOR[day], weight: 3, dashArray: '6 6' }).addTo(layer);
     }
     map.fitBounds(L.latLngBounds(latlngs).pad(0.15), { maxZoom: 14 });
   }
