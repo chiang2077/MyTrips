@@ -1789,19 +1789,11 @@ a:hover {
   gap: 14px;
 }
 
-.agency-seal {
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  border-radius: 6px;
-}
-
-.agency-logo {
-  font-family: "Yuji Mai", "Yuji Boku", "Zhi Mang Xing", "Noto Serif TC", serif;
-  font-size: clamp(1.9rem, 3.2vw, 2.4rem);
-  font-weight: 400;
-  letter-spacing: 0.16em;
-  color: var(--ink-light);
-  line-height: 1.2;
+.agency-logo-svg {
+  display: block;
+  height: 48px;
+  width: auto;
+  max-width: 100%;
 }
 
 /* ---------- 寧平住宿懸浮介紹視窗 ---------- */

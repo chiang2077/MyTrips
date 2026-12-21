@@ -344,6 +344,55 @@ window.VIETNAM_DATA = (function () {
     }
   ];
 
+  var DAY2_BOATS = [
+    {
+      id: 'tamcoc',
+      name: '三谷手搖船（Tam Cốc）',
+      shortName: '三谷手搖船',
+      dayTitle: '三谷金黃稻田手搖船 ＋ 發豔大教堂',
+      routeLabel: '三谷碼頭',
+      routeSub: '07:30 早班稻浪船',
+      routeLeg: 'Grab 5m',
+      itemTime: '07:30–09:30',
+      restTime: '10:00–13:45',
+      restSub: '10:00 午休避暑',
+      style: '五月下旬限定・金黃稻浪穿行',
+      duration: '航程約 1.5 至 2 小時',
+      cost: '250,000 VND + 小費 50k 至 100k／船',
+      address: 'Tam Coc Boat Pier, Ninh Binh',
+      summary: '五月下旬唯一兩側被盛黃稻田包圍的手搖船線。趁 07:30 晨光柔和出發，木舟滑過吳同河飽滿稻浪與三座天然石灰岩溶洞，拍出最具代表性的寧平金黃秋色。',
+      features: [
+        '全年唯一能坐船「穿進金黃稻浪裡」的經典路線',
+        '距三谷稻田住宿僅約 5 分鐘 Grab 車程，睡醒輕鬆抵達',
+        '穿越三座自然溶洞，沿途近距離欣賞喀斯特峰巒倒影',
+        '07:30 早班出發避開團客人潮與正午日曬'
+      ]
+    },
+    {
+      id: 'trangan',
+      name: '長安遊船（Tràng An）',
+      shortName: '長安世界遺產遊船',
+      dayTitle: '長安世界遺產遊船 ＋ 發豔大教堂',
+      routeLabel: '長安碼頭',
+      routeSub: '07:30 路線 2／3 遊船',
+      routeLeg: 'Grab 20m',
+      itemTime: '07:30–10:30',
+      restTime: '11:00–13:45',
+      restSub: '11:00 午休避暑',
+      style: 'UNESCO 雙遺產・壯闊水洞與零攤販',
+      duration: '航程約 2.5 至 3 小時（推薦路線 2 或 3）',
+      cost: '250,000 VND／人（小費約 50k 至 100k）',
+      address: 'Trang An Landscape Complex, Ninh Binh',
+      summary: '世界自然與文化雙遺產，水域更清澈、管理更嚴格、幾乎沒有水上兜售與推銷。推薦路線 2 或路線 3，連續穿越多座壯觀長水洞與古代水廟，與住宿窗外的三谷稻田形成絕佳互補。',
+      features: [
+        '連穿 4 至 9 座壯麗石灰岩長水洞，體驗比三谷更有層次',
+        '園區管制嚴格、水質清澈，零水上小販與過度商業感',
+        '沿途停靠臨水古廟與電影取景地，風景磅礴靜謐',
+        '稻田交給住宿陽台與散步，遊船專心享受雙遺產山水'
+      ]
+    }
+  ];
+
   var DAY7_MUSEUMS = [
     {
       id: 'women',
@@ -390,9 +439,9 @@ window.VIETNAM_DATA = (function () {
       jumpDay: 1,
       x: 44,
       y: 79,
-      drive: '機場專車 2.5 至 3 小時直達',
+      drive: '跨城專屬 SUV 2.5 至 3 小時直達',
       stayLabel: '精選平價稻田旅宿 2 晚',
-      highlight: '抵達河內機場後不前往河內市區，直接搭車赴寧平入住稻田渡假村；翌日搶搭早班手搖船穿梭五月下旬全年唯一盛黃稻浪，午後走訪百年石木發豔大教堂並漫步田畔古寺。'
+      highlight: '抵達河內機場後不前往河內市區，直接搭跨城 SUV 赴寧平入住稻田渡假村；翌日早班手搖船（可自由切換三谷稻浪或長安水洞），午後走訪百年石木發豔大教堂並漫步田畔古寺。'
     },
     {
       id: 'halong',
@@ -402,7 +451,7 @@ window.VIETNAM_DATA = (function () {
       jumpDay: 3,
       x: 81,
       y: 41,
-      drive: '寧平專車 3.5 小時直達碼頭',
+      drive: '跨城專屬 SUV 3.5 小時直達碼頭',
       stayLabel: '3 天 2 夜秘境郵輪 2 晚',
       highlight: '從寧平出發上午輕鬆抵達碼頭登船，零趕船風險。深入清澈喀斯特海域劃雙人獨木舟、探訪原始鐘乳石洞窟與百年漁村，下船後還能順搭郵輪回程接駁進河內。'
     },
@@ -426,7 +475,7 @@ window.VIETNAM_DATA = (function () {
       jumpDay: 7,
       x: 48,
       y: 52,
-      drive: '市區短程 10 分鐘／返機場 45 分鐘',
+      drive: '市區短程 Grab 10 分鐘／返機場 Grab 45 分鐘',
       stayLabel: 'Sofitel Legend Metropole Hanoi 2 晚',
       highlight: '專心逛完一館深度博物館後入住百年傳奇飯店，體驗住客專屬防空洞導覽、西湖與絲綢街真實工藝採買及精緻越式洗頭或 SPA，睡到自然醒搭乘午後班機返台。'
     }
@@ -468,22 +517,22 @@ window.VIETNAM_DATA = (function () {
     },
     {
       day: 2,
-      short: '三谷與教堂',
-      title: '三谷金黃稻田手搖船 ＋ 發豔大教堂',
+      short: '寧平遊船',
+      title: '__DAY2_TITLE__',
       stay: '__NB_STAY__',
-      note: '發豔大教堂建議穿著遮肩及膝衣物。',
-      photo: { src: 'img/tam-coc.webp', alt: '從高處俯瞰寧平三谷蜿蜒河道與金黃稻田', caption: '三谷吳同河盛黃稻浪' },
+      note: '發豔大教堂建議穿著遮肩及膝衣物；當日寧平境內短程與往返教堂皆搭 Grab 普通計程車即可。',
+      photo: { src: 'img/tam-coc.webp', alt: '從高處俯瞰寧平三谷蜿蜒河道與金黃稻田', caption: '寧平喀斯特山水與稻田' },
       routeNodes: [
-        { label: '三谷碼頭', sub: '07:30 早班手搖船', leg: '車程 5m' },
-        { label: '寧平稻田旅宿', sub: '10:00 午休避暑', leg: 'SUV 45m' },
-        { label: '發豔大教堂', sub: '14:30 石木殿堂', leg: 'SUV 40m' },
+        { label: '__DAY2_BOAT_LABEL__', sub: '__DAY2_BOAT_SUB__', leg: '__DAY2_BOAT_LEG__' },
+        { label: '寧平稻田旅宿', sub: '__DAY2_REST_SUB__', leg: 'Grab 45m' },
+        { label: '發豔大教堂', sub: '14:30 石木殿堂', leg: 'Grab 40m' },
         { label: '碧洞古寺散步', sub: '16:45 賞夕陽', leg: '' }
       ],
       items: [
-        { time: '07:30–09:30', kind: 'outdoor', title: '三谷晨光手搖船・穿梭千畝金黃稻田', desc: '從飯店搭車約 5 分鐘至碼頭，趁晨光柔和搶搭早班木舟，滑過吳同河兩岸飽滿稻浪與三座天然石灰岩溶洞。', cost: '250,000 VND + 小費 50k 至 100k／船', address: 'Tam Coc Boat Pier, Ninh Binh' },
-        { time: '10:00–13:45', kind: 'indoor', title: '渡假村午休與泳池避暑時光', desc: '避開正午最強烈日照，回到涼爽舒適的精品住宿沖澡、享用午餐或在泳池畔翻書發呆。', cost: '餐飲自理', address: '__NB_ADDR__' },
-        { time: '13:45–16:00', kind: 'culture', title: '發豔大教堂・東西方交融的百年石木殿堂', desc: '建於 1875 至 1899 年的國家歷史遺蹟，巧妙將石造新哥德式拱廊與越南傳統飛簷廟宇結合，52 根巨大鐵木柱撐起莊嚴祭壇。', cost: '免費參觀（專車往返約 US$ 35 至 45）', address: '75 Phat Diem Dong, Kim Son, Ninh Binh' },
-        { time: '16:45–18:00', kind: 'outdoor', title: '專車順遊碧洞古寺・三谷田畔散步', desc: '回程請司機直接載抵碧洞古寺入口，輕鬆步行欣賞石橋荷池與山洞古寺，或於三谷田邊咖啡館散步看夕陽（體力充沛亦可順訪舞洞）。', cost: '碧洞免費／舞洞選配 150,000 VND', address: 'Bich Dong Pagoda, Ninh Binh' }
+        { time: '__DAY2_BOAT_TIME__', kind: 'outdoor', isBoat: true, title: '__DAY2_BOAT_TITLE__', desc: '__DAY2_BOAT_DESC__', cost: '__DAY2_BOAT_COST__', address: '__DAY2_BOAT_ADDR__' },
+        { time: '__DAY2_REST_TIME__', kind: 'indoor', title: '渡假村午休與泳池避暑時光', desc: '避開正午最強烈日照，回到涼爽舒適的精品住宿沖澡、享用午餐或在泳池畔翻書發呆。', cost: '餐飲自理', address: '__NB_ADDR__' },
+        { time: '13:45–16:00', kind: 'culture', title: '發豔大教堂・東西方交融的百年石木殿堂', desc: '建於 1875 至 1899 年的國家歷史遺蹟，巧妙將石造新哥德式拱廊與越南傳統飛簷廟宇結合，52 根巨大鐵木柱撐起莊嚴祭壇。', cost: '免費參觀（Grab 計程車往返約 600k 至 800k VND）', address: '75 Phat Diem Dong, Kim Son, Ninh Binh' },
+        { time: '16:45–18:00', kind: 'outdoor', title: '順遊碧洞古寺・三谷田畔散步', desc: '回程搭 Grab 計程車直接抵達碧洞古寺入口，輕鬆步行欣賞石橋荷池與山洞古寺，或於三谷田邊咖啡館散步看夕陽（體力充沛亦可順訪舞洞）。', cost: '碧洞免費／舞洞選配 150,000 VND', address: 'Bich Dong Pagoda, Ninh Binh' }
       ]
     },
     {
@@ -531,7 +580,7 @@ window.VIETNAM_DATA = (function () {
       ],
       items: [
         { time: '09:30–11:30', kind: 'dining', title: '悠閒退房・早午餐告別海灣', desc: '於甲板收進最後一眼喀斯特山海畫卷，享用豐盛早午餐後平穩返抵碼頭。', cost: '遊輪全包', address: 'Tuan Chau International Marina, Ha Long' },
-        { time: '11:30–14:00', kind: 'indoor', title: '專屬座車或郵輪接駁前往河內老城區', desc: '高速車程約 155 km（2.5 小時），正午時段在冷氣車內舒適補眠，抵達後辦理入住歇腳。', cost: '整車約 US$ 65 至 85（或郵輪接駁）', address: '94 P. Ma May, Hoan Kiem, Hanoi' },
+        { time: '11:30–14:00', kind: 'indoor', title: '跨城專屬 SUV 或郵輪接駁前往河內老城區', desc: '高速車程約 155 km（2.5 小時），正午時段在冷氣車內舒適補眠，抵達後辦理入住歇腳。', cost: '整車約 US$ 65 至 85（或郵輪接駁）', address: '94 P. Ma May, Hoan Kiem, Hanoi' },
         { time: '15:45–18:00', kind: 'outdoor', title: '聖約瑟夫大教堂・還劍湖與玉山祠', desc: '趁傍晚涼風步行串聯老城區法越交融經典街景，感受河內獨有的優雅與活力。', cost: '玉山祠 50,000 VND', address: '40 P. Nha Chung, Hoan Kiem, Hanoi' },
         { time: '18:30', kind: 'dining', title: '晚餐：Chả Cá Thăng Long 古法薑黃烤魚', desc: '米其林必比登推介名店，金黃香氣四溢的現煎魚塊搭配鮮嫩蒔蘿與米粉，道地河內經典風味。', cost: '餐飲自理', address: '6B P. Duong Thanh, Hoan Kiem, Hanoi' }
       ]
@@ -544,9 +593,9 @@ window.VIETNAM_DATA = (function () {
       note: '',
       photo: { src: 'img/hanoi-heritage.webp', alt: '河內文廟綠意盎然的對稱紅磚大道與百年山門', caption: '文廟－國子監古樹大道' },
       routeNodes: [
-        { label: '昇龍皇城', sub: '10:00 世界遺產', leg: '車程 8m' },
+        { label: '昇龍皇城', sub: '10:00 世界遺產', leg: 'Grab 8m' },
         { label: '文廟周邊午餐', sub: '12:15 隨興歇腳', leg: '步行 5m' },
-        { label: '文廟與 Craft Link', sub: '14:15 庭院慢步', leg: '車程 10m' },
+        { label: '文廟與 Craft Link', sub: '14:15 庭院慢步', leg: 'Grab 10m' },
         { label: '靜巷蛋咖啡與 Gia', sub: '16:00 歇腳・18:30', leg: '' }
       ],
       items: [
@@ -609,13 +658,13 @@ window.VIETNAM_DATA = (function () {
       note: '易碎古越陶瓷、天然漆器與手工黑巧克力建議包裹妥當並隨身手提登機。',
       photo: { src: 'img/noi-bai-airport.webp', alt: '河內內排國際機場第二航廈登機門與現代玻璃帷幕外觀', caption: '河內內排國際機場從容返台' },
       routeNodes: [
-        { label: 'Metropole 早餐', sub: '09:00 睡到自然醒', leg: 'SUV 45m' },
+        { label: 'Metropole 早餐', sub: '09:00 睡到自然醒', leg: 'Grab 45m' },
         { label: '內排國際機場 T2', sub: '12:45 寬裕報到', leg: '飛行 2h40m' },
         { label: '桃園國際機場 T2', sub: '19:20 溫暖返抵', leg: '' }
       ],
       items: [
         { time: '09:00–11:30', kind: 'dining', title: 'Metropole 睡到自然醒早餐與細心打包', desc: '告別早班機倉促，在傳奇白樓庭園慢享最後一頓豐盛早餐並從容整理行李。', cost: '住宿含早', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
-        { time: '11:45–12:45', kind: 'indoor', title: '專屬座車赴內排國際機場 T2', desc: '車程僅約 45 分鐘，保留近 3 小時寬裕辦理登機與退稅。', cost: '整車約 US$ 25', address: 'Noi Bai International Airport T2' },
+        { time: '11:45–12:45', kind: 'indoor', title: '搭 Grab 計程車赴內排國際機場 T2', desc: '車程僅約 45 分鐘，保留近 3 小時寬裕辦理登機與退稅。', cost: 'Grab 計程車約 350k 至 450k VND', address: 'Noi Bai International Airport T2' },
         { time: '15:40–19:20', kind: 'indoor', title: '星宇航空 JX716 溫暖返抵桃園 T2', desc: '飛行約 2 小時 40 分，傍晚抵台回家時間剛剛好。', cost: '機票內含', address: '台灣桃園國際機場 T2' }
       ]
     }
@@ -651,7 +700,7 @@ window.VIETNAM_DATA = (function () {
   ];
 
   var QUALITY_CHOICES = [
-    { pick: '發豔大教堂與三谷手搖船', instead: '取代人工重建比例高的華閭古都，欣賞百分百原真歷史建築與盛黃稻浪。' },
+    { pick: '發豔大教堂與寧平手搖船（三谷／長安二選一）', instead: '取代人工重建比例高的華閭古都，依喜好自由選盛黃稻浪或世界雙遺產壯闊水洞。' },
     { pick: 'Nhà hàng Gia 當代越菜一星', instead: '偏好真正具備研發深度、發酵技法與完整敘事的精緻品嚐菜單體驗。' },
     { pick: 'Loading T 靜巷老宅蛋咖啡', instead: '告別排隊喧囂的觀光熱點，在花磚老屋二樓優雅品味肉桂蛋咖啡。' },
     { pick: '越南婦女博物館深度策展', instead: '避開流水線劇院演出，在涼爽靜謐的四層展館讀懂越南多元人文底蘊。' },
@@ -691,7 +740,7 @@ window.VIETNAM_DATA = (function () {
       endRel: -7,
       items: [
         { id: 'c7', text: '於官網申請越南電子簽證（E-Visa，約 US$ 25／人）並列印紙本隨身攜帶' },
-        { id: 'c8', text: '預約專屬冷氣座車：機場直達寧平、寧平短程（含發豔）、寧平直奔碼頭與返程送機' },
+        { id: 'c8', text: '預約跨城專屬 7 人座 SUV（機場→寧平、寧平→碼頭、碼頭→河內）；其餘一般市區與寧平短程移動搭 Grab 普通計程車即可' },
         { id: 'c9', text: '預訂 A Bản Mountain Dew、Luk Lak 午餐與 Day 8 精緻越式洗頭（或 SPA）時段' },
         { id: 'c10', text: '開通越南 eSIM 上網方案，並預先下載 Grab 綁定信用卡方便市區短程叫車' }
       ]
@@ -728,6 +777,7 @@ window.VIETNAM_DATA = (function () {
     CRUISES: CRUISES,
     NINH_BINH_STAYS: NINH_BINH_STAYS,
     HANOI_STAYS: HANOI_STAYS,
+    DAY2_BOATS: DAY2_BOATS,
     DAY7_MUSEUMS: DAY7_MUSEUMS,
     ROUTE_STOPS: ROUTE_STOPS,
     PACE_DATA: PACE_DATA,
