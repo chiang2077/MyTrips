@@ -6,9 +6,10 @@
   if (!D) return;
 
   var STORE_KEYS = {
-    date: 'nv2_start_date',
     cruise: 'nv2_cruise_id',
     stay: 'nv2_nb_stay_id',
+    boat: 'nv2_boat_id',
+    museum: 'nv2_museum_id',
     wish: 'nv2_wishlist',
     checked: 'nv2_checklist',
     custom: 'nv2_custom_ck'
@@ -19,6 +20,8 @@
     selectedStop: 'ninhbinh',
     selectedCruise: 'ylang',
     selectedStay: 'lalita',
+    selectedBoat: 'tamcoc',
+    selectedMuseum: 'women',
     activeDay: 1,
     expandAllDays: false,
     guideCat: 'all',
@@ -29,15 +32,19 @@
     confirmReset: false
   };
 
+  var deferredInstallPrompt = null;
+
   try {
-    var sd = localStorage.getItem(STORE_KEYS.date);
-    if (sd && /^\d{4}-\d{2}-\d{2}$/.test(sd)) state.startDate = sd;
     var sc = localStorage.getItem(STORE_KEYS.cruise);
     if (sc && D.CRUISES.some(function (c) { return c.id === sc; })) {
       state.selectedCruise = sc;
     }
     var ss = localStorage.getItem(STORE_KEYS.stay);
     if (ss && D.NINH_BINH_STAYS.some(function (s) { return s.id === ss; })) state.selectedStay = ss;
+    var sb = localStorage.getItem(STORE_KEYS.boat);
+    if (sb && D.DAY2_BOATS && D.DAY2_BOATS.some(function (b) { return b.id === sb; })) state.selectedBoat = sb;
+    var sm = localStorage.getItem(STORE_KEYS.museum);
+    if (sm && D.DAY7_MUSEUMS && D.DAY7_MUSEUMS.some(function (m) { return m.id === sm; })) state.selectedMuseum = sm;
     state.wishlist = JSON.parse(localStorage.getItem(STORE_KEYS.wish) || '[]');
     state.checked = JSON.parse(localStorage.getItem(STORE_KEYS.checked) || '{}');
     state.customItems = JSON.parse(localStorage.getItem(STORE_KEYS.custom) || '[]');
@@ -57,9 +64,10 @@
 
   function persist() {
     try {
-      localStorage.setItem(STORE_KEYS.date, state.startDate);
       localStorage.setItem(STORE_KEYS.cruise, state.selectedCruise);
       localStorage.setItem(STORE_KEYS.stay, state.selectedStay);
+      localStorage.setItem(STORE_KEYS.boat, state.selectedBoat);
+      localStorage.setItem(STORE_KEYS.museum, state.selectedMuseum);
       localStorage.setItem(STORE_KEYS.wish, JSON.stringify(state.wishlist));
       localStorage.setItem(STORE_KEYS.checked, JSON.stringify(state.checked));
       localStorage.setItem(STORE_KEYS.custom, JSON.stringify(state.customItems));
@@ -114,6 +122,14 @@
     return D.NINH_BINH_STAYS.find(function (s) { return s.id === state.selectedStay; }) || D.NINH_BINH_STAYS[0];
   }
 
+  function getBoat() {
+    return D.DAY2_BOATS.find(function (b) { return b.id === state.selectedBoat; }) || D.DAY2_BOATS[0];
+  }
+
+  function getMuseum() {
+    return D.DAY7_MUSEUMS.find(function (m) { return m.id === state.selectedMuseum; }) || D.DAY7_MUSEUMS[0];
+  }
+
   function fmtTwd(n) {
     return 'NT$ ' + Math.round(n).toLocaleString('zh-TW');
   }
@@ -145,6 +161,34 @@
     }
   }
 
+  function scrollActiveDayTabIntoView(behavior) {
+    var tablist = document.getElementById('day-tablist');
+    var activeEl = document.getElementById('tab-day-' + state.activeDay);
+    if (!tablist || !activeEl) return;
+    var left = activeEl.offsetLeft - (tablist.clientWidth - activeEl.offsetWidth) / 2;
+    if (typeof tablist.scrollTo === 'function') {
+      tablist.scrollTo({ left: Math.max(0, left), behavior: behavior || 'smooth' });
+    } else {
+      tablist.scrollLeft = Math.max(0, left);
+    }
+    setTimeout(updateTabsScrollButtons, 280);
+  }
+
+  function updateTabsScrollButtons() {
+    var tablist = document.getElementById('day-tablist');
+    var prevBtn = document.getElementById('tabs-scroll-prev');
+    var nextBtn = document.getElementById('tabs-scroll-next');
+    if (!tablist || !prevBtn || !nextBtn) return;
+    var maxScroll = tablist.scrollWidth - tablist.clientWidth;
+    if (maxScroll <= 4) {
+      prevBtn.hidden = true;
+      nextBtn.hidden = true;
+      return;
+    }
+    prevBtn.hidden = tablist.scrollLeft <= 4;
+    nextBtn.hidden = tablist.scrollLeft >= maxScroll - 4;
+  }
+
   function jumpToDay(dayNum) {
     state.activeDay = dayNum;
     state.expandAllDays = false;
@@ -152,6 +196,9 @@
     renderItinerary();
     var target = document.getElementById('itinerary');
     if (target) target.scrollIntoView({ behavior: 'smooth' });
+    requestAnimationFrame(function () {
+      scrollActiveDayTabIntoView('smooth');
+    });
   }
 
   function openDialog(id) {
@@ -178,6 +225,9 @@
     closeDialog('stay-modal');
     closeDialog('cruise-modal');
     closeDialog('hanoi-stay-modal');
+    closeDialog('boat-modal');
+    closeDialog('museum-modal');
+    closeDialog('install-modal');
   }
 
   /* ---------- 1. 慢旅動線地圖與雙按鈕面板 ---------- */
@@ -203,12 +253,12 @@
 
     var secondBtn = '';
     if (stop.id === 'ninhbinh') {
-      secondBtn = '<button type="button" class="btn-subtle" data-open-stay-modal="1">查看住宿卡片</button>';
+      secondBtn = '<button type="button" class="btn-subtle" data-open-stay-modal="1">挑選住宿</button>';
     } else if (stop.id === 'halong') {
-      secondBtn = '<button type="button" class="btn-subtle" data-open-cruise-modal="1">郵輪挑選</button>';
+      secondBtn = '<button type="button" class="btn-subtle" data-open-cruise-modal="1">挑選郵輪</button>';
     } else {
       var hId = stop.id === 'metropole' ? 'metropole' : 'lasiesta';
-      secondBtn = '<button type="button" class="btn-subtle" data-open-hanoi-modal="' + hId + '">查看住宿卡片</button>';
+      secondBtn = '<button type="button" class="btn-subtle" data-open-hanoi-modal="' + hId + '">查看住宿</button>';
     }
 
     document.getElementById('stop-detail-panel').innerHTML =
@@ -225,36 +275,7 @@
       '</div>';
   }
 
-  function renderDateSummary() {
-    var input = document.getElementById('trip-start-date');
-    input.value = state.startDate;
-    var presets = document.querySelectorAll('.date-preset');
-    for (var i = 0; i < presets.length; i++) {
-      presets[i].setAttribute('aria-pressed', presets[i].getAttribute('data-date') === state.startDate ? 'true' : 'false');
-    }
-
-    var d1 = getDayMeta(1);
-    var d2 = getDayMeta(2);
-    var d6 = getDayMeta(6);
-    var d9 = getDayMeta(9);
-
-    var harvestNote = '盛黃稻浪最佳視窗，吳同河兩岸飽滿稻穗正值金黃。';
-    if (d2.month === 5 && d2.date <= 19) harvestNote = '此時段稻浪偏翠綠清新，即將開始轉金黃。';
-    if (d2.month === 6 && d2.date >= 6) harvestNote = '接近稻季收割尾聲，可請禮賓部先回報當週田況。';
-
-    var conflict = [];
-    if (d6.dow === 0 || d6.dow === 1) conflict.push('Day 6 遇米其林 Gia 餐廳公休，建議選週六出發');
-    if (d9.dow === 1 || d9.dow === 4 || d9.dow === 6) conflict.push('末日遇上午早班回程，建議改週日或週三返台');
-
-    var msg = d1.md + '（' + d1.weekday + '）至 ' + d9.md + '（' + d9.weekday + '）｜' + harvestNote;
-    if (conflict.length > 0) msg += '｜貼心提醒：' + conflict.join('；');
-
-    var sumEl = document.getElementById('date-summary');
-    sumEl.textContent = msg;
-    sumEl.style.color = conflict.length > 0 ? 'var(--warn-ink)' : 'var(--accent)';
-  }
-
-  /* ---------- 2. 懸浮視窗：寧平住宿 / 郵輪挑選 / 河內飯店 ---------- */
+  /* ---------- 2. 懸浮視窗：寧平住宿 / 郵輪挑選 / 河內飯店 / 博物館挑選 ---------- */
   function renderStayModal() {
     var grid = document.getElementById('stay-modal-grid');
     if (!grid) return;
@@ -296,8 +317,11 @@
             '<p class="cruise-desc">' + c.summary + '</p>' +
           '</div>' +
           '<div class="cruise-price-row">' +
-            '<span class="cruise-price tabular">US$ ' + c.priceLowUsd + ' 起／人</span>' +
-            '<span class="cruise-state">' + (active ? '已選定方案' : '約 NT$ ' + twdLow.toLocaleString('zh-TW') + ' 起') + '</span>' +
+            '<div>' +
+              '<div class="cruise-price tabular">US$ ' + c.priceLowUsd + ' 起／人</div>' +
+              '<div class="cruise-price-sub tabular">約 NT$ ' + twdLow.toLocaleString('zh-TW') + ' 起</div>' +
+            '</div>' +
+            '<span class="stay-selected-label">' + (active ? ICONS.check + '已選用' : '選擇這艘郵輪') + '</span>' +
           '</div>' +
         '</button>'
       );
@@ -328,11 +352,11 @@
         label: c.shortName,
         data: c.scores,
         fill: isSel,
-        backgroundColor: isSel ? 'rgba(226, 184, 107, 0.24)' : 'rgba(255,255,255,0)',
-        borderColor: isSel ? '#E7BC78' : 'rgba(255, 255, 255, 0.3)',
-        borderWidth: isSel ? 2.6 : 1.3,
+        backgroundColor: isSel ? 'rgba(184, 125, 43, 0.20)' : 'rgba(31, 92, 83, 0)',
+        borderColor: isSel ? '#B87D2B' : 'rgba(31, 92, 83, 0.32)',
+        borderWidth: isSel ? 2.6 : 1.4,
         pointRadius: isSel ? 4 : 2.5,
-        pointBackgroundColor: isSel ? '#E7BC78' : 'rgba(255,255,255,0.45)'
+        pointBackgroundColor: isSel ? '#B87D2B' : 'rgba(31, 92, 83, 0.45)'
       };
     });
 
@@ -348,10 +372,10 @@
         plugins: {
           legend: {
             position: 'bottom',
-            labels: { color: '#F7F5EF', boxWidth: 12, font: { family: '"Plus Jakarta Sans","Noto Sans TC",sans-serif', size: 12 } }
+            labels: { color: '#1C1F1E', boxWidth: 12, font: { family: '"Plus Jakarta Sans","Noto Sans TC",sans-serif', size: 12 } }
           },
           tooltip: {
-            backgroundColor: '#0D2421',
+            backgroundColor: '#122E2A',
             padding: 10
           }
         },
@@ -360,9 +384,9 @@
             min: 0,
             max: 5,
             ticks: { display: false, stepSize: 1 },
-            grid: { color: 'rgba(255,255,255,0.16)' },
-            angleLines: { color: 'rgba(255,255,255,0.16)' },
-            pointLabels: { color: '#F7F5EF', font: { family: '"Plus Jakarta Sans","Noto Sans TC",sans-serif', size: 12 } }
+            grid: { color: 'rgba(28, 31, 30, 0.12)' },
+            angleLines: { color: 'rgba(28, 31, 30, 0.12)' },
+            pointLabels: { color: '#1C1F1E', font: { family: '"Plus Jakarta Sans","Noto Sans TC",sans-serif', size: 12, weight: '600' } }
           }
         }
       }
@@ -393,10 +417,66 @@
     }).join('');
   }
 
+  function renderBoatModal() {
+    var grid = document.getElementById('boat-modal-grid');
+    if (!grid || !D.DAY2_BOATS) return;
+    grid.innerHTML = D.DAY2_BOATS.map(function (b) {
+      var active = b.id === state.selectedBoat;
+      return (
+        '<button type="button" class="stay-modal-card stay-modal-card-interactive' + (active ? ' is-selected' : '') + '" data-pick-boat-modal="' + b.id + '" aria-pressed="' + active + '">' +
+          '<div>' +
+            '<div class="stay-style">' + b.style + '</div>' +
+            '<h4>' + b.name + '</h4>' +
+            '<div class="stay-modal-meta">' + b.duration + '・' + b.routeLeg + '</div>' +
+            '<p>' + b.summary + '</p>' +
+            '<ul class="stay-features">' +
+              b.features.map(function (f) { return '<li>' + ICONS.check + '<span>' + f + '</span></li>'; }).join('') +
+            '</ul>' +
+          '</div>' +
+          '<div class="stay-modal-actions">' +
+            '<span class="stay-price tabular">' + b.cost + '</span>' +
+            '<span class="stay-selected-label" style="' + (active ? 'background:var(--gold);border-color:var(--gold);color:#fff;' : '') + '">' +
+              (active ? ICONS.check + '已選用' : '選擇這條遊船') +
+            '</span>' +
+          '</div>' +
+        '</button>'
+      );
+    }).join('');
+  }
+
+  function renderMuseumModal() {
+    var grid = document.getElementById('museum-modal-grid');
+    if (!grid || !D.DAY7_MUSEUMS) return;
+    grid.innerHTML = D.DAY7_MUSEUMS.map(function (m) {
+      var active = m.id === state.selectedMuseum;
+      return (
+        '<button type="button" class="stay-modal-card stay-modal-card-interactive' + (active ? ' is-selected' : '') + '" data-pick-museum-modal="' + m.id + '" aria-pressed="' + active + '">' +
+          '<div>' +
+            '<div class="stay-style">' + m.style + '</div>' +
+            '<h4>' + m.name + '</h4>' +
+            '<div class="stay-modal-meta">' + m.duration + '・' + m.hours + '</div>' +
+            '<p>' + m.summary + '</p>' +
+            '<ul class="stay-features">' +
+              m.features.map(function (f) { return '<li>' + ICONS.check + '<span>' + f + '</span></li>'; }).join('') +
+            '</ul>' +
+          '</div>' +
+          '<div class="stay-modal-actions">' +
+            '<span class="stay-price tabular">' + m.cost + '</span>' +
+            '<span class="stay-selected-label" style="' + (active ? 'background:var(--gold);border-color:var(--gold);color:#fff;' : '') + '">' +
+              (active ? ICONS.check + '已選用' : '選擇這間博物館') +
+            '</span>' +
+          '</div>' +
+        '</button>'
+      );
+    }).join('');
+  }
+
   /* ---------- 3. 逐日行程：60% 實景照 + 40% 當日移動地圖 SVG ---------- */
-  function resolveRouteNodes(d, cruise) {
+  function resolveRouteNodes(d, cruise, boat, museum) {
     return (d.routeNodes || []).map(function (n) {
       var label = n.label;
+      var sub = n.sub;
+      var leg = n.leg;
       if (label === '__CRUISE_BAY__') label = cruise.bay;
       if (label === '__CRUISE_D2_A__') {
         label = cruise.id === 'dragon' ? '無人沙灘與水洞' : '越海村單車慢旅';
@@ -404,7 +484,16 @@
       if (label === '__CRUISE_D2_B__') {
         label = cruise.id === 'dragon' ? '翁翁海上浮村' : '三桃秘境白沙灘';
       }
-      return { label: label, sub: n.sub, leg: n.leg };
+      if (boat) {
+        if (label === '__DAY2_BOAT_LABEL__') label = boat.routeLabel;
+        if (sub === '__DAY2_BOAT_SUB__') sub = boat.routeSub;
+        if (leg === '__DAY2_BOAT_LEG__') leg = boat.routeLeg;
+        if (sub === '__DAY2_REST_SUB__') sub = boat.restSub;
+      }
+      if (label === '__DAY7_MUSEUM__' && museum) {
+        label = museum.shortName;
+      }
+      return { label: label, sub: sub, leg: leg };
     });
   }
 
@@ -465,14 +554,19 @@
   function buildResolvedItinerary() {
     var cruise = getCruise();
     var nbStay = getNbStay();
+    var boat = getBoat();
+    var museum = getMuseum();
 
     return D.BASE_ITINERARY.map(function (d) {
       var stay = d.stay;
       var title = d.title;
       var items = d.items.slice();
 
-      if (d.day === 1 || d.day === 2) {
+      if (d.day === 1) {
         stay = nbStay.name;
+      } else if (d.day === 2) {
+        stay = nbStay.name;
+        title = boat.dayTitle;
       } else if (d.day === 3) {
         stay = cruise.name + '（' + cruise.bay + '）';
         title = cruise.day1Subtitle;
@@ -486,8 +580,30 @@
       }
 
       var resolvedItems = items.map(function (it) {
+        if (it.isBoat) {
+          return {
+            time: boat.itemTime,
+            kind: it.kind,
+            isBoat: true,
+            title: '晨光遊船：' + boat.name,
+            desc: boat.summary,
+            cost: boat.cost,
+            address: boat.address
+          };
+        }
+        if (it.isMuseum) {
+          return {
+            time: it.time,
+            kind: it.kind,
+            isMuseum: true,
+            title: '深度博物館：' + museum.name,
+            desc: museum.summary,
+            cost: museum.cost,
+            address: museum.address
+          };
+        }
         return {
-          time: it.time,
+          time: it.time === '__DAY2_REST_TIME__' ? boat.restTime : it.time,
           kind: it.kind,
           title: it.title,
           desc: it.desc,
@@ -503,7 +619,7 @@
         stay: stay,
         note: d.note,
         photo: d.photo,
-        routeNodes: resolveRouteNodes(d, cruise),
+        routeNodes: resolveRouteNodes(d, cruise, boat, museum),
         items: resolvedItems
       };
     });
@@ -557,6 +673,8 @@
               '<div class="timeline-foot">' +
                 '<span class="timeline-cost">' + it.cost + '</span>' +
                 '<span class="timeline-actions no-print">' +
+                  (it.isBoat ? '<button type="button" class="link-action" style="text-decoration:underline;text-underline-offset:3px;" data-open-boat-modal="1">挑選遊船</button>' : '') +
+                  (it.isMuseum ? '<button type="button" class="link-action" style="text-decoration:underline;text-underline-offset:3px;" data-open-museum-modal="1">挑選博物館</button>' : '') +
                   '<button type="button" class="link-action copy-btn" data-addr="' + safeAddr + '">' + ICONS.copy + '<span>複製地址</span></button>' +
                   '<a class="link-action" href="' + mapsUrl(it.address) + '" target="_blank" rel="noopener noreferrer">' + ICONS.pin + '<span>地圖</span></a>' +
                 '</span>' +
@@ -567,17 +685,25 @@
       }).join('');
 
       var stayLinks = '';
-      if (d.day === 1 || d.day === 2) {
+      if (d.day === 1) {
         stayLinks = '<button type="button" class="link-action no-print" style="text-decoration:underline;text-underline-offset:3px;" data-open-stay-modal="1">挑選住宿</button>';
+      } else if (d.day === 2) {
+        stayLinks =
+          '<button type="button" class="link-action no-print" style="text-decoration:underline;text-underline-offset:3px;" data-open-stay-modal="1">挑選住宿</button>' +
+          '<button type="button" class="link-action no-print" style="text-decoration:underline;text-underline-offset:3px;" data-open-boat-modal="1">挑選遊船</button>';
       } else if (d.day === 3 || d.day === 4) {
-        stayLinks = '<button type="button" class="link-action no-print" style="text-decoration:underline;text-underline-offset:3px;" data-open-cruise-modal="1">郵輪挑選</button>';
+        stayLinks = '<button type="button" class="link-action no-print" style="text-decoration:underline;text-underline-offset:3px;" data-open-cruise-modal="1">挑選郵輪</button>';
       } else if (d.day === 5) {
         stayLinks =
-          '<button type="button" class="link-action no-print" style="text-decoration:underline;text-underline-offset:3px;" data-open-cruise-modal="1">郵輪挑選</button>' +
-          '<button type="button" class="link-action no-print" style="text-decoration:underline;text-underline-offset:3px;" data-open-hanoi-modal="lasiesta">查看住宿卡片</button>';
-      } else if (d.day >= 6 && d.day <= 8) {
+          '<button type="button" class="link-action no-print" style="text-decoration:underline;text-underline-offset:3px;" data-open-cruise-modal="1">挑選郵輪</button>' +
+          '<button type="button" class="link-action no-print" style="text-decoration:underline;text-underline-offset:3px;" data-open-hanoi-modal="lasiesta">查看住宿</button>';
+      } else if (d.day === 7) {
+        stayLinks =
+          '<button type="button" class="link-action no-print" style="text-decoration:underline;text-underline-offset:3px;" data-open-hanoi-modal="metropole">查看住宿</button>' +
+          '<button type="button" class="link-action no-print" style="text-decoration:underline;text-underline-offset:3px;" data-open-museum-modal="1">挑選博物館</button>';
+      } else if (d.day === 6 || d.day === 8) {
         var hFocus = d.day === 6 ? 'lasiesta' : 'metropole';
-        stayLinks = '<button type="button" class="link-action no-print" style="text-decoration:underline;text-underline-offset:3px;" data-open-hanoi-modal="' + hFocus + '">查看住宿卡片</button>';
+        stayLinks = '<button type="button" class="link-action no-print" style="text-decoration:underline;text-underline-offset:3px;" data-open-hanoi-modal="' + hFocus + '">查看住宿</button>';
       }
 
       var visualHtml = d.photo
@@ -621,6 +747,8 @@
         '</article>'
       );
     }).join('');
+
+    updateTabsScrollButtons();
   }
 
   /* ---------- 4. 河內工藝與品質把關 ---------- */
@@ -705,8 +833,8 @@
     var metropolePerPerson = pick(10590, 13900);
     var stay = nbPerPerson + cruisePerPerson + laSiestaPerPerson + metropolePerPerson;
 
-    var carGroupLow = (85 + 35 + 90 + 65 + 25 + 25) * D.FX_USD;
-    var carGroupHigh = (95 + 45 + 100 + 85 + 30 + 25) * D.FX_USD;
+    var carGroupLow = (85 + 90 + 65 + 50) * D.FX_USD;
+    var carGroupHigh = (95 + 100 + 85 + 65) * D.FX_USD;
     if (grp === '4-limo') {
       carGroupLow += 150 * D.FX_USD;
       carGroupHigh += 150 * D.FX_USD;
@@ -749,7 +877,7 @@
       { label: '住宿與遊輪（8 晚）', val: b.stay, color: '#1F5C53' },
       { label: '餐飲、米其林與水療', val: b.dining, color: '#B87D2B' },
       { label: '機票與電子簽證', val: b.flight, color: '#4E6B64' },
-      { label: '專屬座車接駁均攤', val: b.car, color: '#D4A85F' },
+      { label: '跨城 SUV 與 Grab 車資均攤', val: b.car, color: '#D4A85F' },
       { label: '景點門票與手搖船', val: b.tickets, color: '#9EB3AA' }
     ];
 
@@ -862,8 +990,10 @@
   /* ---------- 捲動淡入與導覽列 ---------- */
   function setupScrollEffects() {
     var header = document.getElementById('site-header');
+    var fabDock = document.getElementById('fab-dock');
     function onScroll() {
       header.classList.toggle('is-scrolled', window.scrollY > 40);
+      if (fabDock) fabDock.classList.toggle('is-scrolled-far', window.scrollY > 300);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -917,6 +1047,20 @@
         return;
       }
 
+      var openBoat = e.target.closest('[data-open-boat-modal]');
+      if (openBoat) {
+        renderBoatModal();
+        openDialog('boat-modal');
+        return;
+      }
+
+      var openMuseum = e.target.closest('[data-open-museum-modal]');
+      if (openMuseum) {
+        renderMuseumModal();
+        openDialog('museum-modal');
+        return;
+      }
+
       var modalJump = e.target.closest('[data-modal-jump-day]');
       if (modalJump) {
         var targetDay = parseInt(modalJump.getAttribute('data-modal-jump-day'), 10);
@@ -949,14 +1093,36 @@
         return;
       }
 
+      var pickBoatBtn = e.target.closest('[data-pick-boat-modal]');
+      if (pickBoatBtn) {
+        state.selectedBoat = pickBoatBtn.getAttribute('data-pick-boat-modal');
+        persist();
+        renderBoatModal();
+        renderRouteMap();
+        renderItinerary();
+        showToast('已選擇：' + getBoat().shortName);
+        return;
+      }
+
+      var pickMuseumBtn = e.target.closest('[data-pick-museum-modal]');
+      if (pickMuseumBtn) {
+        state.selectedMuseum = pickMuseumBtn.getAttribute('data-pick-museum-modal');
+        persist();
+        renderMuseumModal();
+        renderItinerary();
+        showToast('已選擇：' + getMuseum().shortName);
+        return;
+      }
+
       var dayTab = e.target.closest('.day-tab');
       if (dayTab) {
         state.activeDay = parseInt(dayTab.getAttribute('data-day'), 10);
         state.expandAllDays = false;
         document.getElementById('toggle-all-days').textContent = '展開完整九日';
         renderItinerary();
-        var activeEl = document.getElementById('tab-day-' + state.activeDay);
-        if (activeEl) activeEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        requestAnimationFrame(function () {
+          scrollActiveDayTabIntoView('smooth');
+        });
         return;
       }
 
@@ -999,7 +1165,7 @@
       }
     });
 
-    ['stay-modal', 'cruise-modal', 'hanoi-stay-modal'].forEach(function (mid) {
+    ['stay-modal', 'cruise-modal', 'hanoi-stay-modal', 'boat-modal', 'museum-modal', 'install-modal'].forEach(function (mid) {
       var dlg = document.getElementById(mid);
       if (!dlg) return;
       dlg.addEventListener('click', function (e) {
@@ -1013,8 +1179,31 @@
     if (cruiseClose) cruiseClose.addEventListener('click', function () { closeDialog('cruise-modal'); });
     var hanoiClose = document.getElementById('hanoi-stay-modal-close');
     if (hanoiClose) hanoiClose.addEventListener('click', function () { closeDialog('hanoi-stay-modal'); });
+    var boatClose = document.getElementById('boat-modal-close');
+    if (boatClose) boatClose.addEventListener('click', function () { closeDialog('boat-modal'); });
+    var museumClose = document.getElementById('museum-modal-close');
+    if (museumClose) museumClose.addEventListener('click', function () { closeDialog('museum-modal'); });
+    var installClose = document.getElementById('install-modal-close');
+    if (installClose) installClose.addEventListener('click', function () { closeDialog('install-modal'); });
 
-    document.getElementById('day-tablist').addEventListener('keydown', function (e) {
+    var dayTablist = document.getElementById('day-tablist');
+    dayTablist.addEventListener('scroll', updateTabsScrollButtons, { passive: true });
+    window.addEventListener('resize', updateTabsScrollButtons, { passive: true });
+
+    var tabsPrev = document.getElementById('tabs-scroll-prev');
+    var tabsNext = document.getElementById('tabs-scroll-next');
+    if (tabsPrev) {
+      tabsPrev.addEventListener('click', function () {
+        dayTablist.scrollBy({ left: -180, behavior: 'smooth' });
+      });
+    }
+    if (tabsNext) {
+      tabsNext.addEventListener('click', function () {
+        dayTablist.scrollBy({ left: 180, behavior: 'smooth' });
+      });
+    }
+
+    dayTablist.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       e.preventDefault();
       var next = state.activeDay + (e.key === 'ArrowRight' ? 1 : -1);
@@ -1026,30 +1215,9 @@
       var target = document.getElementById('tab-day-' + next);
       if (target) {
         target.focus();
-        target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        scrollActiveDayTabIntoView('smooth');
       }
     });
-
-    document.getElementById('trip-start-date').addEventListener('change', function () {
-      if (/^\d{4}-\d{2}-\d{2}$/.test(this.value)) {
-        state.startDate = this.value;
-        persist();
-        renderDateSummary();
-        renderItinerary();
-        renderChecklist();
-      }
-    });
-
-    var presets = document.querySelectorAll('.date-preset');
-    for (var i = 0; i < presets.length; i++) {
-      presets[i].addEventListener('click', function () {
-        state.startDate = this.getAttribute('data-date');
-        persist();
-        renderDateSummary();
-        renderItinerary();
-        renderChecklist();
-      });
-    }
 
     document.getElementById('toggle-all-days').addEventListener('click', function () {
       state.expandAllDays = !state.expandAllDays;
@@ -1120,18 +1288,64 @@
       showToast('已重置勾選狀態');
     });
 
-    document.getElementById('btn-print').addEventListener('click', function () {
-      var prev = state.expandAllDays;
-      if (!prev) {
-        state.expandAllDays = true;
-        renderItinerary();
-      }
-      window.print();
-      if (!prev) {
-        state.expandAllDays = false;
-        renderItinerary();
-      }
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
     });
+
+    var installBtn = document.getElementById('btn-install');
+    if (installBtn) {
+      installBtn.addEventListener('click', function () {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt.userChoice.finally(function () {
+            deferredInstallPrompt = null;
+          });
+        } else {
+          openDialog('install-modal');
+        }
+      });
+    }
+
+    var fabDock = document.getElementById('fab-dock');
+    var fabMenu = document.getElementById('fab-menu');
+    var fabMenuBtn = document.getElementById('fab-menu-btn');
+    var fabTopBtn = document.getElementById('fab-top-btn');
+
+    function closeFabMenu() {
+      if (!fabMenu || !fabMenuBtn) return;
+      fabMenu.hidden = true;
+      fabMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    if (fabMenuBtn && fabMenu) {
+      fabMenuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var nextHidden = !fabMenu.hidden;
+        fabMenu.hidden = nextHidden;
+        fabMenuBtn.setAttribute('aria-expanded', String(!nextHidden));
+      });
+      fabMenu.addEventListener('click', function (e) {
+        if (e.target.closest('.fab-menu-item')) {
+          closeFabMenu();
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (fabDock && !fabDock.contains(e.target)) {
+          closeFabMenu();
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeFabMenu();
+      });
+    }
+
+    if (fabTopBtn) {
+      fabTopBtn.addEventListener('click', function () {
+        closeFabMenu();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
   }
 
   function initChartsWhenReady() {
@@ -1145,9 +1359,10 @@
   }
 
   renderRouteMap();
-  renderDateSummary();
   renderStayModal();
   renderHanoiStayModal('lasiesta');
+  renderBoatModal();
+  renderMuseumModal();
   renderItinerary();
   renderGuide();
   renderBudget();

@@ -191,6 +191,15 @@ a:hover {
   text-decoration: none;
 }
 
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(18, 46, 42, 0.22);
+  flex-shrink: 0;
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -930,12 +939,39 @@ a:hover {
 
 /* ---------- 逐日行程 Tabs ---------- */
 .tabs-bar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 8px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 32px;
+}
+
+.tabs-scroll-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  color: var(--accent);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(18, 46, 42, 0.08);
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.tabs-scroll-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.tabs-scroll-btn[hidden] {
+  display: none;
 }
 
 .tablist {
@@ -945,7 +981,9 @@ a:hover {
   overflow-x: auto;
   scrollbar-width: none;
   scroll-snap-type: inline proximity;
+  -webkit-overflow-scrolling: touch;
   flex: 1;
+  min-width: 0;
 }
 
 .tablist::-webkit-scrollbar {
@@ -1692,19 +1730,44 @@ a:hover {
 }
 
 .footer-credits {
-  margin-top: 28px;
-  padding-top: 22px;
+  margin-top: 24px;
+  padding-top: 20px;
   border-top: 1px solid var(--line-dark);
   font-size: 0.82rem;
   line-height: 1.7;
   color: rgba(247, 245, 239, 0.72);
 }
 
-.footer-credits-title {
-  margin: 0 0 8px;
+.footer-credits-summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--ink-light);
+  color: rgba(247, 245, 239, 0.88);
+  user-select: none;
+}
+
+.footer-credits-summary::-webkit-details-marker {
+  display: none;
+}
+
+.footer-credits-summary:hover {
+  color: #E7BC78;
+}
+
+.footer-credits-summary svg {
+  transition: transform 200ms var(--ease-out);
+}
+
+.footer-credits[open] .footer-credits-summary svg {
+  transform: rotate(180deg);
+}
+
+.footer-credits-body {
+  margin-top: 14px;
 }
 
 .footer-credits p {
@@ -1722,6 +1785,24 @@ a:hover {
   color: #E7BC78;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.footer-agency {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-dark);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.agency-logo-svg {
+  display: block;
+  height: 48px;
+  width: auto;
+  max-width: 100%;
 }
 
 /* ---------- 寧平住宿懸浮介紹視窗 ---------- */
@@ -1797,71 +1878,141 @@ a:hover {
 }
 
 .cruise-modal {
-  width: min(920px, calc(100% - 32px));
-  background-color: var(--deep);
-  border-color: var(--line-dark);
-  color: var(--ink-light);
+  width: min(960px, calc(100% - 32px));
+  background-color: var(--bg);
+  border-color: var(--line);
+  color: var(--ink);
 }
 
 .cruise-modal .stay-modal-inner {
-  padding: 24px 28px;
+  padding: clamp(22px, 3.5vw, 32px);
 }
 
 .cruise-modal-head {
-  border-bottom-color: var(--line-dark);
-  margin-bottom: 18px;
-  padding-bottom: 14px;
+  border-bottom-color: var(--line);
+  margin-bottom: 20px;
+  padding-bottom: 16px;
 }
 
 .cruise-modal .section-lead {
-  color: var(--ink-light-muted);
+  color: var(--ink-muted);
 }
 
 .cruise-modal-close {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--line-dark);
-  color: var(--ink-light);
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
 }
 
 .cruise-modal-close:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: var(--gold);
+  background: var(--accent-soft);
+  border-color: var(--accent);
 }
 
 .cruise-modal .cruise-grid {
-  gap: 14px;
+  gap: 16px;
 }
 
 .cruise-modal .cruise-option {
-  padding: 16px 18px;
+  padding: 20px;
+  background-color: var(--surface);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(18, 46, 42, 0.05);
+}
+
+.cruise-modal .cruise-option:hover {
+  border-color: var(--accent);
+  box-shadow: 0 10px 22px rgba(18, 46, 42, 0.1);
+}
+
+.cruise-modal .cruise-option[aria-pressed="true"] {
+  border-color: var(--gold);
+  background-color: #FFFDF8;
+  box-shadow: inset 0 0 0 1px var(--gold), 0 8px 20px rgba(184, 125, 43, 0.12);
+}
+
+.cruise-modal .cruise-bay {
+  color: var(--gold);
+}
+
+.cruise-modal .cruise-name {
+  color: var(--ink);
+  font-size: 1.38rem;
+}
+
+.cruise-modal .cruise-desc {
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.cruise-modal .cruise-price-row {
+  padding-top: 14px;
+  border-top-color: var(--line);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.cruise-modal .cruise-price {
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.cruise-modal .cruise-price-sub {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.cruise-modal .cruise-option:hover .stay-selected-label {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.cruise-modal .cruise-option[aria-pressed="true"] .stay-selected-label {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: #FFFFFF;
 }
 
 .cruise-modal .cruise-detail-grid {
-  margin-top: 20px;
-  padding-top: 18px;
-  gap: 22px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top-color: var(--line);
+  gap: 24px;
+}
+
+.cruise-modal .feature-list svg {
+  color: var(--accent);
+}
+
+.cruise-modal .cruise-tip-note {
+  border-top-color: var(--line);
+  color: var(--ink-muted);
 }
 
 .cruise-modal .chart-wrap-radar {
-  height: 250px;
+  height: 256px;
 }
 
 .cruise-modal .transfer-strip {
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top-color: var(--line);
 }
 
 .cruise-modal .transfer-item h4 {
   font-size: var(--text-sm);
   font-weight: 700;
-  color: #E7BC78;
+  color: var(--accent);
   margin: 0 0 6px;
 }
 
 .cruise-modal .transfer-item p {
   margin: 0;
   font-size: var(--text-sm);
-  color: var(--ink-light-muted);
+  color: var(--ink-muted);
 }
 
 .modal-footer-link {
@@ -1873,11 +2024,166 @@ a:hover {
 }
 
 .cruise-modal-footer {
-  border-top-color: var(--line-dark);
+  border-top-color: var(--line);
 }
 
 .cruise-modal-footer .link-action {
-  color: #E7BC78;
+  color: var(--accent);
+}
+
+/* ---------- 加到主畫面視窗 ---------- */
+.install-modal {
+  width: min(520px, calc(100% - 32px));
+}
+
+.install-preview {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  margin-bottom: 18px;
+}
+
+.install-preview img {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(18, 46, 42, 0.14);
+  flex-shrink: 0;
+}
+
+.install-preview strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin-bottom: 2px;
+}
+
+.install-preview p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.install-steps {
+  display: grid;
+  gap: 12px;
+}
+
+.install-step {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-soft);
+}
+
+.install-step h4 {
+  margin: 0 0 4px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.install-step p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* ---------- 右下角懸浮快速切換 Dock ---------- */
+.fab-dock {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.fab-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: var(--deep);
+  color: var(--ink-light);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(18, 46, 42, 0.24);
+  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out), opacity 180ms var(--ease-out);
+}
+
+.fab-btn:hover {
+  background-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.fab-btn-menu {
+  padding-inline: 16px;
+}
+
+.fab-btn-top {
+  width: 44px;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+.fab-dock.is-scrolled-far .fab-btn-top {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.fab-menu {
+  display: grid;
+  min-width: 168px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  box-shadow: 0 16px 36px rgba(18, 46, 42, 0.2);
+}
+
+.fab-menu[hidden] {
+  display: none;
+}
+
+.fab-menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.fab-menu-item:hover {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
 }
 
 .stay-modal-card {
@@ -1964,7 +2270,7 @@ a:hover {
 .toast {
   position: fixed;
   right: 24px;
-  bottom: 24px;
+  bottom: 84px;
   z-index: 80;
   padding: 12px 20px;
   border-radius: var(--radius-sm);
@@ -2069,6 +2375,55 @@ a:hover {
     padding: 3px 7px;
     gap: 4px;
     border-width: 1.5px;
+  }
+
+  .tabs-bar {
+    gap: 6px;
+    padding-bottom: 6px;
+  }
+
+  .tablist {
+    gap: 8px;
+    padding-inline: 2px;
+    scroll-padding-inline: 16px;
+  }
+
+  .day-tab {
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background-color: var(--surface);
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+    margin-block: 4px;
+  }
+
+  .day-tab[aria-selected="true"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .day-tab[aria-selected="true"]::after {
+    display: none;
+  }
+
+  .fab-dock {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .fab-btn-menu {
+    width: 44px;
+    padding: 0;
+  }
+
+  .fab-label {
+    display: none;
+  }
+
+  .site-footer {
+    padding-bottom: 84px;
   }
 
   .toast {
