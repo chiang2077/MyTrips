@@ -1,0 +1,83 @@
+{
+  "hero-halong": {
+    "file": "img/hero-halong.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:H%E1%BA%A1_Long_Bay,_Vietnam_(Unsplash_-HtfdIHSbsE).jpg",
+    "title": "File:Hạ Long Bay, Vietnam (Unsplash -HtfdIHSbsE).jpg",
+    "author": "Warren Wong wflwong",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "bich-dong": {
+    "file": "img/bich-dong.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Bich_Dong_Pagoda,_Ninh_Binh,_Vietnam,_20240203_1126_5619.jpg",
+    "title": "File:Bich Dong Pagoda, Ninh Binh, Vietnam, 20240203 1126 5619.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "tam-coc": {
+    "file": "img/tam-coc.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Tam_Coc_from_Summit_-_August_2023.jpg",
+    "title": "File:Tam Coc from Summit - August 2023.jpg",
+    "author": "Anass Sedrati",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "cruise-ship": {
+    "file": "img/cruise-ship.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Halong_Bay_junk.jpg",
+    "title": "File:Halong Bay junk.jpg",
+    "author": "aschaf",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "st-joseph-hanoi": {
+    "file": "img/st-joseph-hanoi.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:St._Joseph%27s_Cathedral_-_50129345872.jpg",
+    "title": "File:St. Joseph's Cathedral - 50129345872.jpg",
+    "author": "John Ragai",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "hanoi-heritage": {
+    "file": "img/hanoi-heritage.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Main_gate_of_the_Temple_of_Literature,_Hanoi,_Vietnam,_20240123_0929_3068.jpg",
+    "title": "File:Main gate of the Temple of Literature, Hanoi, Vietnam, 20240123 0929 3068.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "hanoi-metropole": {
+    "file": "img/hanoi-metropole.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Sofitel_Metropole,_Ng%C3%B4_Quy%E1%BB%81n_-_2022-09-02_01.jpg",
+    "title": "File:Sofitel Metropole, Ngô Quyền - 2022-09-02 01.jpg",
+    "author": "The Hanoian",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "west-lake-hanoi": {
+    "file": "img/west-lake-hanoi.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_T%C3%A2y_ho%C3%A0ng_h%C3%B4n_-_NKS.jpg",
+    "title": "File:Hồ Tây hoàng hôn - NKS.jpg",
+    "author": "NKSTTSSHNVN",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "noi-bai-airport": {
+    "file": "img/noi-bai-airport.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Noibai_T2_gates.jpg",
+    "title": "File:Noibai T2 gates.jpg",
+    "author": "[Tycho] talk , http://shansov.net",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  }
+}
