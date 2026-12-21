@@ -344,6 +344,43 @@ window.VIETNAM_DATA = (function () {
     }
   ];
 
+  var DAY7_MUSEUMS = [
+    {
+      id: 'women',
+      name: '越南婦女博物館',
+      shortName: '越南婦女博物館',
+      style: '多元人文與傳統工藝策展',
+      duration: '建議停留 1.5 至 2 小時',
+      cost: '40,000 VND（語音導覽另租）',
+      hours: '每日 08:00 至 17:00',
+      address: '36 P. Ly Thuong Kiet, Hoan Kiem, Hanoi',
+      summary: '河內口碑最高的深度人文展館之一。四層樓系統呈現越南 54 族的婚俗、生活智慧、傳統織陶工藝與女性在歷史中的關鍵角色，動線清晰、故事感十足。',
+      features: [
+        '四層樓策展完整，從家庭生活延伸至傳統服飾工藝',
+        '提供多語語音導覽，能細聽每一件展品背後的文化脈絡',
+        '距還劍湖與法國區僅短程步行，接續午餐與入住最順路',
+        '館藏藍染、刺繡與漆器素材豐富，為 Day 8 選物先做暖身'
+      ]
+    },
+    {
+      id: 'hoalo',
+      name: '火爐監獄博物館',
+      shortName: '火爐監獄博物館',
+      style: '百年殖民與越戰歷史原址',
+      duration: '建議停留 1.5 至 2 小時',
+      cost: '50,000 VND（語音導覽另租）',
+      hours: '每日 08:00 至 17:00',
+      address: '1 P. Hoa Lo, Hoan Kiem, Hanoi',
+      summary: '建於 19 世紀末法屬時期的歷史遺址，完整保留厚重石砌建築、原始廊道與近現代史料，讓人透過空間與文物貼近越南獨立歷程與越戰歲月。',
+      features: [
+        '法屬殖民時期與越戰雙軸史料保存完整，歷史張力濃厚',
+        '推薦租借語音導覽，配合原址展廳閱讀更能體會時代背景',
+        '展區全在歷史建築群內，動線緊湊不費腳力',
+        '距 Metropole 飯店車程約 5 分鐘，午後移師法國區輕鬆銜接'
+      ]
+    }
+  ];
+
   var ROUTE_STOPS = [
     {
       id: 'ninhbinh',
@@ -391,7 +428,7 @@ window.VIETNAM_DATA = (function () {
       y: 52,
       drive: '市區短程 10 分鐘／返機場 45 分鐘',
       stayLabel: 'Sofitel Legend Metropole Hanoi 2 晚',
-      highlight: '專心逛完一館冷氣博物館後入住百年傳奇飯店，體驗住客專屬防空洞導覽、西湖與絲綢街真實工藝採買及五星 SPA，睡到自然醒搭乘午後班機返台。'
+      highlight: '專心逛完一館深度博物館後入住百年傳奇飯店，體驗住客專屬防空洞導覽、西湖與絲綢街真實工藝採買及精緻越式洗頭或 SPA，睡到自然醒搭乘午後班機返台。'
     }
   ];
 
@@ -414,7 +451,7 @@ window.VIETNAM_DATA = (function () {
       title: '抵達河內 → 直奔寧平稻田散步',
       stay: '__NB_STAY__',
       note: '',
-      photo: { src: 'img/bich-dong.webp', alt: '寧平碧洞與喀斯特田野景致', caption: '寧平三谷田畔慢步' },
+      photo: { src: 'img/bich-dong.webp', alt: '寧平碧洞古寺石橋、山門與喀斯特山谷景致', caption: '寧平碧洞山寺古韻' },
       routeNodes: [
         { label: '內排機場 T2', sub: '10:30 抵・簡餐', leg: 'SUV 2.5h' },
         { label: '寧平稻田旅宿', sub: '15:00 入住', leg: '步行 20m' },
@@ -524,19 +561,19 @@ window.VIETNAM_DATA = (function () {
     {
       day: 7,
       short: '移師五星',
-      title: '室內冷氣博物館 → 百年五星純放空',
+      title: '深度博物館散策 → 百年五星純放空',
       stay: 'Sofitel Legend Metropole Hanoi',
       note: '抵達 Metropole 時請先向禮賓部預約傍晚防空洞導覽。',
       photo: { src: 'img/hanoi-metropole.webp', alt: '河內百年傳奇 Sofitel Legend Metropole 法式殖民白樓外觀', caption: 'Sofitel Legend Metropole Hanoi' },
       routeNodes: [
         { label: 'La Siesta 退房', sub: '10:15 赴法國區', leg: 'Grab 10m' },
-        { label: '冷氣博物館二選一', sub: '10:45 婦女／火爐', leg: '步行 10m' },
+        { label: '__DAY7_MUSEUM__', sub: '10:45 深度參觀', leg: '步行 10m' },
         { label: '法國區隨興午餐', sub: '12:30 Luk Lak 等', leg: '步行 8m' },
         { label: 'Metropole 慢活', sub: '下午茶與防空洞', leg: '' }
       ],
       items: [
         { time: '10:15–10:30', kind: 'indoor', title: '退房搭 Grab 赴 Metropole 寄放行李', desc: '睡到自然醒悠閒退房，10 分鐘車程將行李交給百年傳奇飯店禮賓部並預約防空洞導覽。', cost: '短程 Grab', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
-        { time: '10:45–12:30', kind: 'indoor', title: '冷氣深度博物館二選一', desc: '首選「越南婦女博物館」（四層冷氣展廳細看織陶與人文故事，建議租語音導覽）；若偏好殖民與越戰歷史，可改選車程 5 分鐘的「火爐監獄博物館」。', cost: '博物館 40,000 至 50,000 VND', address: '36 P. Ly Thuong Kiet, Hoan Kiem, Hanoi' },
+        { time: '10:45–12:30', kind: 'culture', isMuseum: true, title: '__DAY7_MUSEUM_TITLE__', desc: '__DAY7_MUSEUM_DESC__', cost: '__DAY7_MUSEUM_COST__', address: '__DAY7_MUSEUM_ADDR__' },
         { time: '12:30–14:00', kind: 'dining', title: '法國區與歌劇院周邊隨興午餐推薦', desc: '靠近飯店無須奔波，推薦順道走訪 Luk Lak（米其林必比登山區風味越菜）、Madame Hien（法屬老宅越菜）或附近歐風咖啡輕食館。', cost: '餐飲自理', address: '4A P. Le Thanh Tong, Hoan Kiem, Hanoi' },
         { time: '14:00–16:45', kind: 'dining', title: '入住百年五星 Metropole・泳池放空與 Le Club 下午茶', desc: '推薦入住歌劇院翼或翻新歷史翼，於優雅白牆庭園與泳池畔放空，午後享受經典法越茶點時光。', cost: '下午茶約 750,000 VND', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
         { time: '17:00 / 18:00', kind: 'culture', title: '住客專屬 Path of History 百年防空洞導覽', desc: '隨專人步入 1960 年代越戰期間真實使用、整修保存至今的地下歷史迴廊，感受傳奇飯店的時光厚度。', cost: '住客專屬免費', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
@@ -546,22 +583,22 @@ window.VIETNAM_DATA = (function () {
     {
       day: 8,
       short: '真工藝採買',
-      title: '西湖永續織品・老城選物與五星 SPA',
+      title: '西湖永續織品・老城選物與精緻越式洗頭',
       stay: 'Sofitel Legend Metropole Hanoi',
-      note: '中午買完手工黑巧克力後先送回冷氣房保管，午後輕裝漫步最愜意。',
+      note: '中午買完手工黑巧克力後先送回飯店房間妥善保管，輕裝再出門逛街最愜意。',
       photo: { src: 'img/west-lake-hanoi.webp', alt: '河內西湖寧靜湖畔與城市遠景', caption: '西湖畔慢步與工藝採買' },
       routeNodes: [
         { label: '西湖畔選物', sub: '10:15 藍染與咖啡', leg: 'Grab 18m' },
         { label: '還劍湖南與 Marou', sub: '12:00 午餐可可', leg: 'Grab 8m' },
-        { label: '回房放貨小憩', sub: '13:30 保冷午休', leg: '步行 10m' },
-        { label: '絲綢街與 SPA', sub: '15:00 選物・17:15', leg: '' }
+        { label: '回飯店放戰利品', sub: '13:30 輕裝續逛', leg: '步行 8m' },
+        { label: '絲綢街與越式洗頭', sub: '14:00 選物・17:00', leg: '' }
       ],
       items: [
         { time: '10:15–11:45', kind: 'culture', title: '西湖畔慢步：Kilomet109 與 Oriberry 小農咖啡', desc: '睡飽後搭 Grab 赴西湖畔，選購登上倫敦設計雙年展的天然藍染永續服飾，順遊同街 28 號採買越南在地小農阿拉比卡精品豆。', cost: '採買自理', address: '64 P. Quang An, Tay Ho, Hanoi' },
-        { time: '12:00–13:30', kind: 'dining', title: '還劍湖南側隨興午餐 ＋ Maison Marou 旗艦店', desc: '午餐推薦鄰近的 Phở 10 Lý Quốc Sư、烤肉米線或法國區小館，飯後步行至 Maison Marou 吹冷氣享用熱可可並挑選單一產區黑巧克力禮盒。', cost: '餐飲與禮盒自理', address: '91 P. Tho Nhuom, Cua Nam, Hanoi' },
-        { time: '13:30–15:00', kind: 'indoor', title: '戰利品回房保冷並悠閒午休', desc: '將細膩巧克力送回冷氣房安心保存，在飯店小憩補充體力。', cost: '住宿內含', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
-        { time: '15:00–16:45', kind: 'culture', title: '絲綢街與法國區職人選物巡禮', desc: '依序漫遊 Tanmy Design、SilkyVietnam、Hanoia Press Club 新旗艦（緊鄰飯店）與 Anne’s Maison 質感腰果禮盒，透明定價免殺價。', cost: '採買自理', address: '12 P. Ly Dao Thanh, Hoan Kiem, Hanoi' },
-        { time: '17:15–19:15', kind: 'dining', title: 'Le Spa du Metropole 舒壓芳療收尾', desc: '以五星水療溫柔舒緩整趟旅程的步履，晚間於飯店酒吧或法國區輕鬆收尾。', cost: 'SPA 約 NT$ 2,500 至 3,500／人', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' }
+        { time: '12:00–13:30', kind: 'dining', title: '還劍湖南側隨興午餐 ＋ Maison Marou 旗艦店', desc: '午餐推薦鄰近的 Phở 10 Lý Quốc Sư、烤肉米線或法國區小館，飯後步行至 Maison Marou 慢享熱可可並挑選單一產區黑巧克力禮盒。', cost: '餐飲與禮盒自理', address: '91 P. Tho Nhuom, Cua Nam, Hanoi' },
+        { time: '13:30–14:00', kind: 'indoor', title: '回 Metropole 放戰利品・不午休輕裝續逛', desc: '把剛買好的手工黑巧克力與上午選品送回飯店房間保冷安置，不用特別午休，卸下提袋後馬上輕裝出發繼續逛。', cost: '住宿內含', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
+        { time: '14:00–16:45', kind: 'culture', title: '絲綢街與法國區職人選物巡禮', desc: '留足近三小時從容漫遊 Tanmy Design、SilkyVietnam、Hanoia Press Club 新旗艦（緊鄰飯店）與 Anne’s Maison 質感腰果禮盒，透明定價免殺價。', cost: '採買自理', address: '12 P. Ly Dao Thanh, Hoan Kiem, Hanoi' },
+        { time: '17:00–19:00', kind: 'dining', title: '精緻越式草本洗頭體驗（或選配飯店 SPA）', desc: '安排 60 至 90 分鐘高質感越式養生洗頭（Gội đầu dưỡng sinh），包含溫熱草本湯浴、頭皮與肩頸深層舒壓及吹整。推薦口碑精品館：HIÊN — Vietnamese Wellness Spa（古宅木質調、十種草本客製）、Ve’Hanoi Wellness & Spa（Meritel 飯店內五星規格）或 La Spa（老城靜謐精品館）；若偏好留在飯店亦可改選 Le Spa du Metropole。', cost: '精品越式洗頭約 400k 至 800k VND（約 NT$ 520 至 1,040）', address: 'HIEN Vietnamese Wellness Spa, Hoan Kiem, Hanoi' }
       ]
     },
     {
@@ -600,11 +637,13 @@ window.VIETNAM_DATA = (function () {
     { id: 'trung-nguyen', name: 'Trung Nguyên Legend', cat: 'cafe', badge: '經典濾壺禮盒', day: '自由順遊', hours: '每日 06:30 至 22:30', addr: '5 P. Ly Quoc Su, Hoan Kiem, Hanoi', desc: '適合挑選傳統越式滴滴壺（Phin）套組與典雅深焙禮盒，自用送禮兩相宜。' },
     { id: 'annes', name: 'Anne’s Maison', cat: 'gift', badge: '精選帶皮腰果禮盒', day: 'Day 8 午後', hours: '每日 09:00 至 22:00', addr: '119 P. Hang Buom, Hoan Kiem, Hanoi', desc: '門市整潔衛生、包裝體面精緻且支援刷卡，一站購齊飽滿腰果、果乾與咖啡好禮。' },
     { id: 'star-kitchen', name: 'Star Kitchen', cat: 'gift', badge: '日籍團隊嚴選品管', day: 'Day 8 選配', hours: '每日 09:00 至 21:00', addr: '15B P. Duong Thanh, Hoan Kiem, Hanoi', desc: '主打精緻獨立小包裝多口味腰果禮盒與餅乾，貼合台灣旅客送禮習慣。' },
-    { id: 'trang-tien', name: 'Trang Tien Plaza', cat: 'gift', badge: '法式精品百貨', day: 'Day 8 選配', hours: '每日 09:00 至 22:00', addr: '24 P. Hai Ba Trung, Hoan Kiem, Hanoi', desc: '距 Metropole 步行 5 分鐘，冷氣涼爽且環境優雅，適合午後順遊國際精品與居家香氛。' },
+    { id: 'trang-tien', name: 'Trang Tien Plaza', cat: 'gift', badge: '法式精品百貨', day: 'Day 8 選配', hours: '每日 09:00 至 22:00', addr: '24 P. Hai Ba Trung, Hoan Kiem, Hanoi', desc: '距 Metropole 步行 5 分鐘，空間優雅寬敞，適合午後順遊國際精品與居家香氛。' },
     { id: 'phat-diem', name: '發豔大教堂', cat: 'culture', badge: '國家歷史遺蹟', day: 'Day 2 下午', hours: '週一至六 05:00 至 18:00', addr: '75 Phat Diem Dong, Kim Son, Ninh Binh', desc: '1875 至 1899 年興建，石造新哥德與越南飛簷結構完美融合，52 根鐵木巨柱氣勢恢宏。' },
     { id: 'thang-long', name: '昇龍皇城與 D67 碉堡', cat: 'culture', badge: '世界文化遺產', day: 'Day 6 上午', hours: '週二至日 08:00 至 17:00', addr: '19C P. Hoang Dieu, Ba Dinh, Hanoi', desc: '見證歷代皇朝風華的考古遺址，以及保存完好的越戰地下軍事指揮空間。' },
-    { id: 'women-museum', name: '越南婦女博物館', cat: 'culture', badge: '高水準冷氣策展', day: 'Day 7 上午', hours: '每日 08:00 至 17:00', addr: '36 P. Ly Thuong Kiet, Hoan Kiem, Hanoi', desc: '四層樓系統呈現各民族婚俗、織陶工藝與歷史角色，推薦租借多語語音導覽細細聆聽。' },
-    { id: 'hoa-lo', name: '火爐監獄博物館', cat: 'culture', badge: '殖民與越戰原址', day: 'Day 7 選配', hours: '每日 08:00 至 17:00', addr: '1 P. Hoa Lo, Hoan Kiem, Hanoi', desc: '全室內史料展區規劃完善，是避開正午烈日並讀懂北越近現代史的絕佳據點。' },
+    { id: 'women-museum', name: '越南婦女博物館', cat: 'culture', badge: '高水準人文策展', day: 'Day 7 上午', hours: '每日 08:00 至 17:00', addr: '36 P. Ly Thuong Kiet, Hoan Kiem, Hanoi', desc: '四層樓系統呈現各民族婚俗、織陶工藝與歷史角色，推薦租借多語語音導覽細細聆聽。' },
+    { id: 'hoa-lo', name: '火爐監獄博物館', cat: 'culture', badge: '殖民與越戰原址', day: 'Day 7 選配', hours: '每日 08:00 至 17:00', addr: '1 P. Hoa Lo, Hoan Kiem, Hanoi', desc: '全室內史料展區規劃完善，是貼近並讀懂北越近現代史的經典據點。' },
+    { id: 'hien-spa', name: 'HIÊN — Vietnamese Wellness Spa', cat: 'wellness', badge: '古宅草本越式洗頭', day: 'Day 8 傍晚', hours: '每日 09:00 至 22:00', addr: 'HIEN Vietnamese Wellness Spa, Hoan Kiem, Hanoi', desc: '高質感法越木質空間搭配鉢場陶器，主打十種天然草本客製養生洗頭（Gội đầu dưỡng sinh），頭皮與肩頸釋壓感極佳。' },
+    { id: 'vehanoi-spa', name: 'Ve’Hanoi Wellness & Spa', cat: 'wellness', badge: '五星飯店規格洗頭', day: 'Day 8 傍晚', hours: '每日 09:00 至 22:00', addr: 'Meritel Hanoi, 151-153 Hang Bong, Hoan Kiem, Hanoi', desc: '座落於老城五星 Meritel Hanoi 飯店內，提供草本養生洗頭結合蒸氣與芳療體驗，環境靜謐且服務細緻。' },
     { id: 'gia', name: 'Nhà hàng Gia', cat: 'dining', badge: '米其林一星', day: 'Day 6 晚餐', hours: '週二至四 18:00 至 20:30 入座', addr: '61 P. Van Mieu, Dong Da, Hanoi', desc: '當代越南 Fine Dining 代表作，以風土研究與發酵技法構築 12 道令人驚豔的季節菜單。' },
     { id: 'luk-lak', name: 'Luk Lak', cat: 'dining', badge: '米其林必比登推介', day: 'Day 7 午餐', hours: '每日 07:30 至 21:30', addr: '4A P. Le Thanh Tong, Hoan Kiem, Hanoi', desc: '細膩詮釋北越山區風味的質感餐廳，招牌黃皮葉烤五花與糯米塞乳鴿極具記憶點。' },
     { id: 'a-ban', name: 'A Bản Mountain Dew', cat: 'dining', badge: '米其林入選', day: 'Day 6 午餐', hours: '10:00 至 14:00／17:00 至 23:00', addr: '76 P. Tran Phu, Ba Dinh, Hanoi', desc: '專注呈現北越少數民族料理的摩登空間，香氣鮮明立體，距昇龍皇城相當順路。' },
@@ -653,7 +692,7 @@ window.VIETNAM_DATA = (function () {
       items: [
         { id: 'c7', text: '於官網申請越南電子簽證（E-Visa，約 US$ 25／人）並列印紙本隨身攜帶' },
         { id: 'c8', text: '預約專屬冷氣座車：機場直達寧平、寧平短程（含發豔）、寧平直奔碼頭與返程送機' },
-        { id: 'c9', text: '預訂 A Bản Mountain Dew、Luk Lak 午餐與 Day 8 Metropole SPA 時段' },
+        { id: 'c9', text: '預訂 A Bản Mountain Dew、Luk Lak 午餐與 Day 8 精緻越式洗頭（或 SPA）時段' },
         { id: 'c10', text: '開通越南 eSIM 上網方案，並預先下載 Grab 綁定信用卡方便市區短程叫車' }
       ]
     },
@@ -689,6 +728,7 @@ window.VIETNAM_DATA = (function () {
     CRUISES: CRUISES,
     NINH_BINH_STAYS: NINH_BINH_STAYS,
     HANOI_STAYS: HANOI_STAYS,
+    DAY7_MUSEUMS: DAY7_MUSEUMS,
     ROUTE_STOPS: ROUTE_STOPS,
     PACE_DATA: PACE_DATA,
     BASE_ITINERARY: BASE_ITINERARY,
