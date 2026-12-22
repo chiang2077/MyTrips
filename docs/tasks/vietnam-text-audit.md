@@ -1,6 +1,6 @@
 # 越南頁全站文字核對、平價老店與飯店地址
 
-- status：🟡 交審（待使用者說「合併」）
+- status：✅ 已合併進 main（PR #92，2026-12-22 使用者下令「三個都合併」）
 - assignee：Claude（公司機自行動手）
 - lead：Claude
 - branch：feat/2027vietnam-text-audit
