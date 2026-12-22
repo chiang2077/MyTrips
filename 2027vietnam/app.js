@@ -65,7 +65,6 @@
     copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
     arrow: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
     swap: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>',
-    ship: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>'
   };
 
   function persist() {
@@ -139,6 +138,17 @@
 
   function getMuseum() {
     return D.DAY7_MUSEUMS.find(function (m) { return m.id === state.selectedMuseum; }) || D.DAY7_MUSEUMS[0];
+  }
+
+  /* 飯店全名寫成「中文名（原文名）」：中文當標題，原文供訂房與叫車對照 */
+  function stayNameZh(s) {
+    return s.name.split('（')[0];
+  }
+
+  function stayTitleHtml(s) {
+    var original = s.name.slice(stayNameZh(s).length).replace(/^（|）$/g, '');
+    return '<h3>' + escapeHtml(stayNameZh(s)) + '</h3>' +
+      (original ? '<p class="picker-original" lang="en">' + escapeHtml(original) + '</p>' : '');
   }
 
   /* 有實景照片就用照片；找不到可公開使用的照片時改用手繪插畫，不拿別處照片充數 */
@@ -410,8 +420,8 @@
 
   /* ---------- 1. 四章節視覺卡與互動路線圖 ---------- */
   function getStopStayText(stop) {
-    if (stop.id === 'ninhbinh') return getNbStay().shortName + '（2 晚）';
-    if (stop.id === 'halong') return getHalongStay().shortName + ' ＋ ' + getCruiseCombo().name;
+    if (stop.id === 'ninhbinh') return stayNameZh(getNbStay()) + '（2 晚）';
+    if (stop.id === 'halong') return stayNameZh(getHalongStay()) + ' ＋ ' + getCruiseCombo().name;
     return stop.stayLabel;
   }
 
@@ -466,18 +476,6 @@
     }).join('');
 
     var stop = D.ROUTE_STOPS.find(function (s) { return s.id === state.selectedStop; }) || D.ROUTE_STOPS[0];
-    var actionBtns = '';
-    if (stop.id === 'ninhbinh') {
-      actionBtns = '<button type="button" class="btn-decision" data-open-stay-modal="1">' + ICONS.swap + '<span>挑選寧平住宿</span></button>';
-    } else if (stop.id === 'halong') {
-      actionBtns =
-        '<button type="button" class="btn-decision" data-open-halong-stay-modal="1">' + ICONS.swap + '<span>挑岸邊飯店</span></button>' +
-        '<button type="button" class="btn-decision-outline" data-open-cruise-modal="1">' + ICONS.ship + '<span>雙日郵輪</span></button>';
-    } else {
-      var hId = stop.id === 'metropole' ? 'metropole' : 'lasiesta';
-      actionBtns = '<button type="button" class="btn-decision-outline" data-open-hanoi-modal="' + hId + '">查看飯店介紹</button>';
-    }
-
     document.getElementById('stop-detail-panel').innerHTML =
       '<div class="stop-head">' +
         ART.icon(stop.art, 'stop-art') +
@@ -490,10 +488,6 @@
       '<div class="stop-list">' +
         '<div class="stop-row"><span class="stop-row-label">交通銜接</span><span class="stop-row-val">' + stop.drive + '</span></div>' +
         '<div class="stop-row"><span class="stop-row-label">目前選擇</span><span class="stop-row-val">' + escapeHtml(getStopStayText(stop)) + '</span></div>' +
-      '</div>' +
-      '<div class="stop-actions">' +
-        '<button type="button" class="btn-accent" data-jump-day="' + stop.jumpDay + '">查看這段行程 ' + ICONS.arrow + '</button>' +
-        actionBtns +
       '</div>';
 
     var legs = document.querySelectorAll('[data-leg]');
@@ -518,7 +512,7 @@
           stayVisual(s, 'picker-card-photo') +
           '<div>' +
             '<span class="picker-badge">' + escapeHtml(s.tagLabel || s.style) + '</span>' +
-            '<h3>' + escapeHtml(s.shortName) + '</h3>' +
+            stayTitleHtml(s) +
             '<div class="picker-meta">' + escapeHtml(s.distance) + '</div>' +
             '<p class="picker-summary">' + escapeHtml(s.summary) + '</p>' +
             '<ul class="stay-features">' +
@@ -550,7 +544,7 @@
           stayVisual(h, 'picker-card-photo') +
           '<div>' +
             '<span class="picker-badge">' + escapeHtml(h.tagLabel) + '</span>' +
-            '<h3>' + escapeHtml(h.shortName) + '</h3>' +
+            stayTitleHtml(h) +
             '<div class="picker-meta">' + escapeHtml(h.distance) + '</div>' +
             '<p class="picker-summary">' + escapeHtml(h.summary) + '</p>' +
             '<ul class="stay-features">' +
@@ -676,7 +670,7 @@
           photoHtml +
           '<div>' +
             '<span class="picker-badge">' + escapeHtml(s.stayDays) + '</span>' +
-            '<h3>' + escapeHtml(s.name) + '</h3>' +
+            stayTitleHtml(s) +
             '<div class="picker-meta">' + escapeHtml(s.distance) + '</div>' +
             '<p class="picker-summary">' + escapeHtml(s.summary) + '</p>' +
             '<ul class="stay-features">' +
@@ -817,14 +811,14 @@
       var routeNodes = d.routeNodes || [];
 
       if (d.day === 1) {
-        stay = nbStay.shortName;
+        stay = stayNameZh(nbStay);
       } else if (d.day === 2) {
-        stay = nbStay.shortName;
+        stay = stayNameZh(nbStay);
         title = boat.dayTitle;
       } else if (d.day === 3) {
-        stay = hlStay.shortName;
+        stay = stayNameZh(hlStay);
       } else if (d.day === 4) {
-        stay = hlStay.shortName;
+        stay = stayNameZh(hlStay);
         short = combo.id === 'twin-secret' ? '蘭哈灣船' : '下龍核心船';
         title = combo.day4Subtitle;
         routeNodes = combo.day4RouteNodes;
@@ -927,7 +921,7 @@
       cards.push({
         eyebrow: '今晚下榻（2 晚）',
         visual: stayVisual(nbStay, 'decision-thumb'),
-        title: nbStay.shortName,
+        title: stayNameZh(nbStay),
         meta: nbStay.priceRangeTwd,
         btn: '<button type="button" class="btn-decision no-print" data-open-stay-modal="1">' + ICONS.swap + '<span>切換住宿（3 選 1）</span></button>'
       });
@@ -945,7 +939,7 @@
       cards.push({
         eyebrow: '下龍灣岸邊連住（2 晚）',
         visual: stayVisual(hlStay, 'decision-thumb'),
-        title: hlStay.shortName,
+        title: stayNameZh(hlStay),
         meta: hlStay.priceRangeTwd + '・' + hlStay.tagLabel,
         btn: '<button type="button" class="btn-decision no-print" data-open-halong-stay-modal="1">' + ICONS.swap + '<span>切換飯店（3 選 1）</span></button>'
       });
@@ -1250,12 +1244,12 @@
     bar.innerHTML =
       '<div class="pick-summary-card">' +
         stayVisual(getNbStay(), 'pick-thumb') +
-        '<div class="pick-summary-text"><div class="pick-summary-lbl">寧平住宿（2 晚）</div><div class="pick-summary-name">' + escapeHtml(getNbStay().shortName) + '</div></div>' +
+        '<div class="pick-summary-text"><div class="pick-summary-lbl">寧平住宿（2 晚）</div><div class="pick-summary-name">' + escapeHtml(stayNameZh(getNbStay())) + '</div></div>' +
         '<button type="button" class="chapter-btn-pick" data-open-stay-modal="1">切換 ⇄</button>' +
       '</div>' +
       '<div class="pick-summary-card">' +
         stayVisual(getHalongStay(), 'pick-thumb') +
-        '<div class="pick-summary-text"><div class="pick-summary-lbl">下龍灣岸邊飯店（2 晚）</div><div class="pick-summary-name">' + escapeHtml(getHalongStay().shortName) + '</div></div>' +
+        '<div class="pick-summary-text"><div class="pick-summary-lbl">下龍灣岸邊飯店（2 晚）</div><div class="pick-summary-name">' + escapeHtml(stayNameZh(getHalongStay())) + '</div></div>' +
         '<button type="button" class="chapter-btn-pick" data-open-halong-stay-modal="1">切換 ⇄</button>' +
       '</div>' +
       '<div class="pick-summary-card">' +
@@ -1528,7 +1522,7 @@
         renderRouteMap();
         renderItinerary();
         renderBudget();
-        showToast('已選用：' + getHalongStay().shortName);
+        showToast('已選用：' + stayNameZh(getHalongStay()));
         return;
       }
 
@@ -1552,7 +1546,7 @@
         renderRouteMap();
         renderItinerary();
         renderBudget();
-        showToast('已選用：' + getNbStay().shortName);
+        showToast('已選用：' + stayNameZh(getNbStay()));
         return;
       }
 
