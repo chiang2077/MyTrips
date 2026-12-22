@@ -184,6 +184,11 @@
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
   }
 
+  /* 店家地圖用「原名＋地址」搜尋，才會直接落在那家店，不是路口 */
+  function guideMapQuery(g) {
+    return (g.mapName || stayNameOriginal(g) || g.name) + ', ' + g.addr;
+  }
+
   function showToast(msg) {
     var el = document.getElementById('toast');
     if (!el) return;
@@ -1178,7 +1183,7 @@
               '<span>' + escapeHtml(g.hours) + '</span>' +
               '<span class="no-print" style="display:inline-flex; gap:12px;">' +
                 '<button type="button" class="link-action copy-btn" data-addr="' + escapeHtml(g.addr) + '">複製</button>' +
-                '<a class="link-action" href="' + mapsUrl(g.addr) + '" target="_blank" rel="noopener noreferrer">地圖</a>' +
+                '<a class="link-action" href="' + mapsUrl(guideMapQuery(g)) + '" target="_blank" rel="noopener noreferrer">地圖</a>' +
               '</span>' +
             '</div>' +
           '</article>'
