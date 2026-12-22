@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261222d">
+  <link rel="stylesheet" href="styles.css?v=20261223a">
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 </head>
 <body>
@@ -154,46 +154,27 @@
 
     <div class="art-band band-hanoi" data-band="hanoi" aria-hidden="true"></div>
 
-    <!-- 3. 河內真實工藝與味蕾（不對稱雜誌三圖拼貼） -->
+    <!-- 3. 河內：一屏翻完的站點冊。左邊看一站、右邊是總目錄；手機左右滑 -->
     <section class="section" id="hanoi">
       <div class="container">
-        <div class="hanoi-editorial reveal">
-          <div class="hanoi-mosaic" aria-label="河內實景拼貼">
-            <figure class="mosaic-main">
-              <img src="img/hanoi-heritage.webp" alt="河內文廟－國子監綠意盎然的對稱紅磚大道，參天古樹遮蔭通往百年古樸山門" width="1920" height="1282" loading="lazy">
-              <figcaption>文廟古樹庭院</figcaption>
-            </figure>
-            <figure class="mosaic-side">
-              <img src="img/old-quarter-night.webp" alt="河內老城夜裡擠滿人的小吃街" width="1920" height="1280" loading="lazy">
-              <figcaption>老城夜街</figcaption>
-            </figure>
-            <figure class="mosaic-side">
-              <img src="img/west-lake-hanoi.webp" alt="河內西湖寧靜湖畔與城市夕陽遠景" width="1920" height="1280" loading="lazy">
-              <figcaption>西湖永續選物街區</figcaption>
-            </figure>
-          </div>
-          <div class="hanoi-editorial-copy">
-            <h2 class="section-heading">河內工藝與平價老店</h2>
-            <p class="section-lead">天然漆器、古越灰釉柴燒陶、藍染織品，還有在地人吃的老店小吃。</p>
-          </div>
+        <div class="section-head reveal">
+          <h2 class="section-heading">河內值得停下來的 <span id="guide-total">27</span> 站</h2>
         </div>
 
-        <div class="guide-controls no-print reveal">
-          <div class="segmented" id="guide-filters" role="group" aria-label="篩選河內推薦分類">
-            <button type="button" class="seg-btn" data-cat="all" aria-pressed="true">全部精選</button>
-            <button type="button" class="seg-btn" data-cat="craft" aria-pressed="false"><span class="seg-art" data-icon="vase"></span>漆器陶瓷</button>
-            <button type="button" class="seg-btn" data-cat="textile" aria-pressed="false"><span class="seg-art" data-icon="textile"></span>織品刺繡</button>
-            <button type="button" class="seg-btn" data-cat="cafe" aria-pressed="false"><span class="seg-art" data-icon="phin"></span>咖啡可可</button>
-            <button type="button" class="seg-btn" data-cat="dining" aria-pressed="false"><span class="seg-art" data-icon="dine"></span>平價老店</button>
-            <button type="button" class="seg-btn" data-cat="culture" aria-pressed="false"><span class="seg-art" data-icon="temple"></span>歷史場館</button>
-            <button type="button" class="seg-btn" data-cat="wellness" aria-pressed="false"><span class="seg-art" data-icon="spa"></span>舒壓洗頭</button>
-            <button type="button" class="seg-btn" data-cat="gift" aria-pressed="false"><span class="seg-art" data-icon="gift"></span>質感好禮</button>
-            <button type="button" class="seg-btn" data-cat="wishlist" aria-pressed="false">收藏 (<span id="wish-count">0</span>)</button>
-          </div>
-          <input type="search" id="guide-search" class="search-input" placeholder="搜尋店名或風味" aria-label="搜尋河內工藝與餐飲">
-        </div>
+        <div class="segmented guide-filters no-print" id="guide-filters" role="group" aria-label="篩選河內站點分類"></div>
 
-        <div class="guide-grid reveal" id="guide-grid"></div>
+        <div class="guide-stage reveal">
+          <div class="guide-view">
+            <figure class="guide-scene" id="guide-scene" aria-hidden="true"></figure>
+            <div class="guide-deck" id="guide-grid" tabindex="0" role="group" aria-label="河內站點，可左右捲動"></div>
+            <div class="guide-nav no-print">
+              <button type="button" class="guide-step" data-guide-step="-1" aria-label="上一站">‹</button>
+              <span class="tabular" id="guide-pos" aria-live="polite"></span>
+              <button type="button" class="guide-step" data-guide-step="1" aria-label="下一站">›</button>
+            </div>
+          </div>
+          <nav class="guide-index no-print" id="guide-index" aria-label="河內站點目錄"></nav>
+        </div>
 
         <details class="quality-details reveal">
           <summary>
@@ -331,7 +312,7 @@
           </svg>
         </summary>
         <div class="footer-credits-body">
-          <p>照片已縮圖、壓縮，並依版面裁切顯示。<br>「相同方式分享」（BY-SA、BY-NC-SA）的照片，本站改作後的版本沿用原圖授權。</p>
+          <p>照片已縮圖、壓縮，並依版面裁切顯示；首屏照片另由程式改繪成水墨版。<br>「相同方式分享」（BY-SA、BY-NC-SA）的照片，本站改作後的版本沿用原圖授權。</p>
           <ul>
             <li><a href="https://commons.wikimedia.org/wiki/File:H%E1%BA%A1_Long_Bay,_Vietnam_(Unsplash_-HtfdIHSbsE).jpg">Hạ Long Bay, Vietnam (Unsplash -HtfdIHSbsE).jpg</a>，Warren Wong wflwong，<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Bich_Dong_Pagoda,_Ninh_Binh,_Vietnam,_20240203_1126_5619.jpg">Bich Dong Pagoda, Ninh Binh, Vietnam, 20240203 1126 5619.jpg</a>，Jakub Hałun，<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
@@ -368,8 +349,8 @@
         </div>
       </details>
 
-      <div class="footer-agency" aria-label="長肜旅行社">
-        <img src="assets/agency-logo.svg" alt="長肜旅行社" class="agency-logo-svg" width="352" height="60">
+      <div class="footer-agency" id="agency-sign">
+        <img src="assets/agency-logo.webp" alt="長肜旅行社" class="agency-svg" width="1320" height="640" loading="lazy">
       </div>
     </div>
   </footer>
@@ -635,8 +616,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=20261222d"></script>
-  <script src="art.js?v=20261222d"></script>
-  <script src="app.js?v=20261222d"></script>
+  <script src="data.js?v=20261223a"></script>
+  <script src="art.js?v=20261223a"></script>
+  <script src="living.js?v=20261223a"></script>
+  <script src="app.js?v=20261223a"></script>
 </body>
 </html>

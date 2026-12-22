@@ -409,53 +409,57 @@ window.VIETNAM_DATA = (function () {
   ];
 
   /* ---------- 寧平稻田旅宿（3 選 1） ---------- */
+  /* 房價：Booking.com 2026-12-23 查 2027-05-22 入住 2 晚、2 人 1 房、含早餐，除以 2 換算（1 USD = 33.1 TWD）。上限每晚 US$ 150 */
   var NINH_BINH_STAYS = [
     {
-      id: 'lalita',
-      scene: 'lalita',
-      name: '拉莉塔精品水療飯店（Lalita Boutique Hotel & Spa Ninh Binh）',
-      shortName: '拉莉塔水療',
-      tagLabel: '質感與預算黃金平衡',
-      style: '現代越式精品平衡之選',
-      pricePerNightTwd: 2600,
-      priceRangeTwd: 'NT$ 2,200 至 3,000／晚（雙人房）',
-      distance: '步行約 15 分鐘至三谷街區',
-      summary: '現代簡約美學結合溫潤木質，大片落地窗與陽台正對石山與田園。清潔度、床品與口碑水療 SPA 皆在水準之上。',
-      features: ['山景與稻田視野陽台房', '戶外泳池與獨立水療館', '步行即達在地精選咖啡館', '免費單車自由探索三谷'],
-      address: 'Tam Coc - Bich Dong, Ninh Thang, Nam Hoa Lu Ward, Ninh Binh',
-      phone: '+84 229 3844 888',
+      id: 'peaceful',
+      scene: 'peaceful',
+      name: '三谷靜謐自然（Tam Coc Peaceful Nature）',
+      shortName: '三谷靜謐自然',
+      tagLabel: '首選・石山就在泳池後面',
+      style: '石山環抱的泳池木屋',
+      pricePerNightTwd: 3200,
+      priceRangeTwd: 'NT$ 2,900 至 3,500／晚（US$ 87 至 106）',
+      distance: '步行 10 分鐘到三谷碼頭',
+      pierLeg: '步行 10m',
+      summary: '整排石灰岩山立在泳池後方，陽台對著草澤與山谷。離街區 10 分鐘腳程，晚上又夠安靜。',
+      features: ['山景泳池，木屋前就是荷塘與稻田', '走得到碼頭與三谷街區', 'Booking 9.6 分，1,199 則評論', '含早餐與免費單車'],
+      address: '6WCQ+8Q, Nam Hoa Lu, Ninh Binh',
+      phone: '+84 835 265 222',
       photo: null
     },
     {
-      id: 'ricefields',
-      scene: 'ricefields',
-      name: '三谷稻田度假村（Tam Coc Rice Fields Resort）',
-      shortName: '三谷稻田',
-      tagLabel: '推門即金黃稻浪',
-      style: '沉浸金黃稻浪高性價比',
-      pricePerNightTwd: 1900,
-      priceRangeTwd: 'NT$ 1,600 至 2,200／晚（雙人房）',
-      distance: '距三谷碼頭約 4 公里・單車約 20 分鐘',
-      summary: '座落於稻田正中央的田園木竹度假小屋。五月下旬推開陽台門便被金黃稻浪與喀斯特奇峰溫柔包圍，坐擁田畔戶外泳池。',
-      features: ['零遮蔽 180 度稻浪景觀陽台', '田畔無邊際感戶外泳池', '獨棟平房安靜不受打擾', '含每日豐盛早餐與免費單車'],
-      address: 'Group 1, Hai Nham Hamlet, Ninh Hai, Nam Hoa Lu Ward, Ninh Binh',
-      phone: '+84 229 656 9656',
+      id: 'chezcao',
+      scene: 'chezcao',
+      name: '稻田生態小屋（ChezCao Rice Field Ecolodge Ninh Binh）',
+      shortName: '稻田生態小屋',
+      tagLabel: '稻田正中央',
+      style: '石砌小屋與開窗稻浪',
+      pricePerNightTwd: 2700,
+      priceRangeTwd: 'NT$ 2,100 至 3,400／晚（US$ 63 至 104）',
+      distance: '叫車 9 分鐘到三谷碼頭',
+      pierLeg: 'Grab 9m',
+      summary: '石牆、老木與藍綠窗，躺椅直接擺在稻田邊，遠處一排石山。安靜與稻浪最純粹，但出入都要叫車或騎車。',
+      features: ['部分房間開窗就是整片稻田', '房間 32 平方公尺起，部分有浴缸', 'Booking 9.4 分，1,141 則評論', '含早餐、泳池與免費單車'],
+      address: 'Núi Vàng Hoàng Sơn, Hoa Lư, Ninh Bình 430000',
+      phone: '+84 968 373 135',
       photo: null
     },
     {
-      id: 'hiddencharm',
-      scene: 'hiddencharm',
-      name: '寧平隱逸度假飯店（Ninh Binh Hidden Charm Hotel & Resort）',
-      shortName: '寧平隱逸',
-      tagLabel: '禮賓追蹤稻浪進度',
-      style: '寬敞泳池與貼心禮賓服務',
-      pricePerNightTwd: 2900,
-      priceRangeTwd: 'NT$ 2,500 至 3,400／晚（雙人房）',
-      distance: '步行約 10 分鐘至三谷碼頭',
-      summary: '規模完善的四星級度假飯店，大型花園泳池與寬敞客房，禮賓團隊可提前回報當週三谷稻浪轉黃與收割進度。',
-      features: ['寬敞典雅客房與大型花園泳池', '禮賓部協助即時追蹤稻田花況', '豐盛越式與西式自助早餐', '近三谷與碧洞古寺核心位置'],
-      address: 'No. 9, Tam Coc - Bich Dong Tourist Center, Ninh Thang, Nam Hoa Lu Ward, Ninh Binh',
-      phone: '+84 229 388 8555',
+      id: 'passion',
+      scene: 'passion',
+      name: '熱情三谷度假村（La Passion Tam Cốc Resort）',
+      shortName: '熱情三谷',
+      tagLabel: '最舒適・離碼頭最近',
+      style: '五星別墅度假村',
+      pricePerNightTwd: 3700,
+      priceRangeTwd: 'NT$ 3,700 至 4,900／晚（US$ 112 至 149）',
+      distance: '步行 7 分鐘到三谷碼頭',
+      pierLeg: '步行 7m',
+      summary: '房間 50 平方公尺起、獨立浴缸，步行就到街區。景色以庭園泳池為主，想看田野要指定面田房。75 平方公尺以上的房型會超過 US$ 150。',
+      features: ['50 平方公尺起的大房與浴缸', '走路就到碼頭與餐廳', 'Booking 9.4 分，69 則評論（新飯店）', '含早餐與免費單車'],
+      address: '7 Đường Tam Cốc, Nam Hoa Lư, Ninh Bình 430000',
+      phone: '+84 823 908 098',
       photo: null
     }
   ];
@@ -512,7 +516,6 @@ window.VIETNAM_DATA = (function () {
       dayTitle: '三谷金黃稻田手搖船 ＋ 發豔大教堂',
       routeLabel: '三谷碼頭',
       routeSub: '07:30 早班稻浪船',
-      routeLeg: 'Grab 5–10m',
       itemTime: '07:30–09:30',
       restTime: '10:00–13:45',
       restSub: '10:00 午休避暑',
@@ -523,7 +526,7 @@ window.VIETNAM_DATA = (function () {
       summary: '五月下旬唯一兩側被盛黃稻田包圍的手搖船線。趁 07:30 晨光柔和出發，木舟滑過吳同河飽滿稻浪與三座天然石灰岩溶洞。',
       features: [
         '全年唯一能坐船「穿進金黃稻浪裡」的經典路線',
-        '距寧平住宿約 5–10 分鐘 Grab 車程',
+        '碼頭就在三谷街區，首選住宿走路 10 分鐘',
         '穿越三座自然溶洞，近距離欣賞喀斯特峰巒倒影',
         '07:30 早班出發避開團客人潮與正午日曬'
       ],
@@ -856,7 +859,7 @@ window.VIETNAM_DATA = (function () {
     }
   ];
 
-  /* ---------- 河內工藝與味蕾精選 ---------- */
+  /* ---------- 河內值得停下來的地方（只放河內；寧平景點在逐日行程） ---------- */
   var VERIFIED_GUIDE = [
     { id: 'hanoia-pc', name: 'Hanoia Press Club', cat: 'craft', badge: '精品合作天然漆器', day: 'Day 8 午後', hours: '每日 09:30 至 20:00', addr: '12 P. Ly Dao Thanh, Hoan Kiem, Hanoi', desc: '2025 年全新旗艦店，緊鄰 Metropole 飯店步行可達。每件生漆作品歷經上百天與十餘道手工打磨，光澤溫潤深邃。' },
     { id: 'hanoia-house', name: 'Hanoia House', cat: 'craft', badge: '老宅旗艦選物', day: 'Day 8 午後', hours: '每日 09:00 至 20:00', addr: '38 P. Hang Dao, Hoan Kiem, Hanoi', desc: '融合歷史建築氛圍的漆器旗艦店，托盤、珠寶盒與居家擺件品項最完整，提供精品級禮盒包裝。' },
@@ -874,7 +877,6 @@ window.VIETNAM_DATA = (function () {
     { id: 'annes', name: 'Anne’s Maison', cat: 'gift', badge: '精選帶皮腰果禮盒', day: 'Day 8 午後', hours: '每日 09:00 至 22:00', addr: '119 P. Hang Buom, Hoan Kiem, Hanoi', desc: '門市整潔衛生、包裝體面精緻且支援刷卡，一站購齊飽滿腰果、果乾與咖啡好禮。' },
     { id: 'star-kitchen', name: 'Star Kitchen', cat: 'gift', badge: '日籍團隊嚴選品管', day: 'Day 8 選配', hours: '每日 09:00 至 21:00', addr: '15B P. Duong Thanh, Hoan Kiem, Hanoi', desc: '主打精緻獨立小包裝多口味腰果禮盒與餅乾，貼合台灣旅客送禮習慣。' },
     { id: 'trang-tien', name: 'Trang Tien Plaza', cat: 'gift', badge: '法式精品百貨', day: 'Day 8 選配', hours: '每日 09:00 至 22:00', addr: '24 P. Hai Ba Trung, Hoan Kiem, Hanoi', desc: '距 Metropole 步行 5 分鐘，空間優雅寬敞，適合午後順遊國際精品與居家香氛。' },
-    { id: 'phat-diem', mapName: 'Phat Diem Cathedral', name: '發豔大教堂', cat: 'culture', badge: '國家歷史遺蹟', day: 'Day 2 下午', hours: '出發前請住宿確認當日開放時間', addr: '75 Phat Diem Dong, Kim Son, Ninh Binh', desc: '1875 至 1899 年興建，石造新哥德與越南飛簷結構完美融合，52 根鐵木巨柱氣勢恢宏。' },
     { id: 'thang-long', mapName: 'Imperial Citadel of Thang Long', name: '昇龍皇城與 D67 碉堡', cat: 'culture', badge: '世界文化遺產', day: 'Day 6 上午', hours: '週二至日 08:00 至 17:00', addr: '19C P. Hoang Dieu, Ba Dinh, Hanoi', desc: '見證歷代皇朝風華的考古遺址，以及保存完好的越戰地下軍事指揮空間。' },
     { id: 'women-museum', mapName: 'Vietnamese Women\'s Museum', name: '越南婦女博物館', cat: 'culture', badge: '高水準人文策展', day: 'Day 7 上午', hours: '每日 08:00 至 17:00', addr: '36 P. Ly Thuong Kiet, Hoan Kiem, Hanoi', desc: '四層樓系統呈現各民族婚俗、織陶工藝與歷史角色，推薦租借多語語音導覽細細聆聽。' },
     { id: 'hoa-lo', mapName: 'Hoa Lo Prison Relic', name: '火爐監獄博物館', cat: 'culture', badge: '殖民與越戰原址', day: 'Day 7 選配', hours: '每日 08:00 至 17:00', addr: '1 P. Hoa Lo, Hoan Kiem, Hanoi', desc: '全室內史料展區規劃完善，是貼近並讀懂北越近現代史的經典據點。' },
@@ -933,7 +935,7 @@ window.VIETNAM_DATA = (function () {
       startRel: -7,
       endRel: -2,
       items: [
-        { id: 'c11', text: '請寧平住宿禮賓部回報當週三谷稻浪轉黃與收割進度' },
+        { id: 'c11', text: '請寧平住宿回報當週三谷稻浪轉黃與收割進度' },
         { id: 'c12', text: '兌換足夠越盾現金小鈔（老店小吃、船票、小費與門票使用）' },
         { id: 'c13', text: '出發前請飯店協助確認 Hiên Vân Ceramics 陶藝館當日開放時間' },
         { id: 'c18', text: '請住宿確認發豔大教堂週日開放時間，並請河內飯店確認老店當天有營業' }

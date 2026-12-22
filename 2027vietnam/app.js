@@ -4,6 +4,7 @@
 
   var D = window.VIETNAM_DATA;
   var ART = window.VN_ART;
+  var LIVE = window.VN_LIVING;
   if (!D || !ART) return;
 
   var STORE_KEYS = {
@@ -22,13 +23,13 @@
     selectedStop: 'ninhbinh',
     selectedHalongStay: 'hyatt',
     selectedCruiseCombo: 'twin-secret',
-    selectedStay: 'lalita',
+    selectedStay: 'peaceful',
     selectedBoat: 'tamcoc',
     selectedMuseum: 'women',
     activeDay: 1,
     expandAllDays: false,
     guideCat: 'all',
-    guideQuery: '',
+    guideId: '',
     wishlist: [],
     checked: {},
     customItems: [],
@@ -428,16 +429,16 @@
     nextBtn.hidden = tablist.scrollLeft >= maxScroll - 4;
   }
 
-  function jumpToDay(dayNum) {
+  function jumpToDay(dayNum, how) {
     state.activeDay = dayNum;
     state.expandAllDays = false;
     var toggleBtn = document.getElementById('toggle-all-days');
     if (toggleBtn) toggleBtn.textContent = '展開完整九日';
     renderItinerary();
     var target = document.getElementById('itinerary');
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    if (target) target.scrollIntoView({ behavior: how || 'smooth' });
     requestAnimationFrame(function () {
-      scrollActiveDayTabIntoView('smooth');
+      scrollActiveDayTabIntoView(how ? 'auto' : 'smooth');
     });
   }
 
@@ -726,7 +727,7 @@
           '<div>' +
             '<span class="picker-badge">' + escapeHtml(b.style) + '</span>' +
             '<h3>' + escapeHtml(b.name) + '</h3>' +
-            '<div class="picker-meta">' + escapeHtml(b.duration) + '・' + escapeHtml(b.routeLeg) + '</div>' +
+            '<div class="picker-meta">' + escapeHtml(b.duration) + '・' + escapeHtml(b.routeLeg || getNbStay().pierLeg) + '</div>' +
             '<p class="picker-summary">' + escapeHtml(b.summary) + '</p>' +
             '<ul class="stay-features">' +
               b.features.map(function (f) { return '<li>' + ICONS.check + '<span>' + escapeHtml(f) + '</span></li>'; }).join('') +
@@ -783,7 +784,7 @@
       if (boat) {
         if (label === '__DAY2_BOAT_LABEL__') label = boat.routeLabel;
         if (sub === '__DAY2_BOAT_SUB__') sub = boat.routeSub;
-        if (leg === '__DAY2_BOAT_LEG__') leg = boat.routeLeg;
+        if (leg === '__DAY2_BOAT_LEG__') leg = boat.routeLeg || getNbStay().pierLeg;
         if (sub === '__DAY2_REST_SUB__') sub = boat.restSub;
       }
       if (label === '__DAY7_MUSEUM__' && museum) label = museum.shortName;
@@ -1140,56 +1141,90 @@
     }).join('');
 
     updateTabsScrollButtons();
+    LIVE.scan();
   }
 
-  /* ---------- 4. 河內工藝與品質把關 ---------- */
-  var GUIDE_ART = { craft: 'vase', textile: 'textile', cafe: 'phin', dining: 'dine', culture: 'temple', wellness: 'spa', gift: 'gift' };
+  /* ---------- 4. 河內站點冊 ---------- */
+  var GUIDE_CATS = [
+    { id: 'craft', label: '漆器陶瓷', art: 'vase' },
+    { id: 'textile', label: '織品刺繡', art: 'textile' },
+    { id: 'cafe', label: '咖啡可可', art: 'phin' },
+    { id: 'dining', label: '平價老店', art: 'dine' },
+    { id: 'culture', label: '歷史場館', art: 'temple' },
+    { id: 'gift', label: '質感好禮', art: 'gift' },
+    { id: 'wellness', label: '舒壓洗頭', art: 'spa' }
+  ];
   var GUIDE_ART_BY_ID = { 'women-museum': 'museum', 'hoa-lo': 'museum' };
+  /* 背景照：有那一站的實景就用實景，沒有就用該分類的河內街景，角落標明拍的是哪裡 */
+  var GUIDE_SCENE = {
+    craft: ['old-quarter', '河內老城'], textile: ['hoan-kiem', '還劍湖'], cafe: ['egg-coffee', '河內蛋咖啡'],
+    dining: ['old-quarter-night', '老城夜街'], culture: ['hanoi-heritage', '文廟'], gift: ['st-joseph-hanoi', '聖約瑟夫大教堂'], wellness: ['west-lake-hanoi', '西湖'],
+    'cha-ca': ['cha-ca', '薑黃烤魚'], 'thang-long': ['thang-long', '昇龍皇城'], 'women-museum': ['women-museum', '越南婦女博物館'], 'hoa-lo': ['hoa-lo', '火爐監獄']
+  };
+  var guideItems = [];
+
+  function guideShortName(g) { return stayNameZh(g); }
+
+  function guideSorted() {
+    var out = [];
+    GUIDE_CATS.forEach(function (c) { out = out.concat(D.VERIFIED_GUIDE.filter(function (g) { return g.cat === c.id; })); });
+    return out;
+  }
+
+  function wishButton(g) {
+    var wished = state.wishlist.indexOf(g.id) !== -1;
+    return '<button type="button" class="wish-btn no-print" data-wish="' + g.id + '" aria-pressed="' + wished + '" aria-label="' + (wished ? '取消收藏 ' : '收藏 ') + escapeHtml(g.name) + '">' + (wished ? ICONS.heartFill : ICONS.heart) + '</button>';
+  }
 
   function renderGuide() {
-    document.getElementById('wish-count').textContent = state.wishlist.length;
-    var q = state.guideQuery.trim().toLowerCase();
-
-    var items = D.VERIFIED_GUIDE.filter(function (g) {
-      if (state.guideCat === 'wishlist' && state.wishlist.indexOf(g.id) === -1) return false;
-      if (state.guideCat !== 'all' && state.guideCat !== 'wishlist' && g.cat !== state.guideCat) return false;
-      if (q) {
-        var blob = (g.name + g.badge + g.desc + g.addr + g.day).toLowerCase();
-        return blob.indexOf(q) !== -1;
-      }
-      return true;
+    var all = guideSorted();
+    var artOf = {};
+    GUIDE_CATS.forEach(function (c) { artOf[c.id] = c.art; });
+    guideItems = all.filter(function (g) {
+      if (state.guideCat === 'wishlist') return state.wishlist.indexOf(g.id) !== -1;
+      return state.guideCat === 'all' || g.cat === state.guideCat;
     });
+    document.getElementById('guide-total').textContent = all.length;
+
+    var chips = [{ id: 'all', label: '全部' }].concat(GUIDE_CATS, [{ id: 'wishlist', label: '收藏 ' + state.wishlist.length }]);
+    document.getElementById('guide-filters').innerHTML = chips.map(function (c) {
+      return '<button type="button" class="seg-btn" data-cat="' + c.id + '" aria-pressed="' + (c.id === state.guideCat) + '">' + (c.art ? '<span class="seg-art">' + ART.icon(c.art) + '</span>' : '') + c.label + '</button>';
+    }).join('');
+
+    document.getElementById('guide-index').innerHTML = GUIDE_CATS.map(function (c) {
+      return '<div class="guide-group"><h3>' + ART.icon(c.art) + c.label + '</h3><ul>' +
+        all.filter(function (g) { return g.cat === c.id; }).map(function (g) {
+          var day = (g.day.match(/Day (\d)/) || [])[1];
+          return '<li><button type="button" data-guide-go="' + g.id + '"><span class="guide-row-name">' + escapeHtml(guideShortName(g)) + '</span>' +
+            (state.wishlist.indexOf(g.id) !== -1 ? '<span class="guide-row-heart" aria-label="已收藏">' + ICONS.heartFill + '</span>' : '') +
+            (day ? '<span class="guide-row-day">D' + day + '</span>' : '') + '</button></li>';
+        }).join('') + '</ul></div>';
+    }).join('');
 
     var grid = document.getElementById('guide-grid');
-    if (items.length === 0) {
-      grid.innerHTML = '<p class="section-lead" style="grid-column:1/-1;">目前沒有符合條件的項目。</p>';
-    } else {
-      grid.innerHTML = items.map(function (g) {
-        var wished = state.wishlist.indexOf(g.id) !== -1;
-        return (
-          '<article class="guide-item">' +
-            '<div>' +
-              '<div class="guide-top">' +
-                ART.icon(GUIDE_ART_BY_ID[g.id] || GUIDE_ART[g.cat], 'guide-art') +
-                '<span class="guide-meta">' + escapeHtml(g.badge) + '・' + escapeHtml(g.day) + '</span>' +
-                '<button type="button" class="wish-btn no-print" data-wish="' + g.id + '" aria-pressed="' + wished + '" aria-label="' + (wished ? '取消收藏 ' : '收藏 ') + escapeHtml(g.name) + '">' +
-                  (wished ? ICONS.heartFill : ICONS.heart) +
-                '</button>' +
-              '</div>' +
-              '<h3 class="guide-name">' + escapeHtml(g.name) + '</h3>' +
-              '<p class="guide-desc">' + escapeHtml(g.desc) + '</p>' +
-            '</div>' +
-            '<div class="guide-foot">' +
-              '<span>' + escapeHtml(g.hours) + '</span>' +
-              '<span class="no-print" style="display:inline-flex; gap:12px;">' +
-                '<button type="button" class="link-action copy-btn" data-addr="' + escapeHtml(g.addr) + '">複製</button>' +
-                '<a class="link-action" href="' + mapsUrl(guideMapQuery(g)) + '" target="_blank" rel="noopener noreferrer">地圖</a>' +
-              '</span>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join('');
-    }
+    grid.innerHTML = guideItems.length ? guideItems.map(function (g) {
+      return (
+        '<article class="guide-item" data-guide-id="' + g.id + '">' +
+          '<div class="guide-top">' +
+            ART.icon(GUIDE_ART_BY_ID[g.id] || artOf[g.cat], 'guide-art') +
+            '<span class="guide-meta">' + escapeHtml(g.badge) + '・' + escapeHtml(g.day) + '</span>' +
+            wishButton(g) +
+          '</div>' +
+          '<h3 class="guide-name">' + escapeHtml(g.name) + '</h3>' +
+          '<p class="guide-desc">' + escapeHtml(g.desc) + '</p>' +
+          '<div class="guide-foot">' +
+            '<span>' + escapeHtml(g.hours) + '</span>' +
+            '<span class="guide-links no-print">' +
+              '<button type="button" class="link-action copy-btn" data-addr="' + escapeHtml(g.addr) + '">複製地址</button>' +
+              '<a class="link-action" href="' + mapsUrl(guideMapQuery(g)) + '" target="_blank" rel="noopener noreferrer">地圖</a>' +
+            '</span>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('') : '<p class="guide-empty">還沒有收藏的站點。</p>';
+
+    var at = guideItems.findIndex(function (g) { return g.id === state.guideId; });
+    showGuide(Math.max(0, at), 'instant');
 
     var qGrid = document.getElementById('quality-grid');
     if (qGrid && qGrid.children.length === 0) {
@@ -1202,6 +1237,33 @@
         );
       }).join('');
     }
+  }
+
+  /* 翻到第 i 站；how 不給就只更新目錄與背景（使用者自己滑的時候） */
+  function showGuide(i, how) {
+    var grid = document.getElementById('guide-grid');
+    var g = guideItems[i];
+    document.getElementById('guide-pos').textContent = guideItems.length ? (i + 1) + '／' + guideItems.length : '';
+    document.querySelectorAll('[data-guide-step]').forEach(function (b) {
+      var to = i + Number(b.getAttribute('data-guide-step'));
+      b.disabled = to < 0 || to >= guideItems.length;
+    });
+    document.querySelectorAll('[data-guide-go]').forEach(function (b) {
+      if (g && b.getAttribute('data-guide-go') === g.id) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+    if (how) grid.scrollTo({ left: i * grid.clientWidth, behavior: how });
+    if (!g) return;
+    state.guideId = g.id;
+    var sc = GUIDE_SCENE[g.id] || GUIDE_SCENE[g.cat];
+    var fig = document.getElementById('guide-scene');
+    if (fig.getAttribute('data-scene') === sc[0]) return;
+    fig.setAttribute('data-scene', sc[0]);
+    var old = fig.querySelectorAll('img');
+    fig.insertAdjacentHTML('afterbegin', '<img src="img/' + sc[0] + '.webp" alt="" decoding="async" loading="lazy">');
+    var cap = fig.querySelector('figcaption') || fig.appendChild(document.createElement('figcaption'));
+    cap.textContent = sc[1];
+    old.forEach(function (o) { o.classList.add('is-leaving'); setTimeout(function () { o.remove(); }, 620); });
   }
 
   /* ---------- 5. 預算與即時切換列 ---------- */
@@ -1567,6 +1629,7 @@
         state.selectedStay = pickStayBtn.getAttribute('data-pick-stay-modal');
         persist();
         renderStayModal();
+        renderBoatModal();
         renderRouteMap();
         renderItinerary();
         renderBudget();
@@ -1597,18 +1660,20 @@
 
       var dayTab = e.target.closest('.day-tab');
       if (dayTab) {
-        state.activeDay = parseInt(dayTab.getAttribute('data-day'), 10);
-        state.expandAllDays = false;
-        document.getElementById('toggle-all-days').textContent = '展開完整九日';
-        renderItinerary();
-        updateTabsScrollButtons();
+        LIVE.wash(function () {
+          state.activeDay = parseInt(dayTab.getAttribute('data-day'), 10);
+          state.expandAllDays = false;
+          document.getElementById('toggle-all-days').textContent = '展開完整九日';
+          renderItinerary();
+          updateTabsScrollButtons();
+        });
         requestAnimationFrame(function () { scrollActiveDayTabIntoView('auto'); });
         return;
       }
 
       var jump = e.target.closest('[data-jump-day]');
       if (jump) {
-        jumpToDay(parseInt(jump.getAttribute('data-jump-day'), 10));
+        LIVE.wash(function () { jumpToDay(parseInt(jump.getAttribute('data-jump-day'), 10), LIVE.canWash ? 'instant' : ''); });
         return;
       }
 
@@ -1718,20 +1783,36 @@
       renderItinerary();
     });
 
-    var gBtns = document.querySelectorAll('#guide-filters .seg-btn');
-    for (var j = 0; j < gBtns.length; j++) {
-      gBtns[j].addEventListener('click', function () {
-        state.guideCat = this.getAttribute('data-cat');
-        for (var k = 0; k < gBtns.length; k++) {
-          gBtns[k].setAttribute('aria-pressed', gBtns[k].getAttribute('data-cat') === state.guideCat ? 'true' : 'false');
-        }
+    document.getElementById('hanoi').addEventListener('click', function (e) {
+      var chip = e.target.closest('[data-cat]');
+      var go = e.target.closest('[data-guide-go]');
+      var step = e.target.closest('[data-guide-step]');
+      if (chip) {
+        state.guideCat = chip.getAttribute('data-cat');
+        state.guideId = '';
         renderGuide();
-      });
-    }
+        var on = document.querySelector('#guide-filters [aria-pressed="true"]');
+        on.focus({ preventScroll: true });
+        on.parentNode.scrollTo({ left: on.offsetLeft - on.parentNode.clientWidth / 2 + on.offsetWidth / 2, behavior: 'instant' });
+      } else if (go) {
+        /* 目錄永遠列出全部，點到被篩掉的就先回到「全部」 */
+        var find = function () { return guideItems.findIndex(function (g) { return g.id === go.getAttribute('data-guide-go'); }); };
+        if (find() < 0) { state.guideCat = 'all'; renderGuide(); }
+        showGuide(find(), 'instant');
+      } else if (step) {
+        showGuide(guideAt() + Number(step.getAttribute('data-guide-step')), 'smooth');
+      }
+    });
 
-    document.getElementById('guide-search').addEventListener('input', function () {
-      state.guideQuery = this.value;
-      renderGuide();
+    var deck = document.getElementById('guide-grid'), deckTimer = 0;
+    function guideAt() { return Math.round(deck.scrollLeft / Math.max(1, deck.clientWidth)); }
+    deck.addEventListener('scroll', function () {
+      clearTimeout(deckTimer);
+      deckTimer = setTimeout(function () { showGuide(Math.min(guideItems.length - 1, Math.max(0, guideAt()))); }, 90);
+    }, { passive: true });
+    window.addEventListener('resize', function () {
+      var i = guideItems.findIndex(function (g) { return g.id === state.guideId; });
+      if (i >= 0) deck.scrollTo({ left: i * deck.clientWidth, behavior: 'instant' });
     });
 
     ['calc-group', 'calc-tier', 'calc-hangmua'].forEach(function (id) {
@@ -1871,4 +1952,5 @@
   bindEvents();
   setupScrollEffects();
   initChartsWhenReady();
+  LIVE.start();
 })();
