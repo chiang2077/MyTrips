@@ -2,9 +2,10 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>北越九日漫旅｜金黃稻浪、翡翠山海與千年河內</title>
   <meta name="theme-color" content="#122E2A">
+  <meta name="color-scheme" content="light">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="北越九日">
@@ -28,9 +29,9 @@
         <span>北越九日</span>
       </a>
       <nav class="nav-links" aria-label="主導覽">
-        <a href="#overview">旅程動線</a>
+        <a href="#overview">旅程總覽</a>
         <a href="#itinerary">逐日行程</a>
-        <a href="#hanoi">河內精選景點</a>
+        <a href="#hanoi">河內精選</a>
         <a href="#budget">預算清單</a>
       </nav>
       <button type="button" class="nav-print no-print" id="btn-install" aria-label="將行程加到手機主畫面">
@@ -58,27 +59,56 @@
       >
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-content">
+        <p class="hero-eyebrow">NINH BINH · HA LONG · HANOI</p>
         <h1 class="hero-title">金黃稻浪、翡翠山海與千年河內</h1>
-        <p class="hero-subtitle">在五月下旬盛黃稻田、秘境喀斯特海域與百年法越古都之間，從容展開九天八夜私人慢旅。</p>
-        <a href="#overview" class="btn-primary">
-          <span>探索專屬行程</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M5 12h14"/>
-            <path d="m13 6 6 6-6 6"/>
-          </svg>
-        </a>
+        <p class="hero-subtitle">五月下旬盛黃稻田、岸邊 4–5 星連住與雙秘境一日郵輪、百年法越古都。</p>
+        <div class="hero-actions">
+          <a href="#itinerary" class="btn-primary">
+            <span>瀏覽九日行程</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m13 6 6 6-6 6"/>
+            </svg>
+          </a>
+          <a href="#overview" class="btn-hero-ghost">四站路線總覽</a>
+        </div>
       </div>
     </section>
 
-    <!-- 1. 四站慢旅動線 -->
+    <!-- 雜誌摘要條 -->
+    <section class="meta-ribbon" aria-label="行程關鍵摘要">
+      <div class="container meta-ribbon-grid">
+        <div class="meta-item">
+          <span class="meta-val tabular">9 天 8 夜</span>
+          <span class="meta-lbl">節奏 B・不趕路慢旅</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-val">寧平・下龍灣・河內</span>
+          <span class="meta-lbl">四站順時針移動</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-val">岸邊 4–5★ ＋ 雙一日船</span>
+          <span class="meta-lbl">蘭哈灣＋拜子龍灣 0% 重複</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-val">百年傳奇五星收尾</span>
+          <span class="meta-lbl">米其林一星與真工藝選物</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 四站慢旅動線與雜誌章節卡 -->
     <section class="section" id="overview">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <h2 class="section-heading">最從容的四站慢旅動線</h2>
-            <p class="section-lead">抵達河內機場後不前往河內市區，直接搭車前往寧平享受兩晚稻田假期；第三天從容赴碼頭銜接三天兩夜秘境郵輪，下船後回到河內老城、百年五星收尾；全程不趕路，舒適慢遊。</p>
+            <p class="section-kicker">ROUTE OVERVIEW</p>
+            <h2 class="section-heading">四站慢旅動線</h2>
+            <p class="section-lead">抵達河內機場後直奔寧平；下龍灣採岸邊 4–5 星連住兩晚搭配雙秘境一日郵輪，最後回到河內老城與百年五星從容收尾。</p>
           </div>
         </div>
+
+        <div class="chapter-grid reveal" id="chapter-cards" aria-label="四段旅程章節"></div>
 
         <div class="route-grid reveal">
           <div class="map-stage" aria-label="北越慢旅互動路線圖">
@@ -106,43 +136,53 @@
       </div>
     </section>
 
-    <!-- 2. 逐日行程（左 60% 美照＋右 40% 當日移動地圖） -->
+    <!-- 2. 逐日行程（吸頂天數列＋雜誌跨頁＋決策導引卡＋Z 字圖文） -->
     <section class="section section-soft" id="itinerary">
       <div class="container">
         <div class="section-head reveal">
           <div>
+            <p class="section-kicker">DAY BY DAY</p>
             <h2 class="section-heading">九天八夜逐日細覽</h2>
-            <p class="section-lead">已同步所選郵輪、住宿、遊船與博物館方案；每日上方配置實景照片與當日移動順序圖，點擊下榻旁連結可隨時彈出卡片切換。</p>
           </div>
           <button type="button" class="btn-subtle no-print" id="toggle-all-days">展開完整九日</button>
         </div>
+      </div>
 
-        <div class="tabs-bar no-print" id="tabs-bar">
+      <div class="tabs-bar-sticky no-print" id="tabs-bar">
+        <div class="container tabs-bar-inner">
           <button type="button" class="tabs-scroll-btn tabs-scroll-prev" id="tabs-scroll-prev" aria-label="向左捲動日程" hidden>‹</button>
           <div class="tablist" id="day-tablist" role="tablist" aria-label="切換行程天數"></div>
           <button type="button" class="tabs-scroll-btn tabs-scroll-next" id="tabs-scroll-next" aria-label="向右捲動日程">›</button>
         </div>
+      </div>
 
+      <div class="container itinerary-body">
         <div id="itinerary-panels"></div>
       </div>
     </section>
 
-    <!-- 3. 河內真實工藝與味蕾 -->
+    <!-- 3. 河內真實工藝與味蕾（不對稱雜誌三圖拼貼） -->
     <section class="section" id="hanoi">
       <div class="container">
-        <div class="hanoi-feature reveal">
-          <figure class="editorial-figure">
-            <img
-              src="img/hanoi-heritage.webp"
-              alt="河內文廟－國子監綠意盎然的對稱紅磚大道，參天古樹遮蔭通往百年古樸山門"
-              width="1920"
-              height="1282"
-              loading="lazy"
-            >
-          </figure>
-          <div>
-            <h2 class="section-heading">河內真實工藝與星級味蕾</h2>
-            <p class="section-lead">走進有百年底蘊的漆器、灰釉柴燒陶、天然植物染與米其林料理。每一家皆具備清楚脈絡與透明定價，點選愛心即可收藏至您的專屬採買清單（自動儲存於瀏覽器）。</p>
+        <div class="hanoi-editorial reveal">
+          <div class="hanoi-mosaic" aria-label="河內實景拼貼">
+            <figure class="mosaic-main">
+              <img src="img/hanoi-heritage.webp" alt="河內文廟－國子監綠意盎然的對稱紅磚大道，參天古樹遮蔭通往百年古樸山門" width="1920" height="1282" loading="lazy">
+              <figcaption>文廟古樹庭院</figcaption>
+            </figure>
+            <figure class="mosaic-side">
+              <img src="img/st-joseph-hanoi.webp" alt="河內老城聖約瑟夫大教堂百年哥德式雙塔立面" width="1920" height="1280" loading="lazy">
+              <figcaption>聖約瑟夫大教堂</figcaption>
+            </figure>
+            <figure class="mosaic-side">
+              <img src="img/west-lake-hanoi.webp" alt="河內西湖寧靜湖畔與城市夕陽遠景" width="1920" height="1280" loading="lazy">
+              <figcaption>西湖永續選物街區</figcaption>
+            </figure>
+          </div>
+          <div class="hanoi-editorial-copy">
+            <p class="section-kicker">CURATED HANOI</p>
+            <h2 class="section-heading">河內工藝與星級味蕾</h2>
+            <p class="section-lead">精選百年漆器、古越灰釉柴燒陶、天然藍染織品與米其林料理，價格公開透明。</p>
           </div>
         </div>
 
@@ -156,9 +196,9 @@
             <button type="button" class="seg-btn" data-cat="culture" aria-pressed="false">歷史場館</button>
             <button type="button" class="seg-btn" data-cat="wellness" aria-pressed="false">舒壓洗頭</button>
             <button type="button" class="seg-btn" data-cat="gift" aria-pressed="false">質感好禮</button>
-            <button type="button" class="seg-btn" data-cat="wishlist" aria-pressed="false">我的收藏 (<span id="wish-count">0</span>)</button>
+            <button type="button" class="seg-btn" data-cat="wishlist" aria-pressed="false">收藏 (<span id="wish-count">0</span>)</button>
           </div>
-          <input type="search" id="guide-search" class="search-input" placeholder="搜尋店名、風味或關鍵字" aria-label="搜尋河內工藝與餐飲">
+          <input type="search" id="guide-search" class="search-input" placeholder="搜尋店名或風味" aria-label="搜尋河內工藝與餐飲">
         </div>
 
         <div class="guide-grid reveal" id="guide-grid"></div>
@@ -175,15 +215,17 @@
       </div>
     </section>
 
-    <!-- 4. 透明預算、匯率與預設摺疊的行前清單 -->
+    <!-- 4. 透明預算、即時切換方案、匯率與行前清單 -->
     <section class="section section-soft" id="budget">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <h2 class="section-heading">透明預算試算與行前準備</h2>
-            <p class="section-lead">試算即時連動您在懸浮卡片挑選的郵輪方案與寧平旅宿，並提供雙向三幣換算與可折疊的行前準備清單。</p>
+            <p class="section-kicker">BUDGET &amp; CHECKLIST</p>
+            <h2 class="section-heading">預算試算與行前清單</h2>
           </div>
         </div>
+
+        <div class="budget-picks-bar reveal no-print" id="budget-picks-bar" aria-label="目前選定方案與快速切換"></div>
 
         <div class="budget-layout reveal">
           <div>
@@ -191,17 +233,17 @@
               <div class="field">
                 <label for="calc-group">同行人數與座車</label>
                 <select id="calc-group">
-                  <option value="2">2 人同行（跨城專屬 SUV＋一般 Grab）</option>
-                  <option value="4-suv">4 人同行（跨城專屬 SUV＋一般 Grab）</option>
-                  <option value="4-limo">4 人同行（跨城升級 9 座 Limousine＋一般 Grab）</option>
+                  <option value="2">2 人同行（跨城 SUV＋Grab）</option>
+                  <option value="4-suv">4 人同行（跨城 SUV＋Grab）</option>
+                  <option value="4-limo">4 人同行（9 座 Limousine＋Grab）</option>
                 </select>
               </div>
               <div class="field">
                 <label for="calc-tier">住宿與餐飲水位</label>
                 <select id="calc-tier">
-                  <option value="low">精巧優惠（代理專案價）</option>
-                  <option value="mid" selected>舒適基準（務實中位價）</option>
-                  <option value="high">從容充裕（寬鬆官網基準）</option>
+                  <option value="low">精巧優惠（專案價）</option>
+                  <option value="mid" selected>舒適基準（中位價）</option>
+                  <option value="high">從容充裕（寬鬆基準）</option>
                 </select>
               </div>
               <div class="field">
@@ -223,40 +265,39 @@
             <div class="budget-breakdown" id="budget-breakdown"></div>
           </div>
 
-          <div>
+          <div class="budget-chart-col">
             <div class="chart-wrap-donut">
               <canvas id="budget-donut" aria-label="單人總預算結構圓環圖" role="img"></canvas>
             </div>
-            <p class="section-lead" style="margin-top: 20px; font-size: var(--text-sm);" id="cash-note"></p>
+            <p class="cash-note" id="cash-note"></p>
           </div>
         </div>
 
         <div class="fx-panel reveal">
           <h3 class="sub-heading">三幣即時換算</h3>
-          <p class="section-lead" style="font-size: var(--text-sm);">輸入任一幣別即刻換算（參考基準：1 USD = 33.1 TWD｜1,000,000 VND = 1,300 TWD）。</p>
+          <p class="section-lead fx-sub">1 USD = 33.1 TWD｜1,000,000 VND = 1,300 TWD</p>
           <div class="fx-grid">
             <div class="fx-box">
               <label for="fx-vnd">越南盾 VND</label>
-              <input type="number" id="fx-vnd" step="10000" value="3500000">
+              <input type="number" id="fx-vnd" inputmode="numeric" step="10000" value="3500000">
             </div>
             <div class="fx-box">
               <label for="fx-twd">新台幣 TWD</label>
-              <input type="number" id="fx-twd" step="50" value="4550">
+              <input type="number" id="fx-twd" inputmode="numeric" step="50" value="4550">
             </div>
             <div class="fx-box">
               <label for="fx-usd">美元 USD</label>
-              <input type="number" id="fx-usd" step="1" value="137.5">
+              <input type="number" id="fx-usd" inputmode="decimal" step="1" value="137.5">
             </div>
           </div>
         </div>
 
-        <hr class="divider" style="margin-block: 56px 44px;">
+        <hr class="divider section-divider">
 
         <details class="checklist-collapsible reveal" id="checklist-collapsible">
           <summary class="checklist-summary">
             <div class="checklist-summary-left">
-              <h3 class="sub-heading" style="margin-bottom: 4px;">行前準備時程清單</h3>
-              <p class="section-lead" style="font-size: var(--text-sm);">依旅程節奏整理的各階段行前事項，預設摺疊收起，點擊展開即可勾選。</p>
+              <h3 class="sub-heading">行前準備時程清單</h3>
             </div>
             <div class="checklist-summary-right">
               <div class="progress-wrap">
@@ -269,8 +310,8 @@
                 </div>
               </div>
               <span class="checklist-toggle-label" aria-hidden="true">
-                <span class="label-closed">展開清單</span>
-                <span class="label-open">收合清單</span>
+                <span class="label-closed">展開</span>
+                <span class="label-open">收合</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="m6 9 6 6 6-6"/>
                 </svg>
@@ -282,7 +323,7 @@
             <div class="checklist-grid" id="checklist-grid"></div>
 
             <form class="ck-add-form no-print" id="ck-add-form">
-              <input type="text" id="ck-custom-input" placeholder="新增您的專屬提醒事項，例如：攜帶萬用轉接頭" aria-label="新增行前提醒事項">
+              <input type="text" id="ck-custom-input" placeholder="新增提醒事項，例如：萬用轉接頭" aria-label="新增行前提醒事項">
               <button type="submit" class="btn-accent">加入清單</button>
               <button type="button" class="btn-subtle" id="ck-reset-btn">清除勾選紀錄</button>
             </form>
@@ -296,7 +337,7 @@
     <div class="container">
       <div class="footer-inner">
         <span>北越九日漫旅｜寧平・下龍灣・河內</span>
-        <span>費用為五月下旬淡季雙人參考估算，出發前請核對航空公司最新班表與各單位當季牌價</span>
+        <span>費用為五月下旬淡季參考估算，出發前請核對航空公司最新班表與各單位當季牌價</span>
       </div>
       <details class="footer-credits" id="footer-credits">
         <summary class="footer-credits-summary">
@@ -308,15 +349,15 @@
         <div class="footer-credits-body">
           <p>照片已縮圖、壓縮，並依版面裁切顯示。<br>「相同方式分享」（BY-SA、BY-NC-SA）的照片，本站改作後的版本沿用原圖授權。</p>
           <ul>
-          <li><a href="https://commons.wikimedia.org/wiki/File:H%E1%BA%A1_Long_Bay,_Vietnam_(Unsplash_-HtfdIHSbsE).jpg">Hạ Long Bay, Vietnam (Unsplash -HtfdIHSbsE).jpg</a>，Warren Wong wflwong，<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Tam_Coc_from_Summit_-_August_2023.jpg">Tam Coc from Summit - August 2023.jpg</a>，Anass Sedrati，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Main_gate_of_the_Temple_of_Literature,_Hanoi,_Vietnam,_20240123_0929_3068.jpg">Main gate of the Temple of Literature, Hanoi, Vietnam, 20240123 0929 3068.jpg</a>，Jakub Hałun，<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Halong_Bay_junk.jpg">Halong Bay junk.jpg</a>，aschaf，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Bich_Dong_Pagoda,_Ninh_Binh,_Vietnam,_20240203_1126_5619.jpg">Bich Dong Pagoda, Ninh Binh, Vietnam, 20240203 1126 5619.jpg</a>，Jakub Hałun，<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:St._Joseph%27s_Cathedral_-_50129345872.jpg">St. Joseph&#x27;s Cathedral - 50129345872.jpg</a>，John Ragai，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:H%E1%BB%93_T%C3%A2y_ho%C3%A0ng_h%C3%B4n_-_NKS.jpg">Hồ Tây hoàng hôn - NKS.jpg</a>，NKSTTSSHNVN，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Sofitel_Metropole,_Ng%C3%B4_Quy%E1%BB%81n_-_2022-09-02_01.jpg">Sofitel Metropole, Ngô Quyền - 2022-09-02 01.jpg</a>，The Hanoian，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Noibai_T2_gates.jpg">Noibai T2 gates.jpg</a>，[Tycho] talk , http://shansov.net，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:H%E1%BA%A1_Long_Bay,_Vietnam_(Unsplash_-HtfdIHSbsE).jpg">Hạ Long Bay, Vietnam (Unsplash -HtfdIHSbsE).jpg</a>，Warren Wong wflwong，<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Tam_Coc_from_Summit_-_August_2023.jpg">Tam Coc from Summit - August 2023.jpg</a>，Anass Sedrati，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Main_gate_of_the_Temple_of_Literature,_Hanoi,_Vietnam,_20240123_0929_3068.jpg">Main gate of the Temple of Literature, Hanoi, Vietnam, 20240123 0929 3068.jpg</a>，Jakub Hałun，<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Halong_Bay_junk.jpg">Halong Bay junk.jpg</a>，aschaf，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Bich_Dong_Pagoda,_Ninh_Binh,_Vietnam,_20240203_1126_5619.jpg">Bich Dong Pagoda, Ninh Binh, Vietnam, 20240203 1126 5619.jpg</a>，Jakub Hałun，<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:St._Joseph%27s_Cathedral_-_50129345872.jpg">St. Joseph's Cathedral - 50129345872.jpg</a>，John Ragai，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:H%E1%BB%93_T%C3%A2y_ho%C3%A0ng_h%C3%B4n_-_NKS.jpg">Hồ Tây hoàng hôn - NKS.jpg</a>，NKSTTSSHNVN，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Sofitel_Metropole,_Ng%C3%B4_Quy%E1%BB%81n_-_2022-09-02_01.jpg">Sofitel Metropole, Ngô Quyền - 2022-09-02 01.jpg</a>，The Hanoian，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Noibai_T2_gates.jpg">Noibai T2 gates.jpg</a>，[Tycho] talk , http://shansov.net，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
           </ul>
         </div>
       </details>
@@ -327,181 +368,214 @@
     </div>
   </footer>
 
-  <!-- 懸浮視窗 1：寧平三間住宿選擇卡片 -->
+  <!-- 視窗 1：寧平住宿 3 選 1（做法 A：寬平板/桌機單列 3 欄；窄平板/手機膠囊＋單列橫滑） -->
   <dialog id="stay-modal" class="stay-modal" aria-labelledby="stay-modal-title">
+    <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="stay-modal-inner">
       <div class="stay-modal-head">
         <div>
-          <h3 id="stay-modal-title" class="stay-modal-title">挑選寧平住宿</h3>
-          <p class="section-lead" style="font-size: var(--text-sm);">點選卡片即可選用，系統會同步更新 Day 1–2 與雙人總預算。</p>
+          <span class="modal-kicker">DAY 1–2｜3 選 1</span>
+          <h2 id="stay-modal-title" class="stay-modal-title">挑選寧平住宿</h2>
         </div>
-        <button type="button" class="stay-modal-close" id="stay-modal-close" aria-label="關閉住宿介紹視窗">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M18 6 6 18"/>
-            <path d="m6 6 12 12"/>
-          </svg>
+        <button type="button" class="stay-modal-close" id="stay-modal-close" aria-label="關閉寧平住宿視窗">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
-      <div class="stay-modal-grid" id="stay-modal-grid"></div>
+      <div class="picker-carousel" data-carousel="nb-stay">
+        <div class="picker-pills" id="stay-modal-pills" role="tablist" aria-label="快速定位寧平住宿"></div>
+        <div class="picker-track picker-track--3" id="stay-modal-grid" tabindex="0" role="group" aria-label="寧平住宿選項"></div>
+        <p class="visually-hidden" role="status" aria-live="polite"></p>
+      </div>
       <div class="modal-footer-link">
         <button type="button" class="link-action" data-modal-jump-day="1">
-          <span>前往 Day 1–2 行程</span>
+          <span>前往 Day 1–2</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </button>
       </div>
     </div>
   </dialog>
 
-  <!-- 懸浮視窗 2：下龍灣三艘郵輪挑選（統一亮色卡片風格＋雷達圖） -->
-  <dialog id="cruise-modal" class="stay-modal cruise-modal" aria-labelledby="cruise-modal-title">
+  <!-- 視窗 2：下龍灣岸邊 4–5★ 飯店 3 選 1（做法 A） -->
+  <dialog id="halong-stay-modal" class="stay-modal" aria-labelledby="halong-stay-modal-title">
+    <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="stay-modal-inner">
-      <div class="stay-modal-head cruise-modal-head">
+      <div class="stay-modal-head">
         <div>
-          <h3 id="cruise-modal-title" class="stay-modal-title">挑選下龍灣郵輪</h3>
-          <p class="section-lead" style="font-size: var(--text-sm);">聚焦清澈海景、鐘乳石洞窟、非觀光漁村與雙人獨木舟；點選卡片即同步更新 Day 3–5 與預算。</p>
+          <span class="modal-kicker">DAY 3–4｜連住 2 晚・3 選 1</span>
+          <h2 id="halong-stay-modal-title" class="stay-modal-title">挑選下龍灣岸邊飯店</h2>
         </div>
-        <button type="button" class="stay-modal-close cruise-modal-close" id="cruise-modal-close" aria-label="關閉郵輪挑選視窗">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M18 6 6 18"/>
-            <path d="m6 6 12 12"/>
-          </svg>
+        <button type="button" class="stay-modal-close" id="halong-stay-modal-close" aria-label="關閉下龍灣飯店視窗">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
+      <div class="picker-carousel" data-carousel="hl-stay">
+        <div class="picker-pills" id="halong-stay-modal-pills" role="tablist" aria-label="快速定位下龍灣飯店"></div>
+        <div class="picker-track picker-track--3" id="halong-stay-modal-grid" tabindex="0" role="group" aria-label="下龍灣飯店選項"></div>
+        <p class="visually-hidden" role="status" aria-live="polite"></p>
+      </div>
+      <div class="modal-footer-link">
+        <button type="button" class="link-action" data-modal-jump-day="3">
+          <span>前往 Day 3–4</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
 
-      <div class="cruise-grid" id="cruise-cards" role="group" aria-label="選擇下龍灣遊輪方案"></div>
+  <!-- 視窗 3：下龍灣雙日不同航線一日郵輪（2 選 1） -->
+  <dialog id="cruise-modal" class="stay-modal cruise-modal" aria-labelledby="cruise-modal-title">
+    <div class="sheet-grabber" aria-hidden="true"></div>
+    <div class="stay-modal-inner">
+      <div class="stay-modal-head">
+        <div>
+          <span class="modal-kicker">DAY 4–5｜兩趟一日船・景點 0% 重複</span>
+          <h2 id="cruise-modal-title" class="stay-modal-title">下龍灣雙日郵輪組合</h2>
+        </div>
+        <button type="button" class="stay-modal-close" id="cruise-modal-close" aria-label="關閉雙日郵輪視窗">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="picker-carousel" data-carousel="cruise">
+        <div class="picker-pills" id="cruise-modal-pills" role="tablist" aria-label="快速定位郵輪組合"></div>
+        <div class="picker-track picker-track--2" id="cruise-cards" tabindex="0" role="group" aria-label="選擇下龍灣雙日郵輪組合"></div>
+        <p class="visually-hidden" role="status" aria-live="polite"></p>
+      </div>
 
       <div class="cruise-detail-grid">
         <div id="cruise-detail-copy" aria-live="polite"></div>
         <div class="chart-wrap-radar">
-          <canvas id="cruise-radar" aria-label="三艘遊輪五項體驗指標比較雷達圖" role="img"></canvas>
+          <canvas id="cruise-radar" aria-label="兩種一日郵輪組合五項體驗指標比較雷達圖" role="img"></canvas>
         </div>
       </div>
 
       <div class="transfer-strip">
         <div class="transfer-item">
-          <h4>寧平往返碼頭接駁</h4>
-          <p>主流郵輪附贈接駁多僅涵蓋河內市區，不含寧平段。Day 3 由寧平包專屬 7 人座 SUV 直達貴賓休息室，Day 5 下船後順搭郵輪回程接駁進河內。</p>
+          <h3>節奏 B 交通銜接</h3>
+          <p>Day 4 由飯店搭 Grab 10–15 分鐘往返碼頭；Day 5 上午 11:00 退房後行李交跨城 SUV 司機（或寄放碼頭），17:30 下船直回河內老城。</p>
         </div>
         <div class="transfer-item">
-          <h4>夜釣小管與訂船訣竅</h4>
-          <p>夜釣幸運釣獲小管時，廚房通常免費協助川燙或炭烤配椒鹽檸檬當宵夜（體型較小則放生）。直洽官方業務或認證代理商通常更優惠。</p>
+          <h3>純登船訂票訣竅</h3>
+          <p>已住宿岸邊飯店，訂票時選擇「不含河內接駁」純登船方案，每位每趟可省下約 US$ 25–40 接駁差額。</p>
         </div>
       </div>
 
-      <div class="modal-footer-link cruise-modal-footer">
-        <button type="button" class="link-action" data-modal-jump-day="3">
-          <span>前往 Day 3–5 行程</span>
+      <div class="modal-footer-link">
+        <button type="button" class="link-action" data-modal-jump-day="4">
+          <span>前往 Day 4–5</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </button>
       </div>
     </div>
   </dialog>
 
-  <!-- 懸浮視窗 3：河內兩間精選飯店介紹 -->
+  <!-- 視窗 4：河內兩間精選飯店介紹 -->
   <dialog id="hanoi-stay-modal" class="stay-modal" aria-labelledby="hanoi-stay-modal-title">
+    <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="stay-modal-inner">
       <div class="stay-modal-head">
         <div>
-          <h3 id="hanoi-stay-modal-title" class="stay-modal-title">河內精選住宿介紹</h3>
-          <p class="section-lead" style="font-size: var(--text-sm);">前兩晚入住老城核心方便散策覓食，最後兩晚升等百年傳奇五星從容收尾。</p>
+          <span class="modal-kicker">DAY 5–9｜老城 4★ ＋ 百年傳奇 5★</span>
+          <h2 id="hanoi-stay-modal-title" class="stay-modal-title">河內精選住宿介紹</h2>
         </div>
-        <button type="button" class="stay-modal-close" id="hanoi-stay-modal-close" aria-label="關閉河內飯店介紹視窗">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M18 6 6 18"/>
-            <path d="m6 6 12 12"/>
-          </svg>
+        <button type="button" class="stay-modal-close" id="hanoi-stay-modal-close" aria-label="關閉河內飯店視窗">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
-      <div class="stay-modal-grid stay-modal-grid-2" id="hanoi-stay-modal-grid"></div>
+      <div class="picker-carousel" data-carousel="hanoi-stay">
+        <div class="picker-pills" id="hanoi-stay-modal-pills" role="tablist" aria-label="快速定位河內飯店"></div>
+        <div class="picker-track picker-track--2" id="hanoi-stay-modal-grid" tabindex="0" role="group" aria-label="河內飯店介紹"></div>
+        <p class="visually-hidden" role="status" aria-live="polite"></p>
+      </div>
       <div class="modal-footer-link">
         <button type="button" class="link-action" data-modal-jump-day="5">
-          <span>前往 Day 5–8 行程</span>
+          <span>前往 Day 5–8</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </button>
       </div>
     </div>
   </dialog>
 
-  <!-- 懸浮視窗 4：Day 2 寧平遊船二選一 -->
+  <!-- 視窗 5：Day 2 寧平遊船 2 選 1 -->
   <dialog id="boat-modal" class="stay-modal" aria-labelledby="boat-modal-title">
+    <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="stay-modal-inner">
       <div class="stay-modal-head">
         <div>
-          <h3 id="boat-modal-title" class="stay-modal-title">挑選寧平遊船</h3>
-          <p class="section-lead" style="font-size: var(--text-sm);">點選卡片即可切換，系統會同步更新 Day 2 標題、航程時段、碼頭動線與費用。</p>
+          <span class="modal-kicker">DAY 2｜2 選 1</span>
+          <h2 id="boat-modal-title" class="stay-modal-title">挑選寧平遊船</h2>
         </div>
-        <button type="button" class="stay-modal-close" id="boat-modal-close" aria-label="關閉寧平遊船挑選視窗">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M18 6 6 18"/>
-            <path d="m6 6 12 12"/>
-          </svg>
+        <button type="button" class="stay-modal-close" id="boat-modal-close" aria-label="關閉寧平遊船視窗">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
-      <div class="stay-modal-grid stay-modal-grid-2" id="boat-modal-grid"></div>
+      <div class="picker-carousel" data-carousel="boat">
+        <div class="picker-pills" id="boat-modal-pills" role="tablist" aria-label="快速定位寧平遊船"></div>
+        <div class="picker-track picker-track--2" id="boat-modal-grid" tabindex="0" role="group" aria-label="寧平遊船選項"></div>
+        <p class="visually-hidden" role="status" aria-live="polite"></p>
+      </div>
       <div class="modal-footer-link">
         <button type="button" class="link-action" data-modal-jump-day="2">
-          <span>前往 Day 2 行程</span>
+          <span>前往 Day 2</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </button>
       </div>
     </div>
   </dialog>
 
-  <!-- 懸浮視窗 5：Day 7 挑選博物館 -->
+  <!-- 視窗 6：Day 7 博物館 2 選 1 -->
   <dialog id="museum-modal" class="stay-modal" aria-labelledby="museum-modal-title">
+    <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="stay-modal-inner">
       <div class="stay-modal-head">
         <div>
-          <h3 id="museum-modal-title" class="stay-modal-title">挑選博物館</h3>
-          <p class="section-lead" style="font-size: var(--text-sm);">點選卡片即可選用，系統會同步更新 Day 7 動線圖、參觀重點與地址。</p>
+          <span class="modal-kicker">DAY 7｜2 選 1</span>
+          <h2 id="museum-modal-title" class="stay-modal-title">挑選博物館</h2>
         </div>
-        <button type="button" class="stay-modal-close" id="museum-modal-close" aria-label="關閉博物館挑選視窗">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M18 6 6 18"/>
-            <path d="m6 6 12 12"/>
-          </svg>
+        <button type="button" class="stay-modal-close" id="museum-modal-close" aria-label="關閉博物館視窗">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
-      <div class="stay-modal-grid stay-modal-grid-2" id="museum-modal-grid"></div>
+      <div class="picker-carousel" data-carousel="museum">
+        <div class="picker-pills" id="museum-modal-pills" role="tablist" aria-label="快速定位博物館"></div>
+        <div class="picker-track picker-track--2" id="museum-modal-grid" tabindex="0" role="group" aria-label="博物館選項"></div>
+        <p class="visually-hidden" role="status" aria-live="polite"></p>
+      </div>
       <div class="modal-footer-link">
         <button type="button" class="link-action" data-modal-jump-day="7">
-          <span>前往 Day 7 行程</span>
+          <span>前往 Day 7</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </button>
       </div>
     </div>
   </dialog>
 
-  <!-- 懸浮視窗 5：加到主畫面教學 -->
+  <!-- 視窗 7：加到主畫面教學 -->
   <dialog id="install-modal" class="stay-modal install-modal" aria-labelledby="install-modal-title">
+    <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="stay-modal-inner">
       <div class="stay-modal-head">
         <div>
-          <h3 id="install-modal-title" class="stay-modal-title">加到手機主畫面</h3>
-          <p class="section-lead" style="font-size: var(--text-sm);">像 App 一樣一鍵打開北越九日行程。</p>
+          <h2 id="install-modal-title" class="stay-modal-title">加到手機主畫面</h2>
         </div>
         <button type="button" class="stay-modal-close" id="install-modal-close" aria-label="關閉加到主畫面視窗">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M18 6 6 18"/>
-            <path d="m6 6 12 12"/>
-          </svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <div class="install-preview">
         <img src="assets/icon-180.png" alt="北越九日水墨主畫面圖示" width="76" height="76">
         <div>
           <strong>北越九日</strong>
-          <p>水墨山海主畫面圖示已準備好，加入後從手機桌面即可全螢幕瀏覽。</p>
+          <p>從手機桌面一鍵全螢幕開啟。</p>
         </div>
       </div>
       <div class="install-steps">
         <div class="install-step">
-          <h4>iPhone（Safari）</h4>
-          <p>點底部「分享」按鈕 → 往下滑選「加入主畫面」→ 右上角點「新增」。</p>
+          <h3>iPhone（Safari）</h3>
+          <p>點底部「分享」→ 滑選「加入主畫面」→ 右上角點「新增」。</p>
         </div>
         <div class="install-step">
-          <h4>Android（Chrome）</h4>
-          <p>點右上角「⋮」選單 → 選「安裝應用程式」或「加到主畫面」→ 按確認。</p>
+          <h3>Android（Chrome）</h3>
+          <p>點右上角「⋮」→ 選「安裝應用程式」或「加到主畫面」。</p>
         </div>
       </div>
     </div>
@@ -510,13 +584,14 @@
   <!-- 右下角懸浮快速切換與回到頂端 -->
   <div class="fab-dock no-print" id="fab-dock" aria-label="快速切換工具">
     <div class="fab-menu" id="fab-menu" hidden>
-      <a href="#overview" class="fab-menu-item">旅程動線</a>
+      <a href="#overview" class="fab-menu-item">旅程總覽</a>
       <a href="#itinerary" class="fab-menu-item">逐日行程</a>
-      <button type="button" class="fab-menu-item" data-open-stay-modal="1">挑選住宿</button>
-      <button type="button" class="fab-menu-item" data-open-boat-modal="1">挑選遊船</button>
-      <button type="button" class="fab-menu-item" data-open-cruise-modal="1">挑選郵輪</button>
+      <button type="button" class="fab-menu-item" data-open-stay-modal="1">挑選寧平住宿</button>
+      <button type="button" class="fab-menu-item" data-open-boat-modal="1">挑選寧平遊船</button>
+      <button type="button" class="fab-menu-item" data-open-halong-stay-modal="1">挑選下龍灣飯店</button>
+      <button type="button" class="fab-menu-item" data-open-cruise-modal="1">下龍灣雙日郵輪</button>
       <button type="button" class="fab-menu-item" data-open-museum-modal="1">挑選博物館</button>
-      <a href="#hanoi" class="fab-menu-item">河內精選景點</a>
+      <a href="#hanoi" class="fab-menu-item">河內精選</a>
       <a href="#budget" class="fab-menu-item">預算清單</a>
     </div>
     <div class="fab-row">
