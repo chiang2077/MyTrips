@@ -1,7 +1,7 @@
 # 交接狀態
 
 ## 現在
-- 2026-12-22 越南頁美化與補照片（自繪圖示與插畫、時間軸行程、照片放大、22 張新實景照）：**已合併上線（PR #90），待真實手機實看；住宿名稱與地圖位置修正已合併上線（PR #91）**；主導兼實作 Claude；feat/2027vietnam-visual。任務書 tasks/vietnam-visual.md。後續「文字核對＋平價老店＋飯店地址」在 feat/2027vietnam-text-audit **交審中**，任務書 tasks/vietnam-text-audit.md。
+- 2026-12-22 越南頁美化與補照片（自繪圖示與插畫、時間軸行程、照片放大、22 張新實景照）：**已合併上線（PR #90），待真實手機實看；住宿名稱與地圖位置修正已合併上線（PR #91）**；主導兼實作 Claude；feat/2027vietnam-visual。任務書 tasks/vietnam-visual.md。後續「文字核對＋平價老店＋飯店地址」**已合併（PR #92，2026-12-22 使用者下令）**，任務書 tasks/vietnam-text-audit.md。
 - 2026-11-13 九州頁依 modern-web-guidance 準則小幅調整（512 圖示壓縮 400→83 KB、封面預覽圖寫進 HTML、進度條無障礙、換行品質、彈窗背景捲動、朗讀區）：**已合併上線（PR #80）**；主導 Claude、實作 Claude Opus 5.5 子代理（使用者指定）；feat/kyushu-web-guidance-polish。使用者下令做完即合併上線（只限這一件）。真實手機、Safari、朗讀軟體未實測。沒做、留給下一個行程頁：字級 px→rem、照片轉 WebP／AVIF。任務書 tasks/kyushu-web-guidance-polish.md。
 - 2026-10-19 九州頁「颱風應變」專區（長榮 10/24 航班、安達基本型＋尊榮型保障與理賠情境）：Claude 實作並以 Playwright 393/1280px 驗收；feat/kyushu-typhoon-plan，PR #72 待使用者審核合併。航班時刻為 10/19 查詢的表定時刻，颱風期間需再確認。
 - 2026-10-14 九州現場手冊（每站地圖鈕、司機卡、旅宿電話、離線＋更新機制、打包清單）：**完成**；主導 Claude、實作 agy（Grok 當時登入過期，改派；之後已補登入）；feat/kyushu-onsite-handbook。Claude 補跑驗收 38 項全過，真實手機與線上環境未實測。改版後記得跑 `py -3 tools/build_sw.py 2026fukuoka`。任務書 tasks/kyushu-onsite-handbook.md。使用者已下令做完即合併（只限這一件 PR）。
