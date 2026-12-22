@@ -225,7 +225,7 @@ window.VIETNAM_DATA = (function () {
           title: '跨城專屬 7 人座 SUV 直奔河內老城',
           desc: '碼頭門口與司機接應，行駛高速公路約 2.5 小時，晚間剛好在冷氣車內舒服閉眼補眠。',
           cost: '整車約 US$ 65 至 85',
-          address: '94 P. Ma May, Hoan Kiem, Hanoi'
+          address: 'La Siesta Classic Ma May, 94 P. Ma May, Hoan Kiem, Hanoi'
         },
         {
           time: '20:00–21:45',
@@ -235,7 +235,7 @@ window.VIETNAM_DATA = (function () {
           title: '入住拉西埃斯塔 → 昇龍薑黃烤魚晚餐',
           desc: '放好行李後步行約 12 分鐘，到昇龍薑黃烤魚（Chả Cá Thăng Long）吃老城名菜。最後點餐約 21:15，若路上塞車就直接先去餐廳。',
           cost: '約 200,000 VND／人',
-          address: '6B P. Duong Thanh, Hoan Kiem, Hanoi'
+          address: 'Chả Cá Thăng Long, 6B P. Duong Thanh, Hoan Kiem, Hanoi'
         }
       ]
     },
@@ -392,7 +392,7 @@ window.VIETNAM_DATA = (function () {
           title: '跨城專屬 7 人座 SUV 直奔河內老城',
           desc: '碼頭門口與司機接應，行駛高速公路約 2.5 小時，晚間剛好在冷氣車內舒服閉眼補眠。',
           cost: '整車約 US$ 65 至 85',
-          address: '94 P. Ma May, Hoan Kiem, Hanoi'
+          address: 'La Siesta Classic Ma May, 94 P. Ma May, Hoan Kiem, Hanoi'
         },
         {
           time: '20:00–21:45',
@@ -402,7 +402,7 @@ window.VIETNAM_DATA = (function () {
           title: '入住拉西埃斯塔 → 昇龍薑黃烤魚晚餐',
           desc: '放好行李後步行約 12 分鐘，到昇龍薑黃烤魚（Chả Cá Thăng Long）吃老城名菜。最後點餐約 21:15，若路上塞車就直接先去餐廳。',
           cost: '約 200,000 VND／人',
-          address: '6B P. Duong Thanh, Hoan Kiem, Hanoi'
+          address: 'Chả Cá Thăng Long, 6B P. Duong Thanh, Hoan Kiem, Hanoi'
         }
       ]
     }
@@ -569,7 +569,7 @@ window.VIETNAM_DATA = (function () {
       duration: '建議停留 1.5 至 2 小時',
       cost: '40,000 VND（語音導覽另租）',
       hours: '每日 08:00 至 17:00',
-      address: '36 P. Ly Thuong Kiet, Hoan Kiem, Hanoi',
+      address: 'Vietnamese Women\'s Museum, 36 P. Ly Thuong Kiet, Hoan Kiem, Hanoi',
       summary: '河內口碑最高的深度人文展館。四層樓系統呈現越南 54 族婚俗、生活智慧、織陶工藝與女性歷史角色，動線清晰、故事感十足。',
       features: [
         '四層樓策展完整，從家庭生活延伸至傳統服飾工藝',
@@ -589,7 +589,7 @@ window.VIETNAM_DATA = (function () {
       duration: '建議停留 1.5 至 2 小時',
       cost: '50,000 VND（語音導覽另租）',
       hours: '每日 08:00 至 17:00',
-      address: '1 P. Hoa Lo, Hoan Kiem, Hanoi',
+      address: 'Hoa Lo Prison Relic, 1 P. Hoa Lo, Hoan Kiem, Hanoi',
       summary: '建於 19 世紀末法屬時期的歷史遺址，完整保留厚重石砌建築、原始廊道與近現代史料，貼近越南獨立歷程與越戰歲月。',
       features: [
         '法屬殖民時期與越戰雙軸史料保存完整',
@@ -685,14 +685,14 @@ window.VIETNAM_DATA = (function () {
         { label: '內排機場 T2', sub: '10:30 抵・簡餐', leg: 'SUV 2.5h' },
         { label: '寧平稻田旅宿', sub: '15:00 入住', leg: 'Grab 5–10m' },
         { label: '太微廟步道', sub: '16:15 散步', leg: '步行 15m' },
-        { label: 'l’Artisan 晚餐', sub: '18:15 精緻越菜', leg: '' }
+        { label: '三谷街上晚餐', sub: '18:15 家常越菜', leg: '' }
       ],
       items: [
         { time: '08:10–10:30', kind: 'indoor', art: 'plane', title: '星宇航空 JX715 直飛河內內排 T2', desc: '飛行約 3 小時 20 分，越南時間比台灣慢 1 小時。通關後領取行李並啟用 eSIM。', cost: '機票內含', address: 'Noi Bai International Airport T2' },
         { time: '10:30–12:15', kind: 'dining', art: 'pho', title: '內排機場簡單午餐・整裝出發', desc: '於 T2 航廈享用熱騰騰越式河粉、法國麵包或咖啡簡餐，墊好胃再搭車最舒服。', cost: '餐飲自理', address: 'Noi Bai International Airport T2' },
         { time: '12:15–15:00', kind: 'indoor', art: 'suv', isNbStay: true, title: '專屬 7 人座 SUV 前往寧平並辦理入住', desc: '車程約 130 km（2.5 至 3 小時），直達所選寧平住宿放行李小歇。', cost: '整車約 US$ 85 至 95', address: '__NB_ADDR__' },
         { time: '16:15–17:30', kind: 'outdoor', art: 'rice', photo: { src: 'img/thai-vi.webp', alt: '寧平太微廟石造殿宇與鐘樓，後方是喀斯特山', caption: '太微廟・陳朝古廟' }, title: '午後輕鬆散步：太微廟田畔步道', desc: '搭短程 Grab 到三谷田邊，沿平坦安靜的鄉間小路漫步約 20 至 30 分鐘，兩側盡是蓮花池、喀斯特石峰與金黃稻田，順訪陳朝太微廟（Thái Vi Temple）。', cost: '免費參觀', address: 'Thai Vi Temple, Tam Coc, Ninh Binh' },
-        { time: '18:15', kind: 'dining', art: 'pho', editorial: true, title: '晚餐推薦：l’Artisan Dining House', desc: '三谷文林村溫潤木構空間，主打寧平風味家常菜，離三谷碼頭約 300 公尺；想簡單吃，街上小館也很多。', cost: '餐飲自理', address: 'L\'Artisan Dining House, Tam Coc, Ninh Binh' }
+        { time: '18:15', kind: 'dining', art: 'pho', editorial: true, title: '晚餐推薦：三谷小館（Tam Coc Délices）', desc: '三谷街區的家常越南小館，可點烤肉米線、香茅辣椒羊肉與蔬菜春捲。約 21:30 打烊。', cost: '餐飲自理', address: 'Tam Coc Délices Restaurants, Ninh Hai, Nam Hoa Lu, Ninh Binh' }
       ]
     },
     {
@@ -712,7 +712,7 @@ window.VIETNAM_DATA = (function () {
       items: [
         { time: '__DAY2_BOAT_TIME__', kind: 'outdoor', art: 'hat', isBoat: true, title: '__DAY2_BOAT_TITLE__', desc: '__DAY2_BOAT_DESC__', cost: '__DAY2_BOAT_COST__', address: '__DAY2_BOAT_ADDR__' },
         { time: '__DAY2_REST_TIME__', kind: 'indoor', art: 'stay', title: '回住宿午休與泳池避暑', desc: '避開正午最強烈日照，回涼爽客房沖澡、享用午餐或在泳池畔翻書發呆。', cost: '餐飲自理', address: '__NB_ADDR__' },
-        { time: '13:45–16:00', kind: 'culture', art: 'temple', editorial: true, photo: { src: 'img/phat-diem-front.webp', alt: '發豔大教堂正面的石造拱門與越式飛簷鐘樓', caption: '發豔大教堂石造方亭' }, title: '發豔大教堂・東西方交融百年石木殿堂', desc: '建於 1875 至 1899 年，巧妙將石造新哥德拱廊與越南傳統飛簷廟宇結合，52 根巨大鐵木柱撐起莊嚴祭壇。', cost: '免費參觀（Grab 往返約 600k 至 800k VND）', address: '75 Phat Diem Dong, Kim Son, Ninh Binh' },
+        { time: '13:45–16:00', kind: 'culture', art: 'temple', editorial: true, photo: { src: 'img/phat-diem-front.webp', alt: '發豔大教堂正面的石造拱門與越式飛簷鐘樓', caption: '發豔大教堂石造方亭' }, title: '發豔大教堂・東西方交融百年石木殿堂', desc: '建於 1875 至 1899 年，巧妙將石造新哥德拱廊與越南傳統飛簷廟宇結合，52 根巨大鐵木柱撐起莊嚴祭壇。', cost: '免費參觀（Grab 往返約 600k 至 800k VND）', address: 'Phat Diem Cathedral, 75 Phat Diem Dong, Kim Son, Ninh Binh' },
         { time: '16:45–18:00', kind: 'outdoor', art: 'temple', photo: { src: 'img/bich-dong.webp', alt: '寧平碧洞古寺石橋、山門與喀斯特山谷景致', caption: '碧洞古寺石橋荷池與山洞古剎' }, title: '順遊碧洞古寺・三谷田畔看夕陽', desc: '回程搭 Grab 直達碧洞古寺入口，輕鬆步行欣賞石橋荷池與山洞古寺，或於田邊咖啡館放空（體力充沛亦可選訪舞洞）。', cost: '碧洞免費／舞洞選配約 150,000 VND', address: 'Bich Dong Pagoda, Ninh Binh' },
         { time: '18:30', kind: 'dining', art: 'pho', title: '三谷街區晚餐', desc: '在三谷街上找間小館，或回住宿用餐早點休息。', cost: '餐飲自理', address: 'Van Lam Village, Tam Coc, Ninh Binh' }
       ]
@@ -778,12 +778,12 @@ window.VIETNAM_DATA = (function () {
         { label: '鱔魚冬粉晚餐', sub: '18:30 老店', leg: '' }
       ],
       items: [
-        { time: '09:45–11:45', kind: 'culture', art: 'temple', editorial: true, photo: { src: 'img/thang-long.webp', alt: '昇龍皇城端門城樓與草坪', caption: '昇龍皇城端門' }, title: '昇龍皇城遺址與 D67 越戰地下指揮所', desc: '園區遼闊具深度，從容細看歷代皇朝考古遺址、端門與保存完好的地下軍事歷史空間。', cost: '100,000 VND', address: '19C P. Hoang Dieu, Ba Dinh, Hanoi' },
+        { time: '09:45–11:45', kind: 'culture', art: 'temple', editorial: true, photo: { src: 'img/thang-long.webp', alt: '昇龍皇城端門城樓與草坪', caption: '昇龍皇城端門' }, title: '昇龍皇城遺址與 D67 越戰地下指揮所', desc: '園區遼闊具深度，從容細看歷代皇朝考古遺址、端門與保存完好的地下軍事歷史空間。', cost: '100,000 VND', address: 'Imperial Citadel of Thang Long, 19C P. Hoang Dieu, Ba Dinh, Hanoi' },
         { time: '12:00–13:00', kind: 'dining', art: 'pho', editorial: true, title: '老店午餐：得金烤肉米線（Bún chả Đắc Kim）', desc: '1960 年代開業的老城名店，炭烤豬肉與肉丸泡酸甜魚露，配米線和香草，可加點炸蟹肉春捲。', cost: '約 70,000 至 120,000 VND／人（備現金）', address: 'Bun Cha Dac Kim, 1 P. Hang Manh, Hoan Kiem, Hanoi' },
-        { time: '13:15–14:45', kind: 'culture', art: 'temple', photo: { src: 'img/hanoi-heritage.webp', alt: '河內文廟－國子監綠意盎然的對稱紅磚大道與百年古樹', caption: '文廟－國子監千年進士石碑庭院' }, title: '文廟－國子監與 Craft Link 公平貿易工藝店', desc: '五進古樹庭院林蔭充沛，欣賞越南第一座大學建築與進士石碑，順逛旁側 Craft Link 公平貿易織品刺繡。', cost: '文廟 70,000 VND', address: '58 P. Quoc Tu Giam, Dong Da, Hanoi' },
+        { time: '13:15–14:45', kind: 'culture', art: 'temple', photo: { src: 'img/hanoi-heritage.webp', alt: '河內文廟－國子監綠意盎然的對稱紅磚大道與百年古樹', caption: '文廟－國子監千年進士石碑庭院' }, title: '文廟－國子監與 Craft Link 公平貿易工藝店', desc: '五進古樹庭院林蔭充沛，欣賞越南第一座大學建築與進士石碑，順逛旁側 Craft Link 公平貿易織品刺繡。', cost: '文廟 70,000 VND', address: 'Temple of Literature, 58 P. Quoc Tu Giam, Dong Da, Hanoi' },
         { time: '15:00–16:20', kind: 'outdoor', art: 'oldtown', photo: { src: 'img/hoan-kiem.webp', alt: '還劍湖中央小島上的龜塔', caption: '還劍湖龜塔' }, title: '玉山祠・還劍湖與聖約瑟夫大教堂', desc: '先搭 Grab 到玉山祠，沿湖畔樹蔭往西南走約 12 分鐘到大教堂，看完就在蛋咖啡靜巷旁。', cost: '玉山祠 50,000 VND／教堂免費', address: 'Ngoc Son Temple, Hoan Kiem, Hanoi' },
-        { time: '16:20–17:20', kind: 'culture', art: 'phin', photo: { src: 'img/egg-coffee.webp', alt: '河內 Giảng 咖啡館的蛋咖啡，奶泡濃厚', caption: '河內蛋咖啡' }, title: 'Chân Cầm 靜巷小歇：Hiên Vân 陶藝與 Loading T', desc: '8 號一樓賞李陳朝古越柴燒灰釉陶，二樓優雅老宅慢品溫潤肉桂蛋咖啡；斜對面另有自烘館 Blackbird Coffee。', cost: '咖啡與選品自理', address: '8 P. Chan Cam, Hoan Kiem, Hanoi' },
-        { time: '17:30–18:15', kind: 'indoor', art: 'stay', title: '回 La Siesta 沖澡休息', desc: '步行約 11 分鐘回飯店，沖個澡再出門吃晚餐。', cost: '住宿內含', address: '94 P. Ma May, Hoan Kiem, Hanoi' },
+        { time: '16:20–17:20', kind: 'culture', art: 'phin', photo: { src: 'img/egg-coffee.webp', alt: '河內 Giảng 咖啡館的蛋咖啡，奶泡濃厚', caption: '河內蛋咖啡' }, title: 'Chân Cầm 靜巷小歇：Hiên Vân 陶藝與 Loading T', desc: '8 號一樓賞李陳朝古越柴燒灰釉陶，二樓優雅老宅慢品溫潤肉桂蛋咖啡；斜對面另有自烘館 Blackbird Coffee。', cost: '咖啡與選品自理', address: 'Hiên Vân Ceramics, 8 P. Chan Cam, Hoan Kiem, Hanoi' },
+        { time: '17:30–18:15', kind: 'indoor', art: 'stay', title: '回 La Siesta 沖澡休息', desc: '步行約 11 分鐘回飯店，沖個澡再出門吃晚餐。', cost: '住宿內含', address: 'La Siesta Classic Ma May, 94 P. Ma May, Hoan Kiem, Hanoi' },
         { time: '18:30–20:00', kind: 'dining', art: 'pho', editorial: true, photo: { src: 'img/old-quarter-night.webp', alt: '河內老城夜裡擠滿人的小吃街', caption: '老城夜晚小吃街' }, title: '老店晚餐：東盛鱔魚冬粉（Miến lươn Đông Thịnh）', desc: '開了四十多年的小店，招牌是酥炸鱔魚冬粉，乾拌或湯的都有。步行約 13 分鐘，吃完慢慢逛夜晚的老城。', cost: '約 50,000 至 60,000 VND／碗（備現金）', address: 'Mien Luon Dong Thinh, 87 P. Hang Dieu, Hoan Kiem, Hanoi' }
       ]
     },
@@ -803,11 +803,11 @@ window.VIETNAM_DATA = (function () {
         { label: '糯米飯晚餐', sub: '19:00 老店', leg: '' }
       ],
       items: [
-        { time: '10:15–10:30', kind: 'indoor', art: 'suv', title: '退房搭 Grab 赴 Metropole 寄放行李', desc: '睡到自然醒悠閒退房，10 分鐘車程將行李交給百年傳奇飯店禮賓部並預約防空洞導覽。', cost: '短程 Grab', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
+        { time: '10:15–10:30', kind: 'indoor', art: 'suv', title: '退房搭 Grab 赴 Metropole 寄放行李', desc: '睡到自然醒悠閒退房，10 分鐘車程將行李交給百年傳奇飯店禮賓部並預約防空洞導覽。', cost: '短程 Grab', address: 'Sofitel Legend Metropole Hanoi, 15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
         { time: '10:45–12:30', kind: 'culture', art: 'temple', isMuseum: true, editorial: true, title: '__DAY7_MUSEUM_TITLE__', desc: '__DAY7_MUSEUM_DESC__', cost: '__DAY7_MUSEUM_COST__', address: '__DAY7_MUSEUM_ADDR__' },
-        { time: '12:45–14:00', kind: 'dining', art: 'pho', title: '歌劇院旁午餐：Luk Lak 北越山區菜', desc: '點幾道菜分著吃，價位中等，吃完步行約 6 分鐘就到 Metropole。', cost: '約 200,000 VND／人起', address: '4A P. Le Thanh Tong, Hoan Kiem, Hanoi' },
-        { time: '14:00–16:45', kind: 'dining', art: 'palace', isHanoiStay: true, photo: { src: 'img/hanoi-metropole.webp', alt: '索菲特傳奇大都會飯店經典法式白牆與綠蔭庭院', caption: '1901 年百年傳奇・庭園泳池與法式下午茶' }, title: '入住百年五星 Metropole・泳池與 Le Club 下午茶', desc: '推薦入住歌劇院翼或翻新歷史翼，於優雅白牆庭園與泳池畔放空，午後享經典法越茶點時光。', cost: '下午茶約 750,000 VND', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
-        { time: '17:00 / 18:00', kind: 'culture', art: 'cave', title: '住客專屬 Path of History 防空洞導覽', desc: '隨專人步入 1960 年代越戰期間真實使用、整修保存至今的地下歷史迴廊。', cost: '住客專屬免費', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
+        { time: '12:45–14:00', kind: 'dining', art: 'pho', title: '歌劇院旁午餐：Luk Lak 北越山區菜', desc: '點幾道菜分著吃，價位中等，吃完步行約 6 分鐘就到 Metropole。', cost: '約 200,000 VND／人起', address: 'Luk Lak, 4A P. Le Thanh Tong, Hoan Kiem, Hanoi' },
+        { time: '14:00–16:45', kind: 'dining', art: 'palace', isHanoiStay: true, photo: { src: 'img/hanoi-metropole.webp', alt: '索菲特傳奇大都會飯店經典法式白牆與綠蔭庭院', caption: '1901 年百年傳奇・庭園泳池與法式下午茶' }, title: '入住百年五星 Metropole・泳池與 Le Club 下午茶', desc: '推薦入住歌劇院翼或翻新歷史翼，於優雅白牆庭園與泳池畔放空，午後享經典法越茶點時光。', cost: '下午茶約 750,000 VND', address: 'Sofitel Legend Metropole Hanoi, 15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
+        { time: '17:00 / 18:00', kind: 'culture', art: 'cave', title: '住客專屬 Path of History 防空洞導覽', desc: '隨專人步入 1960 年代越戰期間真實使用、整修保存至今的地下歷史迴廊。', cost: '住客專屬免費', address: 'Sofitel Legend Metropole Hanoi, 15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
         { time: '19:00', kind: 'dining', art: 'pho', editorial: true, title: '老店晚餐：燕糯米飯（Xôi Yến）', desc: '1997 年開到現在的糯米飯專賣店，薑黃糯米飯鋪綠豆泥與油蔥，再自選滷肉、雞肉或滷蛋。從飯店步行約 13 分鐘。', cost: '約 35,000 至 72,000 VND／碗（備現金）', address: 'Xoi Yen, 35B P. Nguyen Huu Huan, Hoan Kiem, Hanoi' }
       ]
     },
@@ -827,12 +827,12 @@ window.VIETNAM_DATA = (function () {
         { label: '粉捲晚餐', sub: '19:15 老店', leg: '' }
       ],
       items: [
-        { time: '10:15–11:45', kind: 'culture', art: 'textile', title: '西湖畔慢步：Kilomet109 與 Oriberry 小農咖啡', desc: '睡飽後搭 Grab 赴西湖畔，選購登上倫敦設計雙年展的天然藍染服飾，順遊同街 28 號採買越南在地小農阿拉比卡精品豆。', cost: '採買自理', address: '64 P. Quang An, Tay Ho, Hanoi' },
-        { time: '12:10–13:40', kind: 'dining', art: 'pho', title: '李國師 10 號河粉（Phở 10 Lý Quốc Sư）＋ Maison Marou 旗艦店', desc: '在大教堂旁吃一碗牛肉河粉，再步行約 11 分鐘到 Maison Marou 喝熱可可、挑單一產區黑巧克力禮盒。', cost: '餐飲與禮盒自理', address: '10 P. Ly Quoc Su, Hoan Kiem, Hanoi' },
-        { time: '13:45–14:15', kind: 'indoor', art: 'gift', title: '回 Metropole 放戰利品・輕裝續逛', desc: '將剛買好的手工黑巧克力與選品送回房間保冷安置，卸下提袋馬上輕裝出發。', cost: '住宿內含', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
-        { time: '14:15–16:45', kind: 'culture', art: 'textile', editorial: true, photo: { src: 'img/old-quarter.webp', alt: '河內老城小街，挑扁擔的小販走過花攤', caption: '河內老城街景' }, title: '絲綢街與法國區職人選物巡禮', desc: '先逛緊鄰飯店的 Hanoia Press Club，再搭 Grab 到絲綢街看 Tanmy Design、SilkyVietnam，最後到 Anne’s Maison 買腰果禮盒，前後約兩個半小時。', cost: '採買自理', address: '12 P. Ly Dao Thanh, Hoan Kiem, Hanoi' },
+        { time: '10:15–11:45', kind: 'culture', art: 'textile', title: '西湖畔慢步：Kilomet109 與 Oriberry 小農咖啡', desc: '睡飽後搭 Grab 赴西湖畔，選購登上倫敦設計雙年展的天然藍染服飾，順遊同街 28 號採買越南在地小農阿拉比卡精品豆。', cost: '採買自理', address: 'Kilomet109, 64 P. Quang An, Tay Ho, Hanoi' },
+        { time: '12:10–13:40', kind: 'dining', art: 'pho', title: '李國師 10 號河粉（Phở 10 Lý Quốc Sư）＋ Maison Marou 旗艦店', desc: '在大教堂旁吃一碗牛肉河粉，再步行約 15 分鐘到 Maison Marou 喝熱可可、挑單一產區黑巧克力禮盒。', cost: '餐飲與禮盒自理', address: 'Phở 10 Lý Quốc Sư, 10 P. Ly Quoc Su, Hoan Kiem, Hanoi' },
+        { time: '13:45–14:15', kind: 'indoor', art: 'gift', title: '回 Metropole 放戰利品・輕裝續逛', desc: '將剛買好的手工黑巧克力與選品送回房間保冷安置，卸下提袋馬上輕裝出發。', cost: '住宿內含', address: 'Sofitel Legend Metropole Hanoi, 15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
+        { time: '14:15–16:45', kind: 'culture', art: 'textile', editorial: true, photo: { src: 'img/old-quarter.webp', alt: '河內老城小街，挑扁擔的小販走過花攤', caption: '河內老城街景' }, title: '絲綢街與法國區職人選物巡禮', desc: '先逛緊鄰飯店的 Hanoia Press Club，再搭 Grab 到絲綢街看 Tanmy Design、SilkyVietnam，最後到 Anne’s Maison 買腰果禮盒，前後約兩個半小時。', cost: '採買自理', address: 'Hanoia Press Club, 12 P. Ly Dao Thanh, Hoan Kiem, Hanoi' },
         { time: '17:00–19:00', kind: 'dining', art: 'spa', editorial: true, title: '精緻越式草本洗頭體驗（或選配飯店 SPA）', desc: '60 至 90 分鐘高質感越式養生洗頭（Gội đầu dưỡng sinh），推薦老城 Meritel 飯店內的 Ve’Hanoi，或回飯店做 Le Spa du Metropole（價位較高）。', cost: '洗頭約 400k 至 800k VND（NT$ 520 至 1,040）', address: 'Meritel Hanoi, 151-153 P. Hang Bong, Hoan Kiem, Hanoi' },
-        { time: '19:15', kind: 'dining', art: 'pho', editorial: true, title: '老店晚餐：青雲粉捲（Bánh cuốn gia truyền Thanh Vân）', desc: '家傳數代的現蒸粉捲，薄米皮包絞肉與木耳，沾魚露吃。晚上是否營業請先請飯店打電話確認；沒開就改吃月記雞肉河粉（Phở gà Nguyệt，5B Phủ Doãn）。', cost: '約 50,000 至 120,000 VND／人（備現金）', address: 'Banh Cuon Thanh Van, 14 P. Hang Ga, Hoan Kiem, Hanoi' }
+        { time: '19:15', kind: 'dining', art: 'pho', editorial: true, title: '老店晚餐：青雲粉捲（Bánh cuốn gia truyền Thanh Vân）', desc: '家傳數代的現蒸粉捲，薄米皮包絞肉與木耳，沾魚露吃。晚上營業到約 21:00；臨時沒開就改吃月記雞肉河粉（Phở gà Nguyệt，5B Phủ Doãn）。', cost: '約 50,000 至 120,000 VND／人（備現金）', address: 'Banh Cuon Thanh Van, 14 P. Hang Ga, Hoan Kiem, Hanoi' }
       ]
     },
     {
@@ -849,7 +849,7 @@ window.VIETNAM_DATA = (function () {
         { label: '桃園國際機場', sub: '19:20 溫暖返抵', leg: '' }
       ],
       items: [
-        { time: '09:00–11:30', kind: 'dining', art: 'suitcase', title: 'Metropole 睡到自然醒早餐與細心打包', desc: '告別早班機倉促，在傳奇白樓庭園慢享最後一頓豐盛早餐並從容整理行李。', cost: '住宿含早', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
+        { time: '09:00–11:30', kind: 'dining', art: 'suitcase', title: 'Metropole 睡到自然醒早餐與細心打包', desc: '告別早班機倉促，在傳奇白樓庭園慢享最後一頓豐盛早餐並從容整理行李。', cost: '住宿含早', address: 'Sofitel Legend Metropole Hanoi, 15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
         { time: '11:45–12:45', kind: 'indoor', art: 'suv', title: '搭 Grab 計程車赴內排國際機場 T2', desc: '車程僅約 45 分鐘，保留近 3 小時寬裕辦理登機與退稅。', cost: 'Grab 計程車約 350k 至 450k VND', address: 'Noi Bai International Airport T2' },
         { time: '15:40–19:20', kind: 'indoor', art: 'plane', title: '星宇航空 JX716 溫暖返抵桃園', desc: '飛行約 2 小時 40 分，傍晚抵台回家時間剛剛好。', cost: '機票內含', address: '台灣桃園國際機場' }
       ]
@@ -874,18 +874,18 @@ window.VIETNAM_DATA = (function () {
     { id: 'annes', name: 'Anne’s Maison', cat: 'gift', badge: '精選帶皮腰果禮盒', day: 'Day 8 午後', hours: '每日 09:00 至 22:00', addr: '119 P. Hang Buom, Hoan Kiem, Hanoi', desc: '門市整潔衛生、包裝體面精緻且支援刷卡，一站購齊飽滿腰果、果乾與咖啡好禮。' },
     { id: 'star-kitchen', name: 'Star Kitchen', cat: 'gift', badge: '日籍團隊嚴選品管', day: 'Day 8 選配', hours: '每日 09:00 至 21:00', addr: '15B P. Duong Thanh, Hoan Kiem, Hanoi', desc: '主打精緻獨立小包裝多口味腰果禮盒與餅乾，貼合台灣旅客送禮習慣。' },
     { id: 'trang-tien', name: 'Trang Tien Plaza', cat: 'gift', badge: '法式精品百貨', day: 'Day 8 選配', hours: '每日 09:00 至 22:00', addr: '24 P. Hai Ba Trung, Hoan Kiem, Hanoi', desc: '距 Metropole 步行 5 分鐘，空間優雅寬敞，適合午後順遊國際精品與居家香氛。' },
-    { id: 'phat-diem', name: '發豔大教堂', cat: 'culture', badge: '國家歷史遺蹟', day: 'Day 2 下午', hours: '出發前請住宿確認當日開放時間', addr: '75 Phat Diem Dong, Kim Son, Ninh Binh', desc: '1875 至 1899 年興建，石造新哥德與越南飛簷結構完美融合，52 根鐵木巨柱氣勢恢宏。' },
-    { id: 'thang-long', name: '昇龍皇城與 D67 碉堡', cat: 'culture', badge: '世界文化遺產', day: 'Day 6 上午', hours: '週二至日 08:00 至 17:00', addr: '19C P. Hoang Dieu, Ba Dinh, Hanoi', desc: '見證歷代皇朝風華的考古遺址，以及保存完好的越戰地下軍事指揮空間。' },
-    { id: 'women-museum', name: '越南婦女博物館', cat: 'culture', badge: '高水準人文策展', day: 'Day 7 上午', hours: '每日 08:00 至 17:00', addr: '36 P. Ly Thuong Kiet, Hoan Kiem, Hanoi', desc: '四層樓系統呈現各民族婚俗、織陶工藝與歷史角色，推薦租借多語語音導覽細細聆聽。' },
-    { id: 'hoa-lo', name: '火爐監獄博物館', cat: 'culture', badge: '殖民與越戰原址', day: 'Day 7 選配', hours: '每日 08:00 至 17:00', addr: '1 P. Hoa Lo, Hoan Kiem, Hanoi', desc: '全室內史料展區規劃完善，是貼近並讀懂北越近現代史的經典據點。' },
-    { id: 'vehanoi-spa', name: 'Ve’Hanoi Wellness & Spa', cat: 'wellness', badge: '五星飯店規格洗頭', day: 'Day 8 傍晚', hours: '每日 09:00 至 22:00', addr: 'Meritel Hanoi, 151-153 Hang Bong, Hoan Kiem, Hanoi', desc: '座落於老城五星 Meritel Hanoi 飯店內，提供草本養生洗頭結合蒸氣與芳療體驗，環境靜謐且服務細緻。' },
+    { id: 'phat-diem', mapName: 'Phat Diem Cathedral', name: '發豔大教堂', cat: 'culture', badge: '國家歷史遺蹟', day: 'Day 2 下午', hours: '出發前請住宿確認當日開放時間', addr: '75 Phat Diem Dong, Kim Son, Ninh Binh', desc: '1875 至 1899 年興建，石造新哥德與越南飛簷結構完美融合，52 根鐵木巨柱氣勢恢宏。' },
+    { id: 'thang-long', mapName: 'Imperial Citadel of Thang Long', name: '昇龍皇城與 D67 碉堡', cat: 'culture', badge: '世界文化遺產', day: 'Day 6 上午', hours: '週二至日 08:00 至 17:00', addr: '19C P. Hoang Dieu, Ba Dinh, Hanoi', desc: '見證歷代皇朝風華的考古遺址，以及保存完好的越戰地下軍事指揮空間。' },
+    { id: 'women-museum', mapName: 'Vietnamese Women\'s Museum', name: '越南婦女博物館', cat: 'culture', badge: '高水準人文策展', day: 'Day 7 上午', hours: '每日 08:00 至 17:00', addr: '36 P. Ly Thuong Kiet, Hoan Kiem, Hanoi', desc: '四層樓系統呈現各民族婚俗、織陶工藝與歷史角色，推薦租借多語語音導覽細細聆聽。' },
+    { id: 'hoa-lo', mapName: 'Hoa Lo Prison Relic', name: '火爐監獄博物館', cat: 'culture', badge: '殖民與越戰原址', day: 'Day 7 選配', hours: '每日 08:00 至 17:00', addr: '1 P. Hoa Lo, Hoan Kiem, Hanoi', desc: '全室內史料展區規劃完善，是貼近並讀懂北越近現代史的經典據點。' },
+    { id: 'vehanoi-spa', name: 'Ve’Hanoi Wellness & Spa', cat: 'wellness', badge: '五星飯店規格洗頭', day: 'Day 8 傍晚', hours: '每日 09:00 至 22:00', addr: '151-153 P. Hang Bong, Hoan Kiem, Hanoi', desc: '座落於老城五星 Meritel Hanoi 飯店內，提供草本養生洗頭結合蒸氣與芳療體驗，環境靜謐且服務細緻。' },
     { id: 'luk-lak', name: 'Luk Lak', cat: 'dining', badge: '北越山區菜', day: 'Day 7 午餐', hours: '每日 07:30 至 21:30', addr: '4A P. Le Thanh Tong, Hoan Kiem, Hanoi', desc: '細膩詮釋北越山區風味的質感餐廳，招牌黃皮葉烤五花與糯米塞乳鴿極具記憶點。' },
     { id: 'cha-ca', name: '昇龍薑黃烤魚（Chả Cá Thăng Long）', cat: 'dining', badge: '約 200k VND', day: 'Day 5 晚餐', hours: '每日 10:00 至 22:00（最後點餐約 21:15）', addr: '6B P. Duong Thanh, Hoan Kiem, Hanoi', desc: '薑黃魚片在桌邊鐵鍋現煎，拌大把青蔥蒔蘿，配米線與花生。' },
-    { id: 'dac-kim', name: '得金烤肉米線（Bún chả Đắc Kim）', cat: 'dining', badge: '1960 年代老店', day: 'Day 6 午餐', hours: '每日約 09:00 至 21:00', addr: 'Bun Cha Dac Kim, 1 P. Hang Manh, Hoan Kiem, Hanoi', desc: '炭烤豬肉與肉丸泡酸甜魚露，配米線與香草，一份約 70k 至 120k VND。' },
-    { id: 'dong-thinh', name: '東盛鱔魚冬粉（Miến lươn Đông Thịnh）', cat: 'dining', badge: '四十多年老店', day: 'Day 6 晚餐', hours: '每日 06:30 至 22:00', addr: 'Mien Luon Dong Thinh, 87 P. Hang Dieu, Hoan Kiem, Hanoi', desc: '酥炸鱔魚配冬粉，乾拌或湯的都有，一碗約 50k 至 60k VND。' },
-    { id: 'xoi-yen', name: '燕糯米飯（Xôi Yến）', cat: 'dining', badge: '1997 年老店', day: 'Day 7 晚餐', hours: '每日 06:00 至約 24:00', addr: 'Xoi Yen, 35B P. Nguyen Huu Huan, Hoan Kiem, Hanoi', desc: '薑黃糯米飯鋪綠豆泥與油蔥，自選配料，一碗約 35k 至 72k VND。' },
-    { id: 'pho-10', name: '李國師 10 號河粉（Phở 10 Lý Quốc Sư）', cat: 'dining', badge: '大教堂旁', day: 'Day 8 午餐', hours: '每日 06:00 至 22:00', addr: '10 P. Ly Quoc Su, Hoan Kiem, Hanoi', desc: '大教堂旁的牛肉河粉店，生熟牛肉可選，出餐快。' },
-    { id: 'thanh-van', name: '青雲粉捲（Bánh cuốn gia truyền Thanh Vân）', cat: 'dining', badge: '家傳老店', day: 'Day 8 晚餐', hours: '早上至中午；晚間約 17:00 至 22:00，去之前先確認', addr: 'Banh Cuon Thanh Van, 14 P. Hang Ga, Hoan Kiem, Hanoi', desc: '現蒸薄米皮包絞肉與木耳，約 50k 至 120k VND。' }
+    { id: 'dac-kim', name: '得金烤肉米線（Bún chả Đắc Kim）', cat: 'dining', badge: '1960 年代老店', day: 'Day 6 午餐', hours: '每日約 09:00 至 21:00', addr: '1 P. Hang Manh, Hoan Kiem, Hanoi', desc: '炭烤豬肉與肉丸泡酸甜魚露，配米線與香草，一份約 70k 至 120k VND。' },
+    { id: 'dong-thinh', name: '東盛鱔魚冬粉（Miến lươn Đông Thịnh）', cat: 'dining', badge: '四十多年老店', day: 'Day 6 晚餐', hours: '每日 06:30 至 22:00', addr: '87 P. Hang Dieu, Hoan Kiem, Hanoi', desc: '酥炸鱔魚配冬粉，乾拌或湯的都有，一碗約 50k 至 60k VND。' },
+    { id: 'xoi-yen', name: '燕糯米飯（Xôi Yến）', cat: 'dining', badge: '1997 年老店', day: 'Day 7 晚餐', hours: '每日 06:00 至約 24:00', addr: '35B P. Nguyen Huu Huan, Hoan Kiem, Hanoi', desc: '薑黃糯米飯鋪綠豆泥與油蔥，自選配料，一碗約 35k 至 72k VND。' },
+    { id: 'pho-10', name: '李國師 10 號河粉（Phở 10 Lý Quốc Sư）', cat: 'dining', badge: '大教堂旁', day: 'Day 8 午餐', hours: '每日 06:00 至 21:45', addr: '10 P. Ly Quoc Su, Hoan Kiem, Hanoi', desc: '大教堂旁的牛肉河粉店，生熟牛肉可選，出餐快。' },
+    { id: 'thanh-van', name: '青雲粉捲（Bánh cuốn gia truyền Thanh Vân）', cat: 'dining', badge: '家傳老店', day: 'Day 8 晚餐', hours: '早上至中午；晚間約 17:00 至 21:00', addr: '14 P. Hang Ga, Hoan Kiem, Hanoi', desc: '現蒸薄米皮包絞肉與木耳，約 50k 至 120k VND。' }
   ];
 
   var QUALITY_CHOICES = [
@@ -936,7 +936,7 @@ window.VIETNAM_DATA = (function () {
         { id: 'c11', text: '請寧平住宿禮賓部回報當週三谷稻浪轉黃與收割進度' },
         { id: 'c12', text: '兌換足夠越盾現金小鈔（老店小吃、船票、小費與門票使用）' },
         { id: 'c13', text: '出發前請飯店協助確認 Hiên Vân Ceramics 陶藝館當日開放時間' },
-        { id: 'c18', text: '請住宿確認發豔大教堂週日開放時間，並請河內飯店確認老店當天有營業（尤其青雲粉捲晚上）' }
+        { id: 'c18', text: '請住宿確認發豔大教堂週日開放時間，並請河內飯店確認老店當天有營業' }
       ]
     },
     {
