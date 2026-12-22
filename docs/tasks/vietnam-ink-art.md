@@ -1,6 +1,6 @@
 # 越南頁圖示改成彩色水墨、店名對齊 Google
 
-- status：🟡 交審（使用者已下令「做好就合併」）
+- status：🟡 已合併進 main（PR #94，2026-12-22 使用者下令「做好就合併」）；待真實手機實看
 - assignee：Claude（公司機自行動手）
 - lead：Claude
 - branch：feat/2027vietnam-ink-art
