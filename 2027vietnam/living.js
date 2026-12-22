@@ -1,12 +1,12 @@
 /* 北越九日漫旅｜活的水墨
    1. 首屏：照片與水墨版即時交融（WebGL）。墨從水面往上暈，手指或滑鼠劃過的地方化成畫；遠近分層、流霧、水光。
    2. 照片現身與換日：墨漬暈開。
-   3. 頁尾：「長肜」照筆順寫出來，最後蓋印。
+   3. 頁尾：滑到時蓋上「長肜旅行社」印章。
    瀏覽器不支援、使用者要求減少動態或節省流量時，全部退回靜態畫面，內容不受影響。 */
 window.VN_LIVING = (function () {
   'use strict';
 
-  var V = '?v=20261223a';
+  var V = '?v=20261223b';
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var thrifty = navigator.connection && navigator.connection.saveData;
   var hasIO = typeof IntersectionObserver !== 'undefined';
@@ -305,23 +305,21 @@ window.VN_LIVING = (function () {
   }
 
   /* ---------- 頁尾落款 ---------- */
-  function sign() {
-    var box = document.getElementById('agency-sign');
-    if (!box) return;
-    box.innerHTML = window.VN_ART.signature();
-    if (calm || !hasIO) return;
-    box.classList.add('is-waiting');
+  function stamp() {
+    var seal = document.getElementById('agency-seal');
+    if (!seal || calm || !hasIO) return;
+    seal.classList.add('is-waiting');
     new IntersectionObserver(function (es, io) {
       if (!es.some(function (e) { return e.isIntersecting; })) return;
       io.disconnect();
-      box.classList.remove('is-waiting');
-      box.classList.add('is-writing');
-    }, { threshold: .45 }).observe(box);
+      var press = function () { seal.classList.replace('is-waiting', 'is-stamped'); };
+      if (seal.complete) press(); else { seal.addEventListener('load', press, { once: true }); seal.addEventListener('error', press, { once: true }); }
+    }, { threshold: .6 }).observe(seal);
   }
 
   function start() {
     inkTitle();
-    sign();
+    stamp();
     scanPhotos();
     startHero();
   }

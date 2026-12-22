@@ -2148,11 +2148,10 @@ p, li {
   justify-content: center;
 }
 
-.agency-svg {
+.agency-seal {
   display: block;
-  width: min(560px, 88%);
-  height: auto;
-  overflow: visible;
+  width: 136px;
+  height: 136px;
 }
 
 /* ---------- 右下角懸浮快速切換 Dock ---------- */
@@ -3740,8 +3739,8 @@ p, li {
 }
 
 .ink-photo {
-  -webkit-mask: url("art/ink-blot.webp?v=20261223a") center / 0% no-repeat;
-  mask: url("art/ink-blot.webp?v=20261223a") center / 0% no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261223b") center / 0% no-repeat;
+  mask: url("art/ink-blot.webp?v=20261223b") center / 0% no-repeat;
 }
 
 .ink-photo.is-bloom {
@@ -3765,47 +3764,17 @@ p, li {
     to { opacity: 1; filter: blur(0); transform: none; }
   }
 
-  .is-waiting .sign-strokes path {
-    stroke-dasharray: 1 2;
-    stroke-dashoffset: 1.02;
-  }
-
-  .is-waiting .sign-rest,
-  .is-waiting .sign-seal {
+  .agency-seal.is-waiting {
     opacity: 0;
   }
 
-  .is-writing .sign-strokes path {
-    stroke-dasharray: 1 2;
-    animation: sign-stroke linear backwards;
-    animation-timing-function: cubic-bezier(0.45, 0.1, 0.35, 1);
+  .agency-seal.is-stamped {
+    animation: seal-press 520ms cubic-bezier(0.3, 0, 0.2, 1) backwards;
   }
 
-  .is-writing .sign-rest {
-    animation: sign-rest 500ms var(--seal-at) linear backwards;
-  }
-
-  .sign-seal {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .is-writing .sign-seal {
-    animation: sign-seal 420ms calc(var(--seal-at) + 180ms) cubic-bezier(0.3, 0, 0.2, 1) backwards;
-  }
-
-  @keyframes sign-stroke {
-    from { stroke-dashoffset: 1.02; }
-    to { stroke-dashoffset: 0; }
-  }
-
-  @keyframes sign-rest {
-    from { opacity: 0; }
-  }
-
-  @keyframes sign-seal {
-    0% { opacity: 0; transform: scale(1.7) rotate(-5deg); }
-    60% { opacity: 1; transform: scale(0.95); }
+  @keyframes seal-press {
+    0% { opacity: 0; transform: scale(1.55) rotate(-5deg); }
+    55% { opacity: 1; transform: scale(0.94); }
     100% { transform: none; }
   }
 }
@@ -3818,8 +3787,8 @@ p, li {
 .is-washing::view-transition-new(root) {
   animation: ink-wash 900ms cubic-bezier(0.42, 0, 0.3, 1) both;
   mix-blend-mode: normal;
-  -webkit-mask: url("art/ink-blot.webp?v=20261223a") no-repeat;
-  mask: url("art/ink-blot.webp?v=20261223a") no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261223b") no-repeat;
+  mask: url("art/ink-blot.webp?v=20261223b") no-repeat;
 }
 
 @keyframes ink-wash {
@@ -3873,12 +3842,7 @@ p, li {
     display: none;
   }
 
-  .sign-strokes path {
-    stroke-dasharray: none !important;
-  }
-
-  .sign-rest,
-  .sign-seal {
+  .agency-seal {
     opacity: 1 !important;
   }
 
