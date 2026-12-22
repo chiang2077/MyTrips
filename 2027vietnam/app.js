@@ -1,9 +1,10 @@
-/* 北越九日漫旅｜雜誌跨頁、Z 字交錯圖文、做法 A 輪播與節奏 B 互動邏輯 */
+/* 北越九日漫旅｜雜誌跨頁、Z 字交錯圖文、輪播挑選與手繪圖示 */
 (function () {
   'use strict';
 
   var D = window.VIETNAM_DATA;
-  if (!D) return;
+  var ART = window.VN_ART;
+  if (!D || !ART) return;
 
   var STORE_KEYS = {
     halongStay: 'nv3_hl_stay_id',
@@ -64,9 +65,7 @@
     copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
     arrow: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
     swap: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>',
-    bed: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>',
-    ship: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>',
-    spark: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>'
+    ship: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>'
   };
 
   function persist() {
@@ -140,6 +139,13 @@
 
   function getMuseum() {
     return D.DAY7_MUSEUMS.find(function (m) { return m.id === state.selectedMuseum; }) || D.DAY7_MUSEUMS[0];
+  }
+
+  /* 有實景照片就用照片；找不到可公開使用的照片時改用手繪插畫，不拿別處照片充數 */
+  function stayVisual(s, cls) {
+    if (s.photo) return '<div class="' + cls + '"><img src="' + s.photo + '" alt="' + escapeHtml(s.shortName) + '" loading="lazy"></div>';
+    if (s.scene) return '<div class="' + cls + '">' + ART.scene(s.scene) + '</div>';
+    return '';
   }
 
   function fmtTwd(n) {
@@ -235,7 +241,7 @@
   }
 
   function closeAllModals() {
-    ['stay-modal', 'halong-stay-modal', 'cruise-modal', 'hanoi-stay-modal', 'boat-modal', 'museum-modal', 'install-modal'].forEach(closeDialog);
+    ['stay-modal', 'halong-stay-modal', 'cruise-modal', 'hanoi-stay-modal', 'boat-modal', 'museum-modal', 'install-modal', 'photo-viewer'].forEach(closeDialog);
   }
 
   /* ---------- 做法 A：單列橫滑吸附輪播與定位膠囊控制器 ---------- */
@@ -432,6 +438,7 @@
             '<span class="chapter-num">' + stop.num + '</span>' +
             '<span class="chapter-days">' + stop.days + '</span>' +
           '</div>' +
+          '<span class="chapter-stamp">' + ART.icon(stop.art) + '</span>' +
           '<div class="chapter-body">' +
             '<h3 class="chapter-title">' + escapeHtml(stop.shortLabel) + '</h3>' +
             '<p class="chapter-stay">' + escapeHtml(getStopStayText(stop)) + '</p>' +
@@ -452,7 +459,7 @@
       return (
         '<button type="button" class="map-pin" data-stop-id="' + stop.id + '" aria-pressed="' + pressed + '" ' +
         'style="left:' + stop.x + '%; top:' + stop.y + '%;">' +
-        '<span class="map-pin-dot" aria-hidden="true"></span>' +
+        ART.icon(stop.art, 'map-pin-art') +
         '<span>' + (idx + 1) + '. ' + stop.shortLabel + '</span>' +
         '</button>'
       );
@@ -472,8 +479,13 @@
     }
 
     document.getElementById('stop-detail-panel').innerHTML =
-      '<div class="stop-meta">' + stop.num + '｜' + stop.days + '</div>' +
-      '<h3 class="stop-title">' + stop.name + '</h3>' +
+      '<div class="stop-head">' +
+        ART.icon(stop.art, 'stop-art') +
+        '<div>' +
+          '<div class="stop-meta">' + stop.num + '｜' + stop.days + '</div>' +
+          '<h3 class="stop-title">' + stop.name + '</h3>' +
+        '</div>' +
+      '</div>' +
       '<p class="section-lead">' + stop.highlight + '</p>' +
       '<div class="stop-list">' +
         '<div class="stop-row"><span class="stop-row-label">交通銜接</span><span class="stop-row-val">' + stop.drive + '</span></div>' +
@@ -483,6 +495,9 @@
         '<button type="button" class="btn-accent" data-jump-day="' + stop.jumpDay + '">查看這段行程 ' + ICONS.arrow + '</button>' +
         actionBtns +
       '</div>';
+
+    var legs = document.querySelectorAll('[data-leg]');
+    for (var i = 0; i < legs.length; i++) legs[i].classList.toggle('is-active', legs[i].getAttribute('data-leg') === stop.id);
 
     renderChapterCards();
   }
@@ -500,6 +515,7 @@
         '<button type="button" class="picker-card picker-card-btn' + (active ? ' is-selected' : '') + '" ' +
           'data-pick-stay-modal="' + s.id + '" aria-pressed="' + active + '" ' +
           'role="group" aria-roledescription="slide" aria-label="第 ' + (idx + 1) + ' 項，共 ' + D.NINH_BINH_STAYS.length + ' 項">' +
+          stayVisual(s, 'picker-card-photo') +
           '<div>' +
             '<span class="picker-badge">' + escapeHtml(s.tagLabel || s.style) + '</span>' +
             '<h3>' + escapeHtml(s.shortName) + '</h3>' +
@@ -531,6 +547,7 @@
         '<button type="button" class="picker-card picker-card-btn' + (active ? ' is-selected' : '') + '" ' +
           'data-pick-halong-stay="' + h.id + '" aria-pressed="' + active + '" ' +
           'role="group" aria-roledescription="slide" aria-label="第 ' + (idx + 1) + ' 項，共 ' + D.HALONG_STAYS.length + ' 項">' +
+          stayVisual(h, 'picker-card-photo') +
           '<div>' +
             '<span class="picker-badge">' + escapeHtml(h.tagLabel) + '</span>' +
             '<h3>' + escapeHtml(h.shortName) + '</h3>' +
@@ -653,7 +670,7 @@
 
     grid.innerHTML = D.HANOI_STAYS.map(function (s, idx) {
       var isFocus = s.id === focusId;
-      var photoHtml = s.photo ? '<div class="picker-card-photo"><img src="' + s.photo + '" alt="' + escapeHtml(s.shortName) + '" loading="lazy"></div>' : '';
+      var photoHtml = stayVisual(s, 'picker-card-photo');
       return (
         '<article class="picker-card' + (isFocus ? ' is-selected' : '') + '" role="group" aria-roledescription="slide" aria-label="第 ' + (idx + 1) + ' 項，共 ' + D.HANOI_STAYS.length + ' 項">' +
           photoHtml +
@@ -683,7 +700,7 @@
 
     grid.innerHTML = D.DAY2_BOATS.map(function (b, idx) {
       var active = b.id === state.selectedBoat;
-      var photoHtml = b.photo ? '<div class="picker-card-photo"><img src="' + b.photo + '" alt="' + escapeHtml(b.shortName) + '" loading="lazy"></div>' : '';
+      var photoHtml = stayVisual(b, 'picker-card-photo');
       return (
         '<button type="button" class="picker-card picker-card-btn' + (active ? ' is-selected' : '') + '" ' +
           'data-pick-boat-modal="' + b.id + '" aria-pressed="' + active + '" ' +
@@ -720,6 +737,7 @@
         '<button type="button" class="picker-card picker-card-btn' + (active ? ' is-selected' : '') + '" ' +
           'data-pick-museum-modal="' + m.id + '" aria-pressed="' + active + '" ' +
           'role="group" aria-roledescription="slide" aria-label="第 ' + (idx + 1) + ' 項，共 ' + D.DAY7_MUSEUMS.length + ' 項">' +
+          stayVisual(m, 'picker-card-photo') +
           '<div>' +
             '<span class="picker-badge">' + escapeHtml(m.style) + '</span>' +
             '<h3>' + escapeHtml(m.name) + '</h3>' +
@@ -823,8 +841,9 @@
           return {
             time: boat.itemTime,
             kind: it.kind,
+            art: 'sampan',
             isBoat: true,
-            photo: boat.photo ? { src: boat.photo, alt: boat.shortName, caption: boat.style } : null,
+            photo: boat.photo ? { src: boat.photo, alt: boat.photoAlt || boat.shortName, caption: boat.photoCaption || boat.shortName } : null,
             title: '晨光遊船：' + boat.name,
             desc: boat.summary,
             cost: boat.cost,
@@ -835,7 +854,9 @@
           return {
             time: it.time,
             kind: it.kind,
+            art: 'museum',
             isMuseum: true,
+            photo: museum.photo ? { src: museum.photo, alt: museum.photoAlt || museum.shortName, caption: museum.shortName } : null,
             editorial: true,
             title: '深度博物館：' + museum.name,
             desc: museum.summary,
@@ -849,6 +870,7 @@
         return {
           time: it.time === '__DAY2_REST_TIME__' ? boat.restTime : it.time,
           kind: it.kind,
+          art: it.art,
           isNbStay: it.isNbStay,
           isHalongStay: it.isHalongStay,
           isCruise: it.isCruise,
@@ -864,6 +886,7 @@
 
       return {
         day: d.day,
+        art: d.art,
         short: short,
         title: title,
         stay: stay,
@@ -902,7 +925,8 @@
 
     if (dayNum === 1 || dayNum === 2) {
       cards.push({
-        eyebrow: ICONS.bed + ' 今晚下榻（2 晚）',
+        eyebrow: '今晚下榻（2 晚）',
+        visual: stayVisual(nbStay, 'decision-thumb'),
         title: nbStay.shortName,
         meta: nbStay.priceRangeTwd,
         btn: '<button type="button" class="btn-decision no-print" data-open-stay-modal="1">' + ICONS.swap + '<span>切換住宿（3 選 1）</span></button>'
@@ -910,7 +934,8 @@
     }
     if (dayNum === 2) {
       cards.push({
-        eyebrow: ICONS.ship + ' 本日晨光遊船',
+        eyebrow: '本日晨光遊船',
+        visual: ART.icon('sampan', 'decision-art'),
         title: boat.shortName,
         meta: boat.itemTime + '・' + boat.style,
         btn: '<button type="button" class="btn-decision-outline no-print" data-open-boat-modal="1">' + ICONS.swap + '<span>切換遊船（2 選 1）</span></button>'
@@ -918,7 +943,8 @@
     }
     if (dayNum === 3 || dayNum === 4) {
       cards.push({
-        eyebrow: ICONS.bed + ' 下龍灣岸邊連住（2 晚）',
+        eyebrow: '下龍灣岸邊連住（2 晚）',
+        visual: stayVisual(hlStay, 'decision-thumb'),
         title: hlStay.shortName,
         meta: hlStay.priceRangeTwd + '・' + hlStay.tagLabel,
         btn: '<button type="button" class="btn-decision no-print" data-open-halong-stay-modal="1">' + ICONS.swap + '<span>切換飯店（3 選 1）</span></button>'
@@ -927,7 +953,8 @@
     if (dayNum === 4 || dayNum === 5) {
       var ship = dayNum === 4 ? combo.day4Ship : combo.day5Ship;
       cards.push({
-        eyebrow: ICONS.ship + ' Day ' + dayNum + ' 一日郵輪',
+        eyebrow: 'Day ' + dayNum + ' 一日郵輪',
+        visual: ART.icon('junk', 'decision-art'),
         title: ship.short,
         meta: ship.time + '・' + ship.capacity + '・' + ship.price,
         btn: '<button type="button" class="btn-decision-outline no-print" data-open-cruise-modal="1">' + ICONS.swap + '<span>切換雙船組合</span></button>'
@@ -935,7 +962,8 @@
     }
     if (dayNum === 5 || dayNum === 6) {
       cards.push({
-        eyebrow: ICONS.bed + ' 今晚下榻（2 晚）',
+        eyebrow: '今晚下榻（2 晚）',
+        visual: stayVisual(D.HANOI_STAYS[0], 'decision-thumb'),
         title: '拉西埃斯塔老城經典飯店',
         meta: '河內老城區 4 星・步行至還劍湖與大教堂',
         btn: '<button type="button" class="btn-decision-outline no-print" data-open-hanoi-modal="lasiesta">查看飯店詳情</button>'
@@ -943,7 +971,8 @@
     }
     if (dayNum === 7 || dayNum === 8) {
       cards.push({
-        eyebrow: ICONS.bed + ' 今晚下榻（2 晚）',
+        eyebrow: '今晚下榻（2 晚）',
+        visual: stayVisual(D.HANOI_STAYS[1], 'decision-thumb'),
         title: '索菲特傳奇大都會飯店',
         meta: '法國區百年傳奇 5 星・含住客專屬防空洞導覽',
         btn: '<button type="button" class="btn-decision-outline no-print" data-open-hanoi-modal="metropole">查看飯店詳情</button>'
@@ -951,7 +980,8 @@
     }
     if (dayNum === 7) {
       cards.push({
-        eyebrow: ICONS.spark + ' 本日深度博物館',
+        eyebrow: '本日深度博物館',
+        visual: ART.icon('museum', 'decision-art'),
         title: museum.shortName,
         meta: museum.hours + '・' + museum.cost,
         btn: '<button type="button" class="btn-decision no-print" data-open-museum-modal="1">' + ICONS.swap + '<span>切換博物館（2 選 1）</span></button>'
@@ -964,6 +994,7 @@
         cards.map(function (c) {
           return (
             '<div class="decision-banner">' +
+              c.visual +
               '<div class="decision-info">' +
                 '<div class="decision-eyebrow">' + c.eyebrow + '</div>' +
                 '<p class="decision-title">' + escapeHtml(c.title) + '</p>' +
@@ -1005,8 +1036,11 @@
       return (
         '<button type="button" role="tab" class="day-tab tabular" id="tab-day-' + d.day + '" ' +
           'data-day="' + d.day + '" aria-selected="' + selected + '" tabindex="' + (selected ? '0' : '-1') + '">' +
-          '<span class="day-tab-main">D' + d.day + ' ' + escapeHtml(d.short) + '</span>' +
-          '<span class="day-tab-sub">' + m.md + ' ' + m.weekday + '</span>' +
+          ART.icon(d.art, 'day-tab-art') +
+          '<span class="day-tab-text">' +
+            '<span class="day-tab-main">D' + d.day + ' ' + escapeHtml(d.short) + '</span>' +
+            '<span class="day-tab-sub">' + m.md + ' ' + m.weekday + '</span>' +
+          '</span>' +
         '</button>'
       );
     }).join('');
@@ -1021,55 +1055,34 @@
       var storyIdx = 0;
 
       var flowHtml = d.items.map(function (it) {
+        var media = '';
         if (it.photo) {
-          var flip = storyIdx % 2 === 1 ? ' story-card--flip' : '';
-          storyIdx += 1;
-          return (
-            '<div class="story-card' + flip + '">' +
-              '<figure class="story-media">' +
+          media =
+            '<figure class="story-media">' +
+              '<button type="button" class="story-zoom" data-zoom-src="' + it.photo.src + '" data-zoom-caption="' + escapeHtml(it.photo.caption) + '" aria-label="放大照片：' + escapeHtml(it.photo.caption) + '">' +
                 '<img src="' + it.photo.src + '" alt="' + escapeHtml(it.photo.alt) + '" loading="lazy">' +
-                '<figcaption>' + escapeHtml(it.photo.caption) + '</figcaption>' +
-              '</figure>' +
-              '<div class="story-copy">' +
-                '<div class="item-chips">' +
-                  '<span class="chip-time">' + escapeHtml(it.time) + '</span>' +
-                  '<span class="chip-cost">' + escapeHtml(it.cost) + '</span>' +
-                '</div>' +
-                '<h4 class="story-title">' + escapeHtml(it.title) + '</h4>' +
-                '<p class="story-desc">' + escapeHtml(it.desc) + '</p>' +
-                '<div class="timeline-foot">' + renderItemActions(it) + '</div>' +
-              '</div>' +
-            '</div>'
-          );
+              '</button>' +
+              '<figcaption>' + escapeHtml(it.photo.caption) + '</figcaption>' +
+            '</figure>';
+          storyIdx += 1;
         }
-
-        if (it.editorial) {
-          return (
-            '<div class="editorial-callout">' +
-              '<div class="item-chips">' +
-                '<span class="chip-time">' + escapeHtml(it.time) + '</span>' +
-                '<span class="chip-tag">精選亮點</span>' +
-                '<span class="chip-cost">' + escapeHtml(it.cost) + '</span>' +
-              '</div>' +
-              '<h4 class="story-title">' + escapeHtml(it.title) + '</h4>' +
-              '<p class="story-desc">' + escapeHtml(it.desc) + '</p>' +
-              '<div class="timeline-foot">' + renderItemActions(it) + '</div>' +
-            '</div>'
-          );
-        }
-
+        var cls = 'tl-item' + (media ? ' has-photo' + (storyIdx % 2 === 0 ? ' is-flip' : '') : it.editorial ? ' is-feature' : '');
         return (
-          '<div class="compact-row">' +
-            '<div class="compact-time">' + escapeHtml(it.time) + '</div>' +
-            '<div>' +
-              '<h4 class="compact-title">' + escapeHtml(it.title) + '</h4>' +
-              '<p class="compact-desc">' + escapeHtml(it.desc) + '</p>' +
-              '<div class="timeline-foot">' +
-                '<span class="chip-cost">' + escapeHtml(it.cost) + '</span>' +
-                renderItemActions(it) +
+          '<li class="' + cls + '">' +
+            '<div class="tl-time tabular">' + escapeHtml(it.time) + '</div>' +
+            '<div class="tl-node">' + ART.icon(it.art) + '</div>' +
+            '<div class="tl-card">' +
+              media +
+              '<div class="tl-copy">' +
+                '<h4 class="tl-title">' + escapeHtml(it.title) + '</h4>' +
+                '<p class="tl-desc">' + escapeHtml(it.desc) + '</p>' +
+                '<div class="timeline-foot">' +
+                  '<span class="tl-cost">' + escapeHtml(it.cost) + '</span>' +
+                  renderItemActions(it) +
+                '</div>' +
               '</div>' +
             '</div>' +
-          '</div>'
+          '</li>'
         );
       }).join('');
 
@@ -1085,6 +1098,7 @@
         '<article class="day-card" role="tabpanel" aria-labelledby="tab-day-' + d.day + '">' +
           '<div class="day-spread">' +
             '<img src="' + d.photo.src + '" alt="' + escapeHtml(d.photo.alt) + '" loading="lazy">' +
+            '<span class="day-stamp">' + ART.icon(d.art) + '</span>' +
             '<div class="day-spread-overlay">' +
               '<div class="day-spread-kicker">' +
                 '<span class="day-big-num">DAY ' + dayPad + '</span>' +
@@ -1096,7 +1110,7 @@
           buildDecisionBanners(d.day) +
           buildRouteStripHtml(d.routeNodes) +
           (noteObj.text ? '<p class="day-note' + (noteObj.warn ? ' is-warn' : '') + '">' + escapeHtml(noteObj.text) + '</p>' : '') +
-          '<div class="itinerary-flow">' + flowHtml + '</div>' +
+          '<ol class="itinerary-flow">' + flowHtml + '</ol>' +
           pager +
         '</article>'
       );
@@ -1106,6 +1120,9 @@
   }
 
   /* ---------- 4. 河內工藝與品質把關 ---------- */
+  var GUIDE_ART = { craft: 'vase', textile: 'textile', cafe: 'phin', dining: 'dine', culture: 'temple', wellness: 'spa', gift: 'gift' };
+  var GUIDE_ART_BY_ID = { 'women-museum': 'museum', 'hoa-lo': 'museum' };
+
   function renderGuide() {
     document.getElementById('wish-count').textContent = state.wishlist.length;
     var q = state.guideQuery.trim().toLowerCase();
@@ -1130,6 +1147,7 @@
           '<article class="guide-item">' +
             '<div>' +
               '<div class="guide-top">' +
+                ART.icon(GUIDE_ART_BY_ID[g.id] || GUIDE_ART[g.cat], 'guide-art') +
                 '<span class="guide-meta">' + escapeHtml(g.badge) + '・' + escapeHtml(g.day) + '</span>' +
                 '<button type="button" class="wish-btn no-print" data-wish="' + g.id + '" aria-pressed="' + wished + '" aria-label="' + (wished ? '取消收藏 ' : '收藏 ') + escapeHtml(g.name) + '">' +
                   (wished ? ICONS.heartFill : ICONS.heart) +
@@ -1231,15 +1249,18 @@
     if (!bar) return;
     bar.innerHTML =
       '<div class="pick-summary-card">' +
-        '<div><div class="pick-summary-lbl">寧平住宿（2 晚）</div><div class="pick-summary-name">' + escapeHtml(getNbStay().shortName) + '</div></div>' +
+        stayVisual(getNbStay(), 'pick-thumb') +
+        '<div class="pick-summary-text"><div class="pick-summary-lbl">寧平住宿（2 晚）</div><div class="pick-summary-name">' + escapeHtml(getNbStay().shortName) + '</div></div>' +
         '<button type="button" class="chapter-btn-pick" data-open-stay-modal="1">切換 ⇄</button>' +
       '</div>' +
       '<div class="pick-summary-card">' +
-        '<div><div class="pick-summary-lbl">下龍灣岸邊飯店（2 晚）</div><div class="pick-summary-name">' + escapeHtml(getHalongStay().shortName) + '</div></div>' +
+        stayVisual(getHalongStay(), 'pick-thumb') +
+        '<div class="pick-summary-text"><div class="pick-summary-lbl">下龍灣岸邊飯店（2 晚）</div><div class="pick-summary-name">' + escapeHtml(getHalongStay().shortName) + '</div></div>' +
         '<button type="button" class="chapter-btn-pick" data-open-halong-stay-modal="1">切換 ⇄</button>' +
       '</div>' +
       '<div class="pick-summary-card">' +
-        '<div><div class="pick-summary-lbl">下龍灣一日郵輪（2 趟）</div><div class="pick-summary-name">' + escapeHtml(getCruiseCombo().name) + '</div></div>' +
+        '<div class="pick-thumb pick-thumb-icon">' + ART.icon('junk') + '</div>' +
+        '<div class="pick-summary-text"><div class="pick-summary-lbl">下龍灣一日郵輪（2 趟）</div><div class="pick-summary-name">' + escapeHtml(getCruiseCombo().name) + '</div></div>' +
         '<button type="button" class="chapter-btn-pick" data-open-cruise-modal="1">切換 ⇄</button>' +
       '</div>';
   }
@@ -1253,19 +1274,20 @@
       '<div><div class="metric-label">平均每日每人</div><div class="metric-val">' + fmtTwd(b.total / 9) + '</div></div>';
 
     var cats = [
-      { label: '陸地精選住宿（8 晚）', val: b.stayTotal, color: '#1F5C53' },
-      { label: '餐飲、米其林與水療', val: b.dining, color: '#B87D2B' },
-      { label: '機票與電子簽證', val: b.flight, color: '#4E6B64' },
-      { label: '下龍灣雙日一日郵輪（純登船）', val: b.cruisesPerPerson, color: '#2F7F72' },
-      { label: '跨城 SUV 與 Grab 車資均攤', val: b.car, color: '#D4A85F' },
-      { label: '景點門票與手搖船', val: b.tickets, color: '#9EB3AA' }
+      { art: 'stay', label: '陸地精選住宿（8 晚）', val: b.stayTotal, color: '#1F5C53' },
+      { art: 'pho', label: '餐飲、米其林與水療', val: b.dining, color: '#B87D2B' },
+      { art: 'plane', label: '機票與電子簽證', val: b.flight, color: '#4E6B64' },
+      { art: 'junk', label: '下龍灣雙日一日郵輪（純登船）', val: b.cruisesPerPerson, color: '#2F7F72' },
+      { art: 'suv', label: '跨城 SUV 與 Grab 車資均攤', val: b.car, color: '#D4A85F' },
+      { art: 'ticket', label: '景點門票與手搖船', val: b.tickets, color: '#9EB3AA' }
     ];
 
+    document.getElementById('donut-total').textContent = fmtTwd(b.total);
     document.getElementById('budget-breakdown').innerHTML = cats.map(function (c) {
       var pct = Math.round((c.val / b.total) * 100);
       return (
         '<div class="breakdown-row">' +
-          '<span class="breakdown-label"><span class="swatch" style="background:' + c.color + '"></span>' + c.label + '</span>' +
+          '<span class="breakdown-label"><span class="swatch" style="background:' + c.color + '"></span>' + ART.icon(c.art, 'breakdown-art') + c.label + '</span>' +
           '<span class="tabular"><strong>' + fmtTwd(c.val) + '</strong>（' + pct + '%）</span>' +
         '</div>'
       );
@@ -1292,7 +1314,7 @@
             data: cats.map(function (c) { return Math.round(c.val); }),
             backgroundColor: cats.map(function (c) { return c.color; }),
             borderWidth: 2,
-            borderColor: '#F1EDE4'
+            borderColor: '#F4EFE3'
           }]
         },
         options: {
@@ -1356,6 +1378,7 @@
       return (
         '<div class="ck-group">' +
           '<div class="ck-group-head">' +
+            ART.icon(g.art || 'note', 'ck-art') +
             '<h4 class="ck-group-title">' + escapeHtml(g.group) + '</h4>' +
             (due ? '<span class="ck-due tabular">' + due + '</span>' : '') +
           '</div>' +
@@ -1363,6 +1386,38 @@
         '</div>'
       );
     }).join('');
+  }
+
+  /* ---------- 照片放大檢視 ---------- */
+  var viewer = { list: [], idx: 0 };
+
+  function showViewerPhoto() {
+    var cur = viewer.list[viewer.idx];
+    if (!cur) return;
+    var img = document.getElementById('viewer-img');
+    img.src = cur.src;
+    img.alt = cur.alt;
+    document.getElementById('viewer-caption').textContent = cur.caption;
+    var single = viewer.list.length < 2;
+    document.getElementById('viewer-prev').hidden = single;
+    document.getElementById('viewer-next').hidden = single;
+  }
+
+  function openPhotoViewer(btn) {
+    var all = Array.prototype.slice.call(document.querySelectorAll('[data-zoom-src]'));
+    viewer.list = all.map(function (el) {
+      return { src: el.getAttribute('data-zoom-src'), caption: el.getAttribute('data-zoom-caption'), alt: el.querySelector('img').alt };
+    });
+    viewer.idx = Math.max(0, all.indexOf(btn));
+    showViewerPhoto();
+    openDialog('photo-viewer');
+  }
+
+  function stepPhotoViewer(delta) {
+    var n = viewer.list.length;
+    if (!n) return;
+    viewer.idx = (viewer.idx + delta + n) % n;
+    showViewerPhoto();
   }
 
   /* ---------- 捲動淡入與導覽列 ---------- */
@@ -1375,6 +1430,21 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    /* 導覽列標出目前讀到哪一段 */
+    var navLinks = document.querySelectorAll('.nav-links a');
+    if (typeof IntersectionObserver !== 'undefined') {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          for (var i = 0; i < navLinks.length; i++) {
+            if (navLinks[i].getAttribute('href') !== '#' + e.target.id) continue;
+            if (e.isIntersecting) navLinks[i].setAttribute('aria-current', 'true');
+            else navLinks[i].removeAttribute('aria-current');
+          }
+        });
+      }, { rootMargin: '-45% 0px -54% 0px' });
+      document.querySelectorAll('main > section[id]').forEach(function (el) { spy.observe(el); });
+    }
 
     var reveals = document.querySelectorAll('.reveal');
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1524,6 +1594,18 @@
         return;
       }
 
+      var zoom = e.target.closest('[data-zoom-src]');
+      if (zoom) {
+        openPhotoViewer(zoom);
+        return;
+      }
+
+      var step = e.target.closest('[data-viewer-step]');
+      if (step) {
+        stepPhotoViewer(parseInt(step.getAttribute('data-viewer-step'), 10));
+        return;
+      }
+
       var copy = e.target.closest('.copy-btn');
       if (copy) {
         copyAddress(copy.getAttribute('data-addr'));
@@ -1558,7 +1640,7 @@
     });
 
     /* Modern Web Guidance：邊界比對 light-dismiss ＋ 動畫 cancel 接管 */
-    var modalIds = ['stay-modal', 'halong-stay-modal', 'cruise-modal', 'hanoi-stay-modal', 'boat-modal', 'museum-modal', 'install-modal'];
+    var modalIds = ['stay-modal', 'halong-stay-modal', 'cruise-modal', 'hanoi-stay-modal', 'boat-modal', 'museum-modal', 'install-modal', 'photo-viewer'];
     modalIds.forEach(function (mid) {
       var dlg = document.getElementById(mid);
       if (!dlg) return;
@@ -1580,6 +1662,11 @@
       });
       var closeBtn = document.getElementById(mid + '-close');
       if (closeBtn) closeBtn.addEventListener('click', function () { closeDialog(mid); });
+    });
+
+    document.getElementById('photo-viewer').addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') stepPhotoViewer(1);
+      if (e.key === 'ArrowLeft') stepPhotoViewer(-1);
     });
 
     var dayTablist = document.getElementById('day-tablist');
@@ -1738,6 +1825,20 @@
     }
   }
 
+  function renderStaticArt() {
+    document.querySelectorAll('[data-band]').forEach(function (el) { el.innerHTML = ART.band(el.getAttribute('data-band')); });
+    document.querySelectorAll('[data-icon]').forEach(function (el) { el.innerHTML = ART.icon(el.getAttribute('data-icon')); });
+  }
+
+  /* 旅途中打開網頁，直接翻到當天 */
+  (function openToday() {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var n = Math.round((today - parseDate(state.startDate)) / 86400000) + 1;
+    if (n >= 1 && n <= 9) state.activeDay = n;
+  })();
+
+  renderStaticArt();
   renderRouteMap();
   renderStayModal();
   renderHalongStayModal();

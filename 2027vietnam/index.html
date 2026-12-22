@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261222">
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 </head>
 <body>
@@ -59,7 +59,6 @@
       >
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-content">
-        <p class="hero-eyebrow">NINH BINH · HA LONG · HANOI</p>
         <h1 class="hero-title">金黃稻浪、翡翠山海與千年河內</h1>
         <p class="hero-subtitle">五月下旬盛黃稻田、岸邊 4–5 星連住與雙秘境一日郵輪、百年法越古都。</p>
         <div class="hero-actions">
@@ -73,27 +72,16 @@
           <a href="#overview" class="btn-hero-ghost">四站路線總覽</a>
         </div>
       </div>
+      <div class="art-band hero-band" data-band="karst" aria-hidden="true"></div>
     </section>
 
-    <!-- 雜誌摘要條 -->
+    <!-- 旅程摘要 -->
     <section class="meta-ribbon" aria-label="行程關鍵摘要">
       <div class="container meta-ribbon-grid">
-        <div class="meta-item">
-          <span class="meta-val tabular">9 天 8 夜</span>
-          <span class="meta-lbl">節奏 B・不趕路慢旅</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-val">寧平・下龍灣・河內</span>
-          <span class="meta-lbl">四站順時針移動</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-val">岸邊 4–5★ ＋ 雙一日船</span>
-          <span class="meta-lbl">蘭哈灣＋拜子龍灣 0% 重複</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-val">百年傳奇五星收尾</span>
-          <span class="meta-lbl">米其林一星與真工藝選物</span>
-        </div>
+        <div class="meta-item"><span class="meta-art" data-icon="rice"></span><span class="meta-val tabular">9 天 8 夜慢旅</span></div>
+        <div class="meta-item"><span class="meta-art" data-icon="sampan"></span><span class="meta-val tabular">寧平・下龍灣・河內</span></div>
+        <div class="meta-item"><span class="meta-art" data-icon="junk"></span><span class="meta-val tabular">海灣兩晚・一日船兩趟</span></div>
+        <div class="meta-item"><span class="meta-art" data-icon="palace"></span><span class="meta-val tabular">百年五星<wbr>飯店收尾</span></div>
       </div>
     </section>
 
@@ -102,7 +90,6 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="section-kicker">ROUTE OVERVIEW</p>
             <h2 class="section-heading">四站慢旅動線</h2>
             <p class="section-lead">抵達河內機場後直奔寧平；下龍灣採岸邊 4–5 星連住兩晚搭配雙秘境一日郵輪，最後回到河內老城與百年五星從容收尾。</p>
           </div>
@@ -120,7 +107,10 @@
               loading="lazy"
             >
             <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <path class="route-path-line" d="M46 17 Q34 50 44 79 Q76 72 81 41 Q64 34 45 37 L48 52 Q53 34 46 17"/>
+              <path class="route-path-line" data-leg="ninhbinh" d="M46 17 Q34 50 44 79"/>
+              <path class="route-path-line" data-leg="halong" d="M44 79 Q76 72 81 41"/>
+              <path class="route-path-line" data-leg="hanoi-old" d="M81 41 Q64 34 45 37"/>
+              <path class="route-path-line" data-leg="metropole" d="M45 37 L48 52 Q53 34 46 17"/>
             </svg>
             <span class="map-pin map-pin-static" style="left:46%; top:17%;" aria-label="起點與終點：0. 河內機場">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -136,12 +126,13 @@
       </div>
     </section>
 
+    <div class="art-band band-rice" data-band="rice" aria-hidden="true"></div>
+
     <!-- 2. 逐日行程（吸頂天數列＋雜誌跨頁＋決策導引卡＋Z 字圖文） -->
     <section class="section section-soft" id="itinerary">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="section-kicker">DAY BY DAY</p>
             <h2 class="section-heading">九天八夜逐日細覽</h2>
           </div>
           <button type="button" class="btn-subtle no-print" id="toggle-all-days">展開完整九日</button>
@@ -161,6 +152,8 @@
       </div>
     </section>
 
+    <div class="art-band band-hanoi" data-band="hanoi" aria-hidden="true"></div>
+
     <!-- 3. 河內真實工藝與味蕾（不對稱雜誌三圖拼貼） -->
     <section class="section" id="hanoi">
       <div class="container">
@@ -171,8 +164,8 @@
               <figcaption>文廟古樹庭院</figcaption>
             </figure>
             <figure class="mosaic-side">
-              <img src="img/st-joseph-hanoi.webp" alt="河內老城聖約瑟夫大教堂百年哥德式雙塔立面" width="1920" height="1280" loading="lazy">
-              <figcaption>聖約瑟夫大教堂</figcaption>
+              <img src="img/old-quarter-night.webp" alt="河內老城夜裡擠滿人的小吃街" width="1920" height="1280" loading="lazy">
+              <figcaption>老城夜街</figcaption>
             </figure>
             <figure class="mosaic-side">
               <img src="img/west-lake-hanoi.webp" alt="河內西湖寧靜湖畔與城市夕陽遠景" width="1920" height="1280" loading="lazy">
@@ -180,7 +173,6 @@
             </figure>
           </div>
           <div class="hanoi-editorial-copy">
-            <p class="section-kicker">CURATED HANOI</p>
             <h2 class="section-heading">河內工藝與星級味蕾</h2>
             <p class="section-lead">精選百年漆器、古越灰釉柴燒陶、天然藍染織品與米其林料理，價格公開透明。</p>
           </div>
@@ -189,13 +181,13 @@
         <div class="guide-controls no-print reveal">
           <div class="segmented" id="guide-filters" role="group" aria-label="篩選河內推薦分類">
             <button type="button" class="seg-btn" data-cat="all" aria-pressed="true">全部精選</button>
-            <button type="button" class="seg-btn" data-cat="craft" aria-pressed="false">漆器陶瓷</button>
-            <button type="button" class="seg-btn" data-cat="textile" aria-pressed="false">織品刺繡</button>
-            <button type="button" class="seg-btn" data-cat="cafe" aria-pressed="false">咖啡可可</button>
-            <button type="button" class="seg-btn" data-cat="dining" aria-pressed="false">星級餐飲</button>
-            <button type="button" class="seg-btn" data-cat="culture" aria-pressed="false">歷史場館</button>
-            <button type="button" class="seg-btn" data-cat="wellness" aria-pressed="false">舒壓洗頭</button>
-            <button type="button" class="seg-btn" data-cat="gift" aria-pressed="false">質感好禮</button>
+            <button type="button" class="seg-btn" data-cat="craft" aria-pressed="false"><span class="seg-art" data-icon="vase"></span>漆器陶瓷</button>
+            <button type="button" class="seg-btn" data-cat="textile" aria-pressed="false"><span class="seg-art" data-icon="textile"></span>織品刺繡</button>
+            <button type="button" class="seg-btn" data-cat="cafe" aria-pressed="false"><span class="seg-art" data-icon="phin"></span>咖啡可可</button>
+            <button type="button" class="seg-btn" data-cat="dining" aria-pressed="false"><span class="seg-art" data-icon="dine"></span>星級餐飲</button>
+            <button type="button" class="seg-btn" data-cat="culture" aria-pressed="false"><span class="seg-art" data-icon="temple"></span>歷史場館</button>
+            <button type="button" class="seg-btn" data-cat="wellness" aria-pressed="false"><span class="seg-art" data-icon="spa"></span>舒壓洗頭</button>
+            <button type="button" class="seg-btn" data-cat="gift" aria-pressed="false"><span class="seg-art" data-icon="gift"></span>質感好禮</button>
             <button type="button" class="seg-btn" data-cat="wishlist" aria-pressed="false">收藏 (<span id="wish-count">0</span>)</button>
           </div>
           <input type="search" id="guide-search" class="search-input" placeholder="搜尋店名或風味" aria-label="搜尋河內工藝與餐飲">
@@ -220,7 +212,6 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="section-kicker">BUDGET &amp; CHECKLIST</p>
             <h2 class="section-heading">預算試算與行前清單</h2>
           </div>
         </div>
@@ -268,6 +259,7 @@
           <div class="budget-chart-col">
             <div class="chart-wrap-donut">
               <canvas id="budget-donut" aria-label="單人總預算結構圓環圖" role="img"></canvas>
+              <div class="donut-center"><span>單人總費用</span><strong class="tabular" id="donut-total"></strong></div>
             </div>
             <p class="cash-note" id="cash-note"></p>
           </div>
@@ -334,6 +326,7 @@
   </main>
 
   <footer class="site-footer">
+    <div class="art-band footer-band" data-band="night" aria-hidden="true"></div>
     <div class="container">
       <div class="footer-inner">
         <span>北越九日漫旅｜寧平・下龍灣・河內</span>
@@ -350,14 +343,36 @@
           <p>照片已縮圖、壓縮，並依版面裁切顯示。<br>「相同方式分享」（BY-SA、BY-NC-SA）的照片，本站改作後的版本沿用原圖授權。</p>
           <ul>
             <li><a href="https://commons.wikimedia.org/wiki/File:H%E1%BA%A1_Long_Bay,_Vietnam_(Unsplash_-HtfdIHSbsE).jpg">Hạ Long Bay, Vietnam (Unsplash -HtfdIHSbsE).jpg</a>，Warren Wong wflwong，<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Tam_Coc_from_Summit_-_August_2023.jpg">Tam Coc from Summit - August 2023.jpg</a>，Anass Sedrati，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Main_gate_of_the_Temple_of_Literature,_Hanoi,_Vietnam,_20240123_0929_3068.jpg">Main gate of the Temple of Literature, Hanoi, Vietnam, 20240123 0929 3068.jpg</a>，Jakub Hałun，<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Halong_Bay_junk.jpg">Halong Bay junk.jpg</a>，aschaf，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Bich_Dong_Pagoda,_Ninh_Binh,_Vietnam,_20240203_1126_5619.jpg">Bich Dong Pagoda, Ninh Binh, Vietnam, 20240203 1126 5619.jpg</a>，Jakub Hałun，<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:St._Joseph%27s_Cathedral_-_50129345872.jpg">St. Joseph's Cathedral - 50129345872.jpg</a>，John Ragai，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:H%E1%BB%93_T%C3%A2y_ho%C3%A0ng_h%C3%B4n_-_NKS.jpg">Hồ Tây hoàng hôn - NKS.jpg</a>，NKSTTSSHNVN，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Tam_Coc_from_Summit_-_August_2023.jpg">Tam Coc from Summit - August 2023.jpg</a>，Anass Sedrati，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Halong_Bay_junk.jpg">Halong Bay junk.jpg</a>，aschaf，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:St._Joseph%27s_Cathedral_-_50129345872.jpg">St. Joseph&#x27;s Cathedral - 50129345872.jpg</a>，John Ragai，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Main_gate_of_the_Temple_of_Literature,_Hanoi,_Vietnam,_20240123_0929_3068.jpg">Main gate of the Temple of Literature, Hanoi, Vietnam, 20240123 0929 3068.jpg</a>，Jakub Hałun，<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Sofitel_Metropole,_Ng%C3%B4_Quy%E1%BB%81n_-_2022-09-02_01.jpg">Sofitel Metropole, Ngô Quyền - 2022-09-02 01.jpg</a>，The Hanoian，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:H%E1%BB%93_T%C3%A2y_ho%C3%A0ng_h%C3%B4n_-_NKS.jpg">Hồ Tây hoàng hôn - NKS.jpg</a>，NKSTTSSHNVN，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Noibai_T2_gates.jpg">Noibai T2 gates.jpg</a>，[Tycho] talk , http://shansov.net，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex,_Ninh_Binh_Province,_Vietnam,_20240202_1433_5283.jpg">Trang An Landscape Complex, Ninh Binh Province, Vietnam, 20240202 1433 5283.jpg</a>，Jakub Hałun，<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Phatdiemk-9.jpg">Phatdiemk-9.jpg</a>，Kien1980v ( thảo luận )，Public domain</li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Phat_Diem_Cathedral_(font).jpg">Phat Diem Cathedral (font).jpg</a>，Hoangvantoanajc，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Tam_Coc_20.jpg">Tam Coc 20.jpg</a>，Shyamal，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:DenThaiVi1.jpg">DenThaiVi1.jpg</a>，Kien1980v ( thảo luận )，Public domain</li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Quang_Ninh_Museum_facade_1.jpg">Quang Ninh Museum facade 1.jpg</a>，Hoangkid，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Bai_Chay_2023.jpg">Bai Chay 2023.jpg</a>，Pdhadam，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:B%C3%A1i_T%E1%BB%AD_Long_Bay_-_09.jpg">Bái Tử Long Bay - 09.jpg</a>，Benjamin Smith，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Sung_Sot_Cave,_Ha_Long_Bay,_Vietnam,_20240128_1607_3880.jpg">Sung Sot Cave, Ha Long Bay, Vietnam, 20240128 1607 3880.jpg</a>，Jakub Hałun，<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:View_of_sea_from_Titov_Island,_Ha_Long_Bay,_Vietnam,_20240128_1337_3732.jpg">View of sea from Titov Island, Ha Long Bay, Vietnam, 20240128 1337 3732.jpg</a>，Jakub Hałun，<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Ch%E1%BA%A3_c%C3%A1_L%C3%A3_V%E1%BB%8Dng_H%C3%A0_N%E1%BB%99i_th%C3%A1ng_2_n%C4%83m_2018_(2).jpg">Chả cá Lã Vọng Hà Nội tháng 2 năm 2018 (2).jpg</a>，Phương Huy，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:04489-Hanoi_(32954159775).jpg">04489-Hanoi (32954159775).jpg</a>，xiquinhosilva，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:04700-Hanoi_(32317628166).jpg">04700-Hanoi (32317628166).jpg</a>，xiquinhosilva，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Vietnamese_Women%27s_Museum,_Women%27s_Fashion_section.JPG">Vietnamese Women&#x27;s Museum, Women&#x27;s Fashion section.JPG</a>，Aumusee，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Hoa_Lo_Prison_Maison_Centrale_Museum_(39543736421).jpg">Hoa Lo Prison Maison Centrale Museum (39543736421).jpg</a>，dronepicr，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Hanoi_Opera_House,_24_December_2016.jpg">Hanoi Opera House, 24 December 2016.jpg</a>，xiquinhosilva，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Old_Quarter_Street_Scene_-_Hanoi_-_Vietnam_(48256301206).jpg">Old Quarter Street Scene - Hanoi - Vietnam (48256301206).jpg</a>，Adam Jones from Kelowna, BC, Canada，<a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
+            <li><a href="https://www.flickr.com/photos/slapers/23923567179/">Lan Ha Bay (Cat Ba Island, Vietnam 2015)</a>，paularps，<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+            <li><a href="https://www.flickr.com/photos/bexwalton/26731068690/">Bai Tu Long Bay from above</a>，Bex.Walton，<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+            <li><a href="https://www.flickr.com/photos/bexwalton/26400899143/">Thien Canh Son Cave</a>，Bex.Walton，<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Hanoi_Old_Quarter,_9_March_2019-2.jpg">Hanoi Old Quarter, 9 March 2019-2.jpg</a>，Alexey Komarov，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Egg_Coffee_at_Cafe_Gi%E1%BA%A3ng,_H%C3%A0_N%E1%BB%99i,_Vietnam.jpg">Egg Coffee at Cafe Giảng, Hà Nội, Vietnam.jpg</a>，travel oriented from Manila, Philippines，<a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
           </ul>
         </div>
       </details>
@@ -450,7 +465,7 @@
 
       <div class="transfer-strip">
         <div class="transfer-item">
-          <h3>節奏 B 交通銜接</h3>
+          <h3>交通銜接</h3>
           <p>Day 4 由飯店搭 Grab 10–15 分鐘往返碼頭；Day 5 上午 11:00 退房後行李交跨城 SUV 司機（或寄放碼頭），17:30 下船直回河內老城。</p>
         </div>
         <div class="transfer-item">
@@ -581,6 +596,21 @@
     </div>
   </dialog>
 
+  <!-- 照片放大檢視 -->
+  <dialog id="photo-viewer" class="photo-viewer" aria-label="照片放大檢視">
+    <img id="viewer-img" src="" alt="">
+    <p id="viewer-caption" class="viewer-caption" aria-live="polite"></p>
+    <button type="button" class="viewer-btn viewer-close" id="photo-viewer-close" aria-label="關閉照片">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <button type="button" class="viewer-btn viewer-prev" id="viewer-prev" data-viewer-step="-1" aria-label="上一張照片">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+    </button>
+    <button type="button" class="viewer-btn viewer-next" id="viewer-next" data-viewer-step="1" aria-label="下一張照片">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+  </dialog>
+
   <!-- 右下角懸浮快速切換與回到頂端 -->
   <div class="fab-dock no-print" id="fab-dock" aria-label="快速切換工具">
     <div class="fab-menu" id="fab-menu" hidden>
@@ -614,7 +644,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=20261222"></script>
+  <script src="art.js?v=20261222"></script>
+  <script src="app.js?v=20261222"></script>
 </body>
 </html>
