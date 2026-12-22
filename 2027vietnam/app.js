@@ -52,7 +52,9 @@
     if (sb && D.DAY2_BOATS.some(function (b) { return b.id === sb; })) state.selectedBoat = sb;
     var sm = localStorage.getItem(STORE_KEYS.museum);
     if (sm && D.DAY7_MUSEUMS.some(function (m) { return m.id === sm; })) state.selectedMuseum = sm;
-    state.wishlist = JSON.parse(localStorage.getItem(STORE_KEYS.wish) || '[]');
+    state.wishlist = JSON.parse(localStorage.getItem(STORE_KEYS.wish) || '[]').filter(function (id) {
+      return D.VERIFIED_GUIDE.some(function (g) { return g.id === id; });
+    });
     state.checked = JSON.parse(localStorage.getItem(STORE_KEYS.checked) || '{}');
     state.customItems = JSON.parse(localStorage.getItem(STORE_KEYS.custom) || '[]');
   } catch (err) {}
@@ -145,10 +147,26 @@
     return s.name.split('（')[0];
   }
 
+  function stayNameOriginal(s) {
+    return s.name.slice(stayNameZh(s).length).replace(/^（|）$/g, '');
+  }
+
+  /* 地圖與複製地址都帶飯店原名，搜尋才會直接落在那間飯店 */
+  function stayMapQuery(s) {
+    return stayNameOriginal(s) + ', ' + s.address + ', Vietnam';
+  }
+
+  /* 原名、完整地址與電話，供訂房前複查 */
+  function stayContactHtml(s) {
+    return '<p class="picker-original" lang="en">' + escapeHtml(stayNameOriginal(s)) + '</p>' +
+      '<div class="stay-contact">' +
+        '<a href="' + mapsUrl(stayMapQuery(s)) + '" target="_blank" rel="noopener noreferrer" aria-label="在地圖開啟' + escapeHtml(stayNameZh(s)) + '">' + ICONS.pin + '<span lang="en">' + escapeHtml(s.address) + '</span></a>' +
+        '<a href="tel:' + s.phone.replace(/\s/g, '') + '" aria-label="撥打' + escapeHtml(stayNameZh(s)) + '電話"><span class="tabular">' + escapeHtml(s.phone) + '</span></a>' +
+      '</div>';
+  }
+
   function stayTitleHtml(s) {
-    var original = s.name.slice(stayNameZh(s).length).replace(/^（|）$/g, '');
-    return '<h3>' + escapeHtml(stayNameZh(s)) + '</h3>' +
-      (original ? '<p class="picker-original" lang="en">' + escapeHtml(original) + '</p>' : '');
+    return '<h3>' + escapeHtml(stayNameZh(s)) + '</h3>' + stayContactHtml(s);
   }
 
   /* 有實景照片就用照片；找不到可公開使用的照片時改用手繪插畫，不拿別處照片充數 */
@@ -506,8 +524,8 @@
     grid.innerHTML = D.NINH_BINH_STAYS.map(function (s, idx) {
       var active = s.id === state.selectedStay;
       return (
-        '<button type="button" class="picker-card picker-card-btn' + (active ? ' is-selected' : '') + '" ' +
-          'data-pick-stay-modal="' + s.id + '" aria-pressed="' + active + '" ' +
+        '<article class="picker-card picker-card-btn' + (active ? ' is-selected' : '') + '" ' +
+          'data-pick-stay-modal="' + s.id + '" ' +
           'role="group" aria-roledescription="slide" aria-label="第 ' + (idx + 1) + ' 項，共 ' + D.NINH_BINH_STAYS.length + ' 項">' +
           stayVisual(s, 'picker-card-photo') +
           '<div>' +
@@ -521,9 +539,9 @@
           '</div>' +
           '<div class="picker-foot">' +
             '<span class="stay-price tabular">' + escapeHtml(s.priceRangeTwd) + '</span>' +
-            '<span class="stay-selected-label">' + (active ? ICONS.check + '已選用' : '選擇這間住宿') + '</span>' +
+            '<button type="button" class="stay-selected-label" aria-pressed="' + active + '">' + (active ? ICONS.check + '已選用' : '選擇這間住宿') + '</button>' +
           '</div>' +
-        '</button>'
+        '</article>'
       );
     }).join('');
     wirePickerCarousel(grid.closest('.picker-carousel'));
@@ -538,8 +556,8 @@
     grid.innerHTML = D.HALONG_STAYS.map(function (h, idx) {
       var active = h.id === state.selectedHalongStay;
       return (
-        '<button type="button" class="picker-card picker-card-btn' + (active ? ' is-selected' : '') + '" ' +
-          'data-pick-halong-stay="' + h.id + '" aria-pressed="' + active + '" ' +
+        '<article class="picker-card picker-card-btn' + (active ? ' is-selected' : '') + '" ' +
+          'data-pick-halong-stay="' + h.id + '" ' +
           'role="group" aria-roledescription="slide" aria-label="第 ' + (idx + 1) + ' 項，共 ' + D.HALONG_STAYS.length + ' 項">' +
           stayVisual(h, 'picker-card-photo') +
           '<div>' +
@@ -553,9 +571,9 @@
           '</div>' +
           '<div class="picker-foot">' +
             '<span class="stay-price tabular">' + escapeHtml(h.priceRangeTwd) + '</span>' +
-            '<span class="stay-selected-label">' + (active ? ICONS.check + '已選用' : '選擇這間飯店') + '</span>' +
+            '<button type="button" class="stay-selected-label" aria-pressed="' + active + '">' + (active ? ICONS.check + '已選用' : '選擇這間飯店') + '</button>' +
           '</div>' +
-        '</button>'
+        '</article>'
       );
     }).join('');
     wirePickerCarousel(grid.closest('.picker-carousel'));
@@ -764,6 +782,7 @@
         if (sub === '__DAY2_REST_SUB__') sub = boat.restSub;
       }
       if (label === '__DAY7_MUSEUM__' && museum) label = museum.shortName;
+      if (leg === '__DAY7_LUNCH_LEG__' && museum) leg = museum.lunchLeg;
       return { label: label, sub: sub, leg: leg };
     });
   }
@@ -811,14 +830,14 @@
       var routeNodes = d.routeNodes || [];
 
       if (d.day === 1) {
-        stay = stayNameZh(nbStay);
+        stay = nbStay.name;
       } else if (d.day === 2) {
-        stay = stayNameZh(nbStay);
+        stay = nbStay.name;
         title = boat.dayTitle;
       } else if (d.day === 3) {
-        stay = stayNameZh(hlStay);
+        stay = hlStay.name;
       } else if (d.day === 4) {
-        stay = stayNameZh(hlStay);
+        stay = hlStay.name;
         short = combo.id === 'twin-secret' ? '蘭哈灣船' : '下龍核心船';
         title = combo.day4Subtitle;
         routeNodes = combo.day4RouteNodes;
@@ -859,8 +878,8 @@
           };
         }
         var addr = it.address;
-        if (addr === '__NB_ADDR__') addr = nbStay.address;
-        if (addr === '__HL_ADDR__') addr = hlStay.address;
+        if (addr === '__NB_ADDR__') addr = stayMapQuery(nbStay);
+        if (addr === '__HL_ADDR__') addr = stayMapQuery(hlStay);
         return {
           time: it.time === '__DAY2_REST_TIME__' ? boat.restTime : it.time,
           kind: it.kind,
@@ -895,10 +914,10 @@
   function getDynamicNote(dayNum, baseNote) {
     var m = getDayMeta(dayNum);
     if (dayNum === 2 && m.dow === 0) {
-      return { warn: true, text: '週日提醒：發豔大教堂於 16:30 舉行彌撒，請提前於 16:00 前結束內部參觀並穿著遮肩及膝衣物。' };
+      return { warn: true, text: '週日提醒：發豔大教堂有彌撒時可能無法入內，請住宿先確認當日開放時間，並穿著遮肩及膝衣物。' };
     }
-    if (dayNum === 6 && (m.dow === 0 || m.dow === 1)) {
-      return { warn: true, text: '公休提醒：米其林一星 Nhà hàng Gia 於' + m.weekday + '公休' + (m.dow === 1 ? '，昇龍皇城亦於週一休館' : '') + '，建議出發日選週六即可無縫銜接。' };
+    if (dayNum === 6 && m.dow === 1) {
+      return { warn: true, text: '公休提醒：昇龍皇城於週一休館，請與其他天對調。' };
     }
     if (dayNum === 8 && m.dow === 1) {
       return { warn: true, text: '公休提醒：西湖永續品牌 Kilomet109 於週一公休，可調整順序或改訪其他工藝據點。' };
@@ -922,6 +941,7 @@
         eyebrow: '今晚下榻（2 晚）',
         visual: stayVisual(nbStay, 'decision-thumb'),
         title: stayNameZh(nbStay),
+        contact: stayContactHtml(nbStay),
         meta: nbStay.priceRangeTwd,
         btn: '<button type="button" class="btn-decision no-print" data-open-stay-modal="1">' + ICONS.swap + '<span>切換住宿（3 選 1）</span></button>'
       });
@@ -940,6 +960,7 @@
         eyebrow: '下龍灣岸邊連住（2 晚）',
         visual: stayVisual(hlStay, 'decision-thumb'),
         title: stayNameZh(hlStay),
+        contact: stayContactHtml(hlStay),
         meta: hlStay.priceRangeTwd + '・' + hlStay.tagLabel,
         btn: '<button type="button" class="btn-decision no-print" data-open-halong-stay-modal="1">' + ICONS.swap + '<span>切換飯店（3 選 1）</span></button>'
       });
@@ -958,7 +979,8 @@
       cards.push({
         eyebrow: '今晚下榻（2 晚）',
         visual: stayVisual(D.HANOI_STAYS[0], 'decision-thumb'),
-        title: '拉西埃斯塔老城經典飯店',
+        title: stayNameZh(D.HANOI_STAYS[0]),
+        contact: stayContactHtml(D.HANOI_STAYS[0]),
         meta: '河內老城區 4 星・步行至還劍湖與大教堂',
         btn: '<button type="button" class="btn-decision-outline no-print" data-open-hanoi-modal="lasiesta">查看飯店詳情</button>'
       });
@@ -967,7 +989,8 @@
       cards.push({
         eyebrow: '今晚下榻（2 晚）',
         visual: stayVisual(D.HANOI_STAYS[1], 'decision-thumb'),
-        title: '索菲特傳奇大都會飯店',
+        title: stayNameZh(D.HANOI_STAYS[1]),
+        contact: stayContactHtml(D.HANOI_STAYS[1]),
         meta: '法國區百年傳奇 5 星・含住客專屬防空洞導覽',
         btn: '<button type="button" class="btn-decision-outline no-print" data-open-hanoi-modal="metropole">查看飯店詳情</button>'
       });
@@ -992,6 +1015,7 @@
               '<div class="decision-info">' +
                 '<div class="decision-eyebrow">' + c.eyebrow + '</div>' +
                 '<p class="decision-title">' + escapeHtml(c.title) + '</p>' +
+                (c.contact || '') +
                 '<p class="decision-meta tabular">' + escapeHtml(c.meta) + '</p>' +
               '</div>' +
               c.btn +
@@ -1179,7 +1203,6 @@
   function computeBudget() {
     var grp = document.getElementById('calc-group').value;
     var tier = document.getElementById('calc-tier').value;
-    var pairing = document.getElementById('calc-pairing').value;
     var includeHangMua = document.getElementById('calc-hangmua').checked;
 
     var ppl = grp === '2' ? 2 : 4;
@@ -1211,17 +1234,11 @@
     }
     var car = pick(carGroupLow, carGroupHigh) / ppl;
 
-    var ticketsBase = pick(750, 1000);
-    var tickets = includeHangMua ? ticketsBase : Math.max(0, ticketsBase - Math.round(0.15 * D.FX_VND_1M));
+    /* 低：Day 3 看博物館；高：Day 3 搭纜車。舞洞另加 150k VND */
+    var tickets = pick(790, 1230) + (includeHangMua ? Math.round(0.15 * D.FX_VND_1M) : 0);
 
-    var pairMap = {
-      none: 0,
-      nonalc: Math.round(1.79 * 1.07 * D.FX_VND_1M),
-      alc: Math.round(2.29 * 1.07 * D.FX_VND_1M),
-      wine: Math.round(2.79 * 1.07 * D.FX_VND_1M)
-    };
-    /* 岸邊 2 晚晚餐＋D3 海鮮午餐，略增餐飲預算 NT$ 1,500 */
-    var dining = pick(15500, 22500) + pairMap[pairing];
+    /* 河內三晚改吃平價老店；含岸邊晚餐、D3 海鮮午餐、下午茶與越式洗頭 */
+    var dining = pick(8900, 15300);
 
     var total = flight + stayTotal + cruisesPerPerson + car + tickets + dining;
     return {
@@ -1269,7 +1286,7 @@
 
     var cats = [
       { art: 'stay', label: '陸地精選住宿（8 晚）', val: b.stayTotal, color: '#1F5C53' },
-      { art: 'pho', label: '餐飲、米其林與水療', val: b.dining, color: '#B87D2B' },
+      { art: 'pho', label: '餐飲、下午茶與洗頭', val: b.dining, color: '#B87D2B' },
       { art: 'plane', label: '機票與電子簽證', val: b.flight, color: '#4E6B64' },
       { art: 'junk', label: '下龍灣雙日一日郵輪（純登船）', val: b.cruisesPerPerson, color: '#2F7F72' },
       { art: 'suv', label: '跨城 SUV 與 Grab 車資均攤', val: b.car, color: '#D4A85F' },
@@ -1288,9 +1305,9 @@
     }).join('');
 
     var tip = Math.round(100000 / Math.min(2, b.ppl));
-    var ticketVnd = 250000 + tip + (b.includeHangMua ? 150000 : 0) + 50000 + 70000 + 100000 + 40000 + 40000;
+    var ticketVnd = 250000 + tip + (b.includeHangMua ? 150000 : 0) + 50000 + 70000 + 100000 + 380000 + 50000 + 500000;
     document.getElementById('cash-note').textContent =
-      '現金小鈔參考：多數餐館與 Grab 可刷卡；建議每人備越盾現金約 ' + Math.round(ticketVnd / 1000) + 'k VND（約 ' + fmtTwd((ticketVnd / 1000000) * D.FX_VND_1M) + '）。';
+      '現金小鈔參考：老店小吃與門票多半付現，Grab 可綁信用卡；建議每人備越盾現金約 ' + Math.round(ticketVnd / 1000) + 'k VND（約 ' + fmtTwd((ticketVnd / 1000000) * D.FX_VND_1M) + '）。';
 
     var ctx = document.getElementById('budget-donut');
     if (!ctx || typeof Chart === 'undefined') return;
@@ -1514,6 +1531,8 @@
         return;
       }
 
+      if (e.target.closest('.stay-contact a')) return;
+
       var pickHalongBtn = e.target.closest('[data-pick-halong-stay]');
       if (pickHalongBtn) {
         state.selectedHalongStay = pickHalongBtn.getAttribute('data-pick-halong-stay');
@@ -1710,7 +1729,7 @@
       renderGuide();
     });
 
-    ['calc-group', 'calc-tier', 'calc-pairing', 'calc-hangmua'].forEach(function (id) {
+    ['calc-group', 'calc-tier', 'calc-hangmua'].forEach(function (id) {
       document.getElementById(id).addEventListener('change', renderBudget);
     });
 
