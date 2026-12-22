@@ -1,4 +1,4 @@
-/* 北越九天八夜私人漫旅｜核心旅遊資料（節奏 B：下龍灣岸邊 4–5 星連住 2 晚＋雙秘境一日郵輪） */
+/* 北越九天八夜私人漫旅｜核心旅遊資料（節奏 B：下龍灣岸邊 4–5 星連住 2 晚＋兩趟一日郵輪） */
 window.VIETNAM_DATA = (function () {
   var FX_USD = 33.1;
   var FX_VND_1M = 1300;
@@ -23,7 +23,8 @@ window.VIETNAM_DATA = (function () {
         '往返團洲與下龍國際港皆約 10–12 分鐘',
         '訂房網口碑高達 9.6 / 10，含豐盛早餐'
       ],
-      address: '2-21 Dong Hung Thang, Bai Chay, Ha Long',
+      address: 'No. 2-21, Dong Hung Thang 1 Residential Area, Bai Chay Ward, Quang Ninh',
+      phone: '+84 203 3551 234',
       photo: null
     },
     {
@@ -43,13 +44,14 @@ window.VIETNAM_DATA = (function () {
         '每間客房均附觀景陽台，靜謐適合兩人慢旅',
         '高 CP 值五星度假村，晚餐亦可留島悠閒享用'
       ],
-      address: 'Dao Reu, Bai Chay, Ha Long',
+      address: 'Reu Island (Dao Reu), Bai Chay Ward, Quang Ninh',
+      phone: '+84 203 385 7858',
       photo: null
     },
     {
       id: 'wyndham',
       scene: 'wyndham',
-      name: '溫德姆傳奇下龍飯店（Wyndham Legend Halong）',
+      name: '溫德姆傳奇下龍飯店（Wyndham Legend Halong Hotel）',
       shortName: '溫德姆傳奇',
       tagLabel: '碼頭 5 分鐘・經典五星',
       style: '白齋核心地標・無敵大橋海景',
@@ -63,7 +65,8 @@ window.VIETNAM_DATA = (function () {
         '鄰近女王雙層纜車與白齋海鮮餐廳群',
         '大型戶外景觀泳池與完善禮賓服務'
       ],
-      address: '12 Ha Long Road, Bai Chay, Ha Long',
+      address: 'No. 12 Ha Long Street, Bai Chay Ward, Quang Ninh',
+      phone: '+84 203 363 6555',
       photo: null
     }
   ];
@@ -112,10 +115,10 @@ window.VIETNAM_DATA = (function () {
       },
       day4Subtitle: '蘭哈灣秘境全日船・暗亮洞與青蛙湖潟湖',
       day4RouteNodes: [
-        { label: '岸邊飯店早餐', sub: '09:00 Grab 赴團洲', leg: '車程 12m' },
+        { label: '岸邊飯店早餐', sub: '09:00 Grab 赴團洲', leg: '車程 10–20m' },
         { label: '翡翠帆影登船', sub: '09:45 啟航・午宴', leg: '航行' },
         { label: '暗亮洞與青蛙湖', sub: '獨木舟與清澈戲水', leg: '返航' },
-        { label: '甲板日落派對', sub: '17:00 返飯店續住', leg: '' }
+        { label: '甲板日落派對', sub: '17:00 靠岸回飯店', leg: '' }
       ],
       day4Items: [
         {
@@ -123,7 +126,7 @@ window.VIETNAM_DATA = (function () {
           kind: 'dining',
           art: 'suv',
           title: '飯店悠閒早餐・輕裝出發團洲碼頭',
-          desc: '不需搬行李，帶著泳衣、防曬與薄外套，從岸邊飯店搭 Grab 約 12–15 分鐘抵達團洲國際碼頭報到。',
+          desc: '不需搬行李，帶著泳衣、防曬與薄外套，從岸邊飯店搭 Grab 約 10–20 分鐘抵達團洲國際碼頭報到（住珍珠度假村要先搭 3 分鐘快艇）。',
           cost: '住宿含早／短程 Grab',
           address: 'Tuan Chau International Marina, Ha Long'
         },
@@ -153,14 +156,23 @@ window.VIETNAM_DATA = (function () {
           kind: 'dining',
           art: 'phin',
           title: '甲板越式春捲手作・現場樂聲日落茶敘派對',
-          desc: '返航途中伴隨夕陽餘暉與現場樂音，享用水果、茶點與手作體驗，17:00 準時靠岸返抵岸邊飯店舒爽沖熱水澡、睡大床。',
+          desc: '返航途中伴隨夕陽餘暉與現場樂音，享用水果、茶點與手作體驗，17:00 靠岸，回飯店沖熱水澡、睡大床。',
           cost: '船票內含（調酒飲品另計）',
           address: 'Tuan Chau International Marina, Ha Long'
+        },
+        {
+          time: '19:00',
+          kind: 'dining',
+          art: 'pho',
+          title: '白齋岸邊晚餐',
+          desc: '回飯店休息後，在白齋街區找間小館，或直接在飯店用餐。',
+          cost: '餐飲自理',
+          address: 'Bai Chay, Ha Long'
         }
       ],
       day5Subtitle: '拜子龍灣木造小船 → 晚抵河內老城薑黃烤魚',
       day5RouteNodes: [
-        { label: '飯店早餐泳池', sub: '11:00 退房寄行李', leg: '車程 10m' },
+        { label: '飯店早餐泳池', sub: '11:00 退房寄行李', leg: '車程 5–20m' },
         { label: '拉繆斯登船', sub: '12:00 午餐啟航', leg: '航行' },
         { label: '天景山原始溶洞', sub: '登高俯瞰無人海灣', leg: '下午茶' },
         { label: '河內老城夜散策', sub: 'SUV 2.5h・烤魚晚餐', leg: '' }
@@ -220,9 +232,9 @@ window.VIETNAM_DATA = (function () {
           kind: 'dining',
           art: 'pho',
           photo: { src: 'img/cha-ca.webp', alt: '平底鍋裡的薑黃烤魚與大把蒔蘿、青蔥', caption: '河內薑黃烤魚' },
-          title: '入住拉西埃斯塔 → 古法薑黃烤魚晚宴',
-          desc: '辦理入住放好行李後步行 5 分鐘享用米其林必比登推介 Chả Cá Thăng Long（營業至 22:00），餐後順道感受微涼的還劍湖夜色（聖約瑟夫大教堂順移至 Day 6 午後細逛）。',
-          cost: '餐飲自理',
+          title: '入住拉西埃斯塔 → 昇龍薑黃烤魚晚餐',
+          desc: '放好行李後步行約 12 分鐘，到昇龍薑黃烤魚（Chả Cá Thăng Long）吃老城名菜。最後點餐約 21:15，若路上塞車就直接先去餐廳。',
+          cost: '約 200,000 VND／人',
           address: '6B P. Duong Thanh, Hoan Kiem, Hanoi'
         }
       ]
@@ -269,7 +281,7 @@ window.VIETNAM_DATA = (function () {
       },
       day4Subtitle: '下龍灣經典地標・驚訝洞、穿洞與五味茶道',
       day4RouteNodes: [
-        { label: '岸邊飯店早餐', sub: '08:00 赴國際郵輪港', leg: '車程 5–10m' },
+        { label: '岸邊飯店早餐', sub: '07:45 赴國際郵輪港', leg: '車程 5–20m' },
         { label: '薩奎拉遊艇啟航', sub: '08:30 驚訝洞・午宴', leg: '航行' },
         { label: '穿洞與英雄島', sub: '獨木舟・登頂全景', leg: '五味茶道' },
         { label: '返港回飯店續住', sub: '16:00 泳池夕陽', leg: '' }
@@ -280,7 +292,7 @@ window.VIETNAM_DATA = (function () {
           kind: 'dining',
           art: 'suv',
           title: '飯店早餐・前往下龍國際郵輪港',
-          desc: '輕裝搭 Grab 前往新穎寬敞的下龍國際郵輪港辦理報到（若住溫德姆僅需 5 分鐘）。',
+          desc: '輕裝搭 Grab 前往新穎寬敞的下龍國際郵輪港辦理報到（車程約 5–20 分鐘，溫德姆最近）。',
           cost: '住宿含早／短程 Grab',
           address: 'Ha Long International Cruise Port'
         },
@@ -311,14 +323,23 @@ window.VIETNAM_DATA = (function () {
           kind: 'dining',
           art: 'phin',
           title: '越南五味茶道體驗・返港回飯店休息',
-          desc: '返航途中體驗獨家五味茶道與茶點，16:00 輕鬆返抵岸邊飯店，還有充裕時間泡泳池看日落。',
+          desc: '返航途中體驗獨家五味茶道與茶點，16:00 靠岸，回飯店還有充裕時間泡泳池看日落。',
           cost: '船票內含',
           address: 'Ha Long International Cruise Port'
+        },
+        {
+          time: '19:00',
+          kind: 'dining',
+          art: 'pho',
+          title: '白齋岸邊晚餐',
+          desc: '回飯店休息後，在白齋街區找間小館，或直接在飯店用餐。',
+          cost: '餐飲自理',
+          address: 'Bai Chay, Ha Long'
         }
       ],
       day5Subtitle: '拜子龍灣木造小船 → 晚抵河內老城薑黃烤魚',
       day5RouteNodes: [
-        { label: '飯店早餐泳池', sub: '11:00 退房寄行李', leg: '車程 5–10m' },
+        { label: '飯店早餐泳池', sub: '11:00 退房寄行李', leg: '車程 5–20m' },
         { label: '拉繆斯登船', sub: '12:00 午餐啟航', leg: '航行' },
         { label: '天景山原始溶洞', sub: '登高俯瞰無人海灣', leg: '下午茶' },
         { label: '河內老城夜散策', sub: 'SUV 2.5h・烤魚晚餐', leg: '' }
@@ -378,9 +399,9 @@ window.VIETNAM_DATA = (function () {
           kind: 'dining',
           art: 'pho',
           photo: { src: 'img/cha-ca.webp', alt: '平底鍋裡的薑黃烤魚與大把蒔蘿、青蔥', caption: '河內薑黃烤魚' },
-          title: '入住拉西埃斯塔 → 古法薑黃烤魚晚宴',
-          desc: '辦理入住放好行李後步行 5 分鐘享用米其林必比登推介 Chả Cá Thăng Long（營業至 22:00），餐後順道感受微涼的還劍湖夜色。',
-          cost: '餐飲自理',
+          title: '入住拉西埃斯塔 → 昇龍薑黃烤魚晚餐',
+          desc: '放好行李後步行約 12 分鐘，到昇龍薑黃烤魚（Chả Cá Thăng Long）吃老城名菜。最後點餐約 21:15，若路上塞車就直接先去餐廳。',
+          cost: '約 200,000 VND／人',
           address: '6B P. Duong Thanh, Hoan Kiem, Hanoi'
         }
       ]
@@ -392,31 +413,33 @@ window.VIETNAM_DATA = (function () {
     {
       id: 'lalita',
       scene: 'lalita',
-      name: '拉莉塔精品水療飯店（Lalita Boutique Hotel & Spa）',
+      name: '拉莉塔精品水療飯店（Lalita Boutique Hotel & Spa Ninh Binh）',
       shortName: '拉莉塔水療',
       tagLabel: '質感與預算黃金平衡',
       style: '現代越式精品平衡之選',
       pricePerNightTwd: 2600,
       priceRangeTwd: 'NT$ 2,200 至 3,000／晚（雙人房）',
-      distance: '步行可達三谷餐館街區',
+      distance: '步行約 15 分鐘至三谷街區',
       summary: '現代簡約美學結合溫潤木質，大片落地窗與陽台正對石山與田園。清潔度、床品與口碑水療 SPA 皆在水準之上。',
       features: ['山景與稻田視野陽台房', '戶外泳池與獨立水療館', '步行即達在地精選咖啡館', '免費單車自由探索三谷'],
-      address: 'Tam Coc, Ninh Binh',
+      address: 'Tam Coc - Bich Dong, Ninh Thang, Nam Hoa Lu Ward, Ninh Binh',
+      phone: '+84 229 3844 888',
       photo: null
     },
     {
       id: 'ricefields',
       scene: 'ricefields',
-      name: '三谷稻田渡假村（Tam Coc Rice Fields Resort）',
+      name: '三谷稻田度假村（Tam Coc Rice Fields Resort）',
       shortName: '三谷稻田',
       tagLabel: '推門即金黃稻浪',
       style: '沉浸金黃稻浪高性價比',
       pricePerNightTwd: 1900,
       priceRangeTwd: 'NT$ 1,600 至 2,200／晚（雙人房）',
-      distance: '被稻田環抱・單車 8 分鐘至碼頭',
-      summary: '座落於稻田正中央的田園木竹渡假小屋。五月下旬推開陽台門便被金黃稻浪與喀斯特奇峰溫柔包圍，坐擁田畔戶外泳池。',
+      distance: '距三谷碼頭約 4 公里・單車約 20 分鐘',
+      summary: '座落於稻田正中央的田園木竹度假小屋。五月下旬推開陽台門便被金黃稻浪與喀斯特奇峰溫柔包圍，坐擁田畔戶外泳池。',
       features: ['零遮蔽 180 度稻浪景觀陽台', '田畔無邊際感戶外泳池', '獨棟平房安靜不受打擾', '含每日豐盛早餐與免費單車'],
-      address: 'Hai Nham, Ninh Hai, Hoa Lu, Ninh Binh',
+      address: 'Group 1, Hai Nham Hamlet, Ninh Hai, Nam Hoa Lu Ward, Ninh Binh',
+      phone: '+84 229 656 9656',
       photo: null
     },
     {
@@ -428,10 +451,11 @@ window.VIETNAM_DATA = (function () {
       style: '寬敞泳池與貼心禮賓服務',
       pricePerNightTwd: 2900,
       priceRangeTwd: 'NT$ 2,500 至 3,400／晚（雙人房）',
-      distance: '車程 5 分鐘至三谷碼頭',
-      summary: '規模完善的四至五星級度假飯店，大型花園泳池與寬敞客房，禮賓團隊可提前回報當週三谷稻浪轉黃與收割進度。',
+      distance: '步行約 10 分鐘至三谷碼頭',
+      summary: '規模完善的四星級度假飯店，大型花園泳池與寬敞客房，禮賓團隊可提前回報當週三谷稻浪轉黃與收割進度。',
       features: ['寬敞典雅客房與大型花園泳池', '禮賓部協助即時追蹤稻田花況', '豐盛越式與西式自助早餐', '近三谷與碧洞古寺核心位置'],
-      address: 'No 9, Tam Coc-Bich Dong Tourist Center, Ninh Binh',
+      address: 'No. 9, Tam Coc - Bich Dong Tourist Center, Ninh Thang, Nam Hoa Lu Ward, Ninh Binh',
+      phone: '+84 229 388 8555',
       photo: null
     }
   ];
@@ -454,6 +478,8 @@ window.VIETNAM_DATA = (function () {
         '禮賓團隊協助預訂餐廳與確認工藝店營業時間',
         '頂樓露台景觀與高口碑現做越式早餐'
       ],
+      address: '94 Ma May Street, Hoan Kiem Ward, Hanoi',
+      phone: '+84 24 3926 3641',
       photo: null
     },
     {
@@ -466,11 +492,13 @@ window.VIETNAM_DATA = (function () {
       priceRangeTwd: '每人 2 晚約 NT$ 10,590 至 13,900',
       summary: '落成於 1901 年的河內傳奇白樓地標，承載百年法越文化與歷史記憶。推薦歌劇院翼或翻新歷史翼，為旅程畫下優雅句點。',
       features: [
-        '住客專屬 Path of History 百年防空洞歷史導覽',
+        '住客專屬 Path of History 越戰防空洞導覽',
         '優雅白牆庭園泳池與 Le Club 經典法式下午茶',
         '館內齊聚百年法菜 Le Beaulieu 與越式 Spice Garden',
         '步行可達 Hanoia Press Club 新旗艦與 Le Spa 芳療'
       ],
+      address: '15 Ngo Quyen Street, Hoan Kiem Ward, Hanoi',
+      phone: '+84 24 3826 6919',
       photo: 'img/hanoi-metropole.webp'
     }
   ];
@@ -484,18 +512,18 @@ window.VIETNAM_DATA = (function () {
       dayTitle: '三谷金黃稻田手搖船 ＋ 發豔大教堂',
       routeLabel: '三谷碼頭',
       routeSub: '07:30 早班稻浪船',
-      routeLeg: 'Grab 5m',
+      routeLeg: 'Grab 5–10m',
       itemTime: '07:30–09:30',
       restTime: '10:00–13:45',
       restSub: '10:00 午休避暑',
       style: '五月下旬限定・金黃稻浪穿行',
       duration: '航程約 1.5 至 2 小時',
-      cost: '250,000 VND + 小費 50k 至 100k／船',
+      cost: '約 250,000 VND／人（小費每船約 50k 至 100k）',
       address: 'Tam Coc Boat Pier, Ninh Binh',
       summary: '五月下旬唯一兩側被盛黃稻田包圍的手搖船線。趁 07:30 晨光柔和出發，木舟滑過吳同河飽滿稻浪與三座天然石灰岩溶洞。',
       features: [
         '全年唯一能坐船「穿進金黃稻浪裡」的經典路線',
-        '距三谷稻田住宿僅約 5 分鐘 Grab 車程',
+        '距寧平住宿約 5–10 分鐘 Grab 車程',
         '穿越三座自然溶洞，近距離欣賞喀斯特峰巒倒影',
         '07:30 早班出發避開團客人潮與正午日曬'
       ],
@@ -516,7 +544,7 @@ window.VIETNAM_DATA = (function () {
       restSub: '11:00 午休避暑',
       style: 'UNESCO 雙遺產・壯闊水洞零攤販',
       duration: '航程約 2.5 至 3 小時（推薦路線 2 或 3）',
-      cost: '250,000 VND／人（小費約 50k 至 100k）',
+      cost: '約 250,000 至 300,000 VND／人（小費每船約 50k 至 100k）',
       address: 'Trang An Landscape Complex, Ninh Binh',
       summary: '世界自然與文化雙遺產，水域更清澈、管理更嚴格、幾乎沒有水上兜售。連穿多座壯觀長水洞與古代水廟，與住宿窗外稻田形成互補。',
       features: [
@@ -549,6 +577,7 @@ window.VIETNAM_DATA = (function () {
         '距還劍湖與法國區僅短程步行，接續午餐最順路',
         '館藏藍染、刺繡與漆器素材，為 Day 8 選物暖身'
       ],
+      lunchLeg: '步行 11m',
       photo: 'img/women-museum.webp',
       photoAlt: '越南婦女博物館展廳內的傳統服飾與陶器'
     },
@@ -568,6 +597,7 @@ window.VIETNAM_DATA = (function () {
         '展區全在歷史建築群內，動線緊湊不費腳力',
         '距 Metropole 車程約 5 分鐘，午後輕鬆銜接入住'
       ],
+      lunchLeg: 'Grab 6m',
       photo: 'img/hoa-lo.webp',
       photoAlt: '火爐監獄黃牆與 Maison Centrale 拱門'
     }
@@ -596,7 +626,7 @@ window.VIETNAM_DATA = (function () {
       art: 'junk',
       num: '02',
       shortLabel: '下龍灣雙船',
-      name: '岸邊 4–5★ ＋ 雙秘境一日船',
+      name: '岸邊 4–5★ ＋ 兩趟一日船',
       days: 'Day 3 至 Day 5',
       jumpDay: 3,
       x: 81,
@@ -612,16 +642,16 @@ window.VIETNAM_DATA = (function () {
       art: 'oldtown',
       num: '03',
       shortLabel: '河內老城',
-      name: '河內老城與星級味蕾',
+      name: '河內老城與平價老店',
       days: 'Day 5 至 Day 7',
       jumpDay: 5,
       x: 45,
       y: 37,
-      drive: 'Day 5 傍晚碼頭 SUV 2.5 小時進老城',
+      drive: 'Day 5 傍晚碼頭搭 SUV 2.5 小時進老城',
       stayLabel: '拉西埃斯塔老城經典 2 晚',
       photo: 'img/st-joseph-hanoi.webp',
       photoAlt: '河內老城聖約瑟夫大教堂百年哥德式立面',
-      highlight: 'Day 5 晚抵享古法薑黃烤魚；Day 6 串聯昇龍皇城、文廟、聖約瑟夫大教堂與靜巷老宅蛋咖啡，晚間迎來米其林一星 Nhà hàng Gia。'
+      highlight: 'Day 5 晚抵先吃薑黃烤魚；Day 6 串聯昇龍皇城、文廟、還劍湖、聖約瑟夫大教堂與靜巷蛋咖啡，午晚餐吃烤肉米線與鱔魚冬粉老店。'
     },
     {
       id: 'metropole',
@@ -653,16 +683,16 @@ window.VIETNAM_DATA = (function () {
       photo: { src: 'img/tam-coc.webp', alt: '從高處俯瞰寧平三谷蜿蜒河道與金黃稻田', caption: '三谷稻田與河道' },
       routeNodes: [
         { label: '內排機場 T2', sub: '10:30 抵・簡餐', leg: 'SUV 2.5h' },
-        { label: '寧平稻田旅宿', sub: '15:00 入住', leg: '步行 20m' },
+        { label: '寧平稻田旅宿', sub: '15:00 入住', leg: 'Grab 5–10m' },
         { label: '太微廟步道', sub: '16:15 散步', leg: '步行 15m' },
         { label: 'l’Artisan 晚餐', sub: '18:15 精緻越菜', leg: '' }
       ],
       items: [
         { time: '08:10–10:30', kind: 'indoor', art: 'plane', title: '星宇航空 JX715 直飛河內內排 T2', desc: '飛行約 3 小時 20 分，越南時間比台灣慢 1 小時。通關後領取行李並啟用 eSIM。', cost: '機票內含', address: 'Noi Bai International Airport T2' },
         { time: '10:30–12:15', kind: 'dining', art: 'pho', title: '內排機場簡單午餐・整裝出發', desc: '於 T2 航廈享用熱騰騰越式河粉、法國麵包或咖啡簡餐，墊好胃再搭車最舒服。', cost: '餐飲自理', address: 'Noi Bai International Airport T2' },
-        { time: '12:15–15:00', kind: 'indoor', art: 'suv', isNbStay: true, title: '專屬 7 人座 SUV 前往寧平並辦理入住', desc: '車程約 130 km（2.5 至 3 小時），直達所選稻田渡假村放行李小歇。', cost: '整車約 US$ 85 至 95', address: '__NB_ADDR__' },
-        { time: '16:15–17:30', kind: 'outdoor', art: 'rice', photo: { src: 'img/thai-vi.webp', alt: '寧平太微廟石造殿宇與鐘樓，後方是喀斯特山', caption: '太微廟・陳朝古廟' }, title: '午後輕鬆散步：太微廟田畔步道', desc: '沿著三谷平坦安靜的鄉間小路漫步約 20 至 30 分鐘，兩側盡是蓮花池、喀斯特石峰與金黃稻田，順訪陳朝太微廟（Thái Vi Temple）。', cost: '免費參觀', address: 'Thai Vi Temple, Tam Coc, Ninh Binh' },
-        { time: '18:15', kind: 'dining', art: 'pho', editorial: true, title: '晚餐推薦：l’Artisan Dining House', desc: '三谷文林村溫潤木構空間，主打升級版寧平風味料理與手調飲品；亦可改選法越花園餐館 Le Clos du Fil。', cost: '餐飲自理', address: 'Van Lam Village, Tam Coc, Ninh Binh' }
+        { time: '12:15–15:00', kind: 'indoor', art: 'suv', isNbStay: true, title: '專屬 7 人座 SUV 前往寧平並辦理入住', desc: '車程約 130 km（2.5 至 3 小時），直達所選寧平住宿放行李小歇。', cost: '整車約 US$ 85 至 95', address: '__NB_ADDR__' },
+        { time: '16:15–17:30', kind: 'outdoor', art: 'rice', photo: { src: 'img/thai-vi.webp', alt: '寧平太微廟石造殿宇與鐘樓，後方是喀斯特山', caption: '太微廟・陳朝古廟' }, title: '午後輕鬆散步：太微廟田畔步道', desc: '搭短程 Grab 到三谷田邊，沿平坦安靜的鄉間小路漫步約 20 至 30 分鐘，兩側盡是蓮花池、喀斯特石峰與金黃稻田，順訪陳朝太微廟（Thái Vi Temple）。', cost: '免費參觀', address: 'Thai Vi Temple, Tam Coc, Ninh Binh' },
+        { time: '18:15', kind: 'dining', art: 'pho', editorial: true, title: '晚餐推薦：l’Artisan Dining House', desc: '三谷文林村溫潤木構空間，主打寧平風味家常菜，離三谷碼頭約 300 公尺；想簡單吃，街上小館也很多。', cost: '餐飲自理', address: 'L\'Artisan Dining House, Tam Coc, Ninh Binh' }
       ]
     },
     {
@@ -681,9 +711,10 @@ window.VIETNAM_DATA = (function () {
       ],
       items: [
         { time: '__DAY2_BOAT_TIME__', kind: 'outdoor', art: 'hat', isBoat: true, title: '__DAY2_BOAT_TITLE__', desc: '__DAY2_BOAT_DESC__', cost: '__DAY2_BOAT_COST__', address: '__DAY2_BOAT_ADDR__' },
-        { time: '__DAY2_REST_TIME__', kind: 'indoor', art: 'stay', title: '渡假村午休與泳池避暑時光', desc: '避開正午最強烈日照，回涼爽客房沖澡、享用午餐或在泳池畔翻書發呆。', cost: '餐飲自理', address: '__NB_ADDR__' },
+        { time: '__DAY2_REST_TIME__', kind: 'indoor', art: 'stay', title: '回住宿午休與泳池避暑', desc: '避開正午最強烈日照，回涼爽客房沖澡、享用午餐或在泳池畔翻書發呆。', cost: '餐飲自理', address: '__NB_ADDR__' },
         { time: '13:45–16:00', kind: 'culture', art: 'temple', editorial: true, photo: { src: 'img/phat-diem-front.webp', alt: '發豔大教堂正面的石造拱門與越式飛簷鐘樓', caption: '發豔大教堂石造方亭' }, title: '發豔大教堂・東西方交融百年石木殿堂', desc: '建於 1875 至 1899 年，巧妙將石造新哥德拱廊與越南傳統飛簷廟宇結合，52 根巨大鐵木柱撐起莊嚴祭壇。', cost: '免費參觀（Grab 往返約 600k 至 800k VND）', address: '75 Phat Diem Dong, Kim Son, Ninh Binh' },
-        { time: '16:45–18:00', kind: 'outdoor', art: 'temple', photo: { src: 'img/bich-dong.webp', alt: '寧平碧洞古寺石橋、山門與喀斯特山谷景致', caption: '碧洞古寺石橋荷池與山洞古剎' }, title: '順遊碧洞古寺・三谷田畔看夕陽', desc: '回程搭 Grab 直達碧洞古寺入口，輕鬆步行欣賞石橋荷池與山洞古寺，或於田邊咖啡館放空（體力充沛亦可選訪舞洞）。', cost: '碧洞免費／舞洞選配 150,000 VND', address: 'Bich Dong Pagoda, Ninh Binh' }
+        { time: '16:45–18:00', kind: 'outdoor', art: 'temple', photo: { src: 'img/bich-dong.webp', alt: '寧平碧洞古寺石橋、山門與喀斯特山谷景致', caption: '碧洞古寺石橋荷池與山洞古剎' }, title: '順遊碧洞古寺・三谷田畔看夕陽', desc: '回程搭 Grab 直達碧洞古寺入口，輕鬆步行欣賞石橋荷池與山洞古寺，或於田邊咖啡館放空（體力充沛亦可選訪舞洞）。', cost: '碧洞免費／舞洞選配約 150,000 VND', address: 'Bich Dong Pagoda, Ninh Binh' },
+        { time: '18:30', kind: 'dining', art: 'pho', title: '三谷街區晚餐', desc: '在三谷街上找間小館，或回住宿用餐早點休息。', cost: '餐飲自理', address: 'Van Lam Village, Tam Coc, Ninh Binh' }
       ]
     },
     {
@@ -692,20 +723,20 @@ window.VIETNAM_DATA = (function () {
       short: '抵下龍灣',
       title: '前往下龍灣・岸邊 4–5★ 放空與夕陽海灣',
       stay: '__HL_STAY__',
-      note: 'Day 3 不趕船！先舒爽入住連住兩晚的岸邊飯店，把精神留給 Day 4–5 的雙秘境郵輪。',
+      note: 'Day 3 不趕船！先舒爽入住連住兩晚的岸邊飯店，把精神留給 Day 4–5 的兩趟一日郵輪。',
       photo: { src: 'img/cruise-ship.webp', alt: '下龍灣喀斯特島群間航行的船隻與海灣山巒', caption: '前往下龍灣・從容開啟岸邊慢旅' },
       routeNodes: [
         { label: '寧平稻田旅宿', sub: '09:00 睡飽退房', leg: 'SUV 3.5h' },
         { label: '白齋海鮮午餐', sub: '12:30 鴻幸海鮮館', leg: '車程 10m' },
         { label: '岸邊飯店放空', sub: '14:00 泳池避暑', leg: 'Grab 10m' },
-        { label: '纜車或博物館', sub: '16:30 夕陽海灣', leg: '' }
+        { label: '女王纜車', sub: '16:30 夕陽海灣', leg: '' }
       ],
       items: [
         { time: '09:00–12:30', kind: 'indoor', art: 'suv', title: '睡飽退房・專屬 7 人座 SUV 前往下龍灣白齋', desc: '免趕上午船班，吃飽早餐後從容出發，沿途補眠約 3.5 小時抵達白齋海岸。', cost: '整車約 US$ 90 至 100', address: '__HL_ADDR__' },
-        { time: '12:30–14:00', kind: 'dining', art: 'pho', editorial: true, title: '在地老字號午餐：鴻幸海鮮館（Hồng Hạnh 3）', desc: '白齋當地人與回訪旅人最愛的海鮮名店，推薦現蒸鮮蝦、蒜香炒蜆與清甜蛤蜊湯，明碼實價安心點菜。', cost: '餐飲自理', address: '50 Ha Long Road, Bai Chay, Ha Long' },
+        { time: '12:30–14:00', kind: 'dining', art: 'pho', editorial: true, title: '在地老字號午餐：鴻幸海鮮館（Hồng Hạnh 3）', desc: '白齋當地人與回訪旅人最愛的海鮮名店，推薦現蒸鮮蝦、蒜香炒蜆與清甜蛤蜊湯，明碼實價安心點菜。', cost: '餐飲自理', address: 'Hong Hanh 3 Restaurant, 50 Ha Long, Bai Chay, Quang Ninh' },
         { time: '14:00–16:15', kind: 'stay', art: 'stay', isHalongStay: true, title: '入住下龍灣岸邊飯店・泳池避暑純放空', desc: '辦理連住兩晚入住手續，徹底避開正午酷熱，在無邊際泳池或私人沙灘慢享海灣假期。', cost: '已併入試算', address: '__HL_ADDR__' },
-        { time: '16:30–18:30', kind: 'outdoor', art: 'cable', photo: { src: 'img/quang-ninh-museum.webp', alt: '廣寧博物館黑色玻璃外牆與館名', caption: '廣寧博物館「黑煤礦」外牆' }, title: '黃昏選遊：下龍女王雙層纜車 或 廣寧博物館', desc: '想高空飽覽萬頃石灰岩島群可搭跨海雙層纜車賞夕陽；偏好室內冷氣與建築美學，可搭車赴「黑煤礦水晶」外牆的廣寧博物館。', cost: '纜車約 350k VND／博物館 40k VND', address: 'Sun World Ha Long Queen Cable Car' },
-        { time: '19:00', kind: 'dining', art: 'pho', photo: { src: 'img/bai-chay-dusk.webp', alt: '白齋海灣金黃夕陽與對岸城市剪影', caption: '白齋海灣黃昏' }, title: '白齋海景晚餐與岸邊散步', desc: '於海岸餐廳輕鬆享用晚餐（入住珍珠獨島亦可留島享度假村晚宴），早點休息迎接明日秘境出航。', cost: '餐飲自理', address: 'Bai Chay, Ha Long' }
+        { time: '16:30–18:30', kind: 'outdoor', art: 'cable', photo: { src: 'img/quang-ninh-museum.webp', alt: '廣寧博物館黑色玻璃外牆與館名', caption: '廣寧博物館「黑煤礦」外牆' }, title: '黃昏搭下龍女王纜車，或提早看廣寧博物館', desc: '搭跨海雙層纜車從高空看石灰岩島群與夕陽。想改看「黑煤礦」外牆的廣寧博物館，泳池時間要縮短，15:30 前抵達，館方 17:00 閉館。', cost: '纜車約 380k VND／博物館約 40k VND', address: 'Sun World Ha Long Queen Cable Car' },
+        { time: '19:00', kind: 'dining', art: 'pho', photo: { src: 'img/bai-chay-dusk.webp', alt: '白齋海灣金黃夕陽與對岸城市剪影', caption: '白齋海灣黃昏' }, title: '白齋海景晚餐與岸邊散步', desc: '於海岸餐廳輕鬆享用晚餐（入住珍珠獨島亦可留島用餐），早點休息，明天出海。', cost: '餐飲自理', address: 'Bai Chay, Ha Long' }
       ]
     },
     {
@@ -715,7 +746,7 @@ window.VIETNAM_DATA = (function () {
       title: '__DAY4_TITLE__',
       stay: '__HL_STAY__',
       note: '海灣內訊號時有起伏，恰好專心沉浸於山海之間；傍晚回到同一間飯店免收行李超輕鬆。',
-      photo: { src: 'img/hero-halong.webp', alt: '晨曦薄霧灑落於下龍灣層疊喀斯特石灰岩島群，平靜海面上點綴傳統木船', caption: '下龍灣秘境海域一日航行' },
+      photo: { src: 'img/hero-halong.webp', alt: '晨曦薄霧灑落於下龍灣層疊喀斯特石灰岩島群，平靜海面上點綴傳統木船', caption: '下龍灣一日航行' },
       routeNodes: [],
       items: []
     },
@@ -733,25 +764,27 @@ window.VIETNAM_DATA = (function () {
     {
       day: 6,
       art: 'temple',
-      short: '文化與一星',
-      title: '雙遺產・大教堂老城散策與米其林一星',
+      short: '古蹟老城',
+      title: '昇龍皇城・文廟・老城散步與在地老店',
       stay: '拉西埃斯塔老城經典飯店（La Siesta Classic Ma May）',
-      note: '聖約瑟夫大教堂開放至 17:00，緊鄰 Chân Cầm 靜巷，步行 3 分鐘即達蛋咖啡與古越陶藝館。',
+      note: '聖約瑟夫大教堂開放至 17:00。老店多半只收現金，記得帶小鈔。',
       photo: { src: 'img/st-joseph-hanoi.webp', alt: '河內老城聖約瑟夫大教堂哥德式雙塔立面', caption: '聖約瑟夫大教堂' },
       routeNodes: [
         { label: '昇龍皇城', sub: '09:45 世界遺產', leg: 'Grab 8m' },
-        { label: '文廟與午餐', sub: '12:00・13:45', leg: 'Grab 8m' },
-        { label: '聖約瑟夫大教堂', sub: '15:30 還劍湖', leg: '步行 3m' },
-        { label: '靜巷蛋咖啡與 Gia', sub: '16:15・18:30 一星', leg: '' }
+        { label: '烤肉米線午餐', sub: '12:00 老店', leg: 'Grab 8m' },
+        { label: '文廟', sub: '13:15 進士石碑', leg: 'Grab 10m' },
+        { label: '還劍湖與大教堂', sub: '15:00 湖畔散步', leg: '步行 4m' },
+        { label: '靜巷蛋咖啡', sub: '16:20 陶藝館', leg: '步行 11m' },
+        { label: '鱔魚冬粉晚餐', sub: '18:30 老店', leg: '' }
       ],
       items: [
         { time: '09:45–11:45', kind: 'culture', art: 'temple', editorial: true, photo: { src: 'img/thang-long.webp', alt: '昇龍皇城端門城樓與草坪', caption: '昇龍皇城端門' }, title: '昇龍皇城遺址與 D67 越戰地下指揮所', desc: '園區遼闊具深度，從容細看歷代皇朝考古遺址、端門與保存完好的地下軍事歷史空間。', cost: '100,000 VND', address: '19C P. Hoang Dieu, Ba Dinh, Hanoi' },
-        { time: '12:00–13:30', kind: 'dining', art: 'pho', title: '巴亭與文廟周邊隨興午餐推薦', desc: '避開正午酷暑吹冷氣歇腳，可選 A Bản Mountain Dew（米其林入選山區料理）、KOTO Van Mieu 或道地河粉小館。', cost: '餐飲自理', address: '76 P. Tran Phu, Ba Dinh, Hanoi' },
-        { time: '13:45–15:15', kind: 'culture', art: 'temple', photo: { src: 'img/hanoi-heritage.webp', alt: '河內文廟－國子監綠意盎然的對稱紅磚大道與百年古樹', caption: '文廟－國子監千年進士石碑庭院' }, title: '文廟－國子監與 Craft Link 公平貿易工藝店', desc: '五進古樹庭院林蔭充沛，欣賞越南第一座大學建築與進士石碑，順逛旁側 Craft Link 公平貿易織品刺繡。', cost: '文廟 70,000 VND', address: '58 P. Quoc Tu Giam, Dong Da, Hanoi' },
-        { time: '15:30–16:15', kind: 'outdoor', art: 'oldtown', photo: { src: 'img/hoan-kiem.webp', alt: '還劍湖中央小島上的龜塔', caption: '還劍湖龜塔' }, title: '聖約瑟夫大教堂・還劍湖與玉山祠（自 Day 5 順移）', desc: '趁午後斜陽漫步老城哥德式地標與湖畔綠蔭，路線就在靜巷蛋咖啡旁，地理零繞路。', cost: '教堂免費／玉山祠 50,000 VND', address: '40 P. Nha Chung, Hoan Kiem, Hanoi' },
-        { time: '16:15–17:15', kind: 'culture', art: 'phin', photo: { src: 'img/egg-coffee.webp', alt: '河內 Giảng 咖啡館的蛋咖啡，奶泡濃厚', caption: '河內蛋咖啡' }, title: 'Chân Cầm 靜巷小歇：Hiên Vân 陶藝與 Loading T', desc: '8 號一樓賞李陳朝古越柴燒灰釉陶，二樓優雅老宅慢品溫潤肉桂蛋咖啡；斜對面另有自烘館 Blackbird Coffee。', cost: '咖啡與選品自理', address: '8 P. Chan Cam, Hoan Kiem, Hanoi' },
-        { time: '17:15–18:15', kind: 'indoor', art: 'stay', title: '返回 La Siesta 沖澡換裝休息', desc: '保留充裕緩衝整理儀容，輕鬆迎接今晚的星級晚宴。', cost: '住宿內含', address: '94 P. Ma May, Hoan Kiem, Hanoi' },
-        { time: '18:30–21:00', kind: 'dining', art: 'dine', editorial: true, title: '米其林一星 Nhà hàng Gia 當代越菜晚宴', desc: '以風土採集與細膩發酵技法重新演繹越南 12 道季節品嚐菜單，另有精采佐餐飲 Pairing 可加購。', cost: '3,500,000 VND + 約 7%', address: '61 P. Van Mieu, Dong Da, Hanoi' }
+        { time: '12:00–13:00', kind: 'dining', art: 'pho', editorial: true, title: '老店午餐：得金烤肉米線（Bún chả Đắc Kim）', desc: '1960 年代開業的老城名店，炭烤豬肉與肉丸泡酸甜魚露，配米線和香草，可加點炸蟹肉春捲。', cost: '約 70,000 至 120,000 VND／人（備現金）', address: 'Bun Cha Dac Kim, 1 P. Hang Manh, Hoan Kiem, Hanoi' },
+        { time: '13:15–14:45', kind: 'culture', art: 'temple', photo: { src: 'img/hanoi-heritage.webp', alt: '河內文廟－國子監綠意盎然的對稱紅磚大道與百年古樹', caption: '文廟－國子監千年進士石碑庭院' }, title: '文廟－國子監與 Craft Link 公平貿易工藝店', desc: '五進古樹庭院林蔭充沛，欣賞越南第一座大學建築與進士石碑，順逛旁側 Craft Link 公平貿易織品刺繡。', cost: '文廟 70,000 VND', address: '58 P. Quoc Tu Giam, Dong Da, Hanoi' },
+        { time: '15:00–16:20', kind: 'outdoor', art: 'oldtown', photo: { src: 'img/hoan-kiem.webp', alt: '還劍湖中央小島上的龜塔', caption: '還劍湖龜塔' }, title: '玉山祠・還劍湖與聖約瑟夫大教堂', desc: '先搭 Grab 到玉山祠，沿湖畔樹蔭往西南走約 12 分鐘到大教堂，看完就在蛋咖啡靜巷旁。', cost: '玉山祠 50,000 VND／教堂免費', address: 'Ngoc Son Temple, Hoan Kiem, Hanoi' },
+        { time: '16:20–17:20', kind: 'culture', art: 'phin', photo: { src: 'img/egg-coffee.webp', alt: '河內 Giảng 咖啡館的蛋咖啡，奶泡濃厚', caption: '河內蛋咖啡' }, title: 'Chân Cầm 靜巷小歇：Hiên Vân 陶藝與 Loading T', desc: '8 號一樓賞李陳朝古越柴燒灰釉陶，二樓優雅老宅慢品溫潤肉桂蛋咖啡；斜對面另有自烘館 Blackbird Coffee。', cost: '咖啡與選品自理', address: '8 P. Chan Cam, Hoan Kiem, Hanoi' },
+        { time: '17:30–18:15', kind: 'indoor', art: 'stay', title: '回 La Siesta 沖澡休息', desc: '步行約 11 分鐘回飯店，沖個澡再出門吃晚餐。', cost: '住宿內含', address: '94 P. Ma May, Hoan Kiem, Hanoi' },
+        { time: '18:30–20:00', kind: 'dining', art: 'pho', editorial: true, photo: { src: 'img/old-quarter-night.webp', alt: '河內老城夜裡擠滿人的小吃街', caption: '老城夜晚小吃街' }, title: '老店晚餐：東盛鱔魚冬粉（Miến lươn Đông Thịnh）', desc: '開了四十多年的小店，招牌是酥炸鱔魚冬粉，乾拌或湯的都有。步行約 13 分鐘，吃完慢慢逛夜晚的老城。', cost: '約 50,000 至 60,000 VND／碗（備現金）', address: 'Mien Luon Dong Thinh, 87 P. Hang Dieu, Hoan Kiem, Hanoi' }
       ]
     },
     {
@@ -764,17 +797,18 @@ window.VIETNAM_DATA = (function () {
       photo: { src: 'img/hanoi-opera.webp', alt: '河內歌劇院黃白立面、圓頂與棕櫚樹', caption: '河內歌劇院' },
       routeNodes: [
         { label: 'La Siesta 退房', sub: '10:15 赴法國區', leg: 'Grab 10m' },
-        { label: '__DAY7_MUSEUM__', sub: '10:45 深度參觀', leg: '步行 10m' },
-        { label: '法國區隨興午餐', sub: '12:30 Luk Lak 等', leg: '步行 8m' },
-        { label: 'Metropole 慢活', sub: '下午茶與防空洞', leg: '' }
+        { label: '__DAY7_MUSEUM__', sub: '10:45 深度參觀', leg: '__DAY7_LUNCH_LEG__' },
+        { label: 'Luk Lak 午餐', sub: '12:45 北越山區菜', leg: '步行 6m' },
+        { label: 'Metropole 慢活', sub: '下午茶與防空洞', leg: '步行 13m' },
+        { label: '糯米飯晚餐', sub: '19:00 老店', leg: '' }
       ],
       items: [
         { time: '10:15–10:30', kind: 'indoor', art: 'suv', title: '退房搭 Grab 赴 Metropole 寄放行李', desc: '睡到自然醒悠閒退房，10 分鐘車程將行李交給百年傳奇飯店禮賓部並預約防空洞導覽。', cost: '短程 Grab', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
         { time: '10:45–12:30', kind: 'culture', art: 'temple', isMuseum: true, editorial: true, title: '__DAY7_MUSEUM_TITLE__', desc: '__DAY7_MUSEUM_DESC__', cost: '__DAY7_MUSEUM_COST__', address: '__DAY7_MUSEUM_ADDR__' },
-        { time: '12:30–14:00', kind: 'dining', art: 'pho', title: '法國區與歌劇院周邊隨興午餐推薦', desc: '推薦 Luk Lak（米其林必比登山區風味越菜）、Madame Hien（法屬老宅越菜）或附近歐風輕食館。', cost: '餐飲自理', address: '4A P. Le Thanh Tong, Hoan Kiem, Hanoi' },
+        { time: '12:45–14:00', kind: 'dining', art: 'pho', title: '歌劇院旁午餐：Luk Lak 北越山區菜', desc: '點幾道菜分著吃，價位中等，吃完步行約 6 分鐘就到 Metropole。', cost: '約 200,000 VND／人起', address: '4A P. Le Thanh Tong, Hoan Kiem, Hanoi' },
         { time: '14:00–16:45', kind: 'dining', art: 'palace', isHanoiStay: true, photo: { src: 'img/hanoi-metropole.webp', alt: '索菲特傳奇大都會飯店經典法式白牆與綠蔭庭院', caption: '1901 年百年傳奇・庭園泳池與法式下午茶' }, title: '入住百年五星 Metropole・泳池與 Le Club 下午茶', desc: '推薦入住歌劇院翼或翻新歷史翼，於優雅白牆庭園與泳池畔放空，午後享經典法越茶點時光。', cost: '下午茶約 750,000 VND', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
-        { time: '17:00 / 18:00', kind: 'culture', art: 'cave', title: '住客專屬 Path of History 百年防空洞導覽', desc: '隨專人步入 1960 年代越戰期間真實使用、整修保存至今的地下歷史迴廊。', cost: '住客專屬免費', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
-        { time: '19:00', kind: 'dining', art: 'dine', title: '館內晚餐：Spice Garden 或百年法菜 Le Beaulieu', desc: '整晚無須再搭車外出，在柔和燈光與優雅樂聲中品味傳奇飯店的經典晚宴。', cost: '約 NT$ 2,000 至 3,000／人', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' }
+        { time: '17:00 / 18:00', kind: 'culture', art: 'cave', title: '住客專屬 Path of History 防空洞導覽', desc: '隨專人步入 1960 年代越戰期間真實使用、整修保存至今的地下歷史迴廊。', cost: '住客專屬免費', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
+        { time: '19:00', kind: 'dining', art: 'pho', editorial: true, title: '老店晚餐：燕糯米飯（Xôi Yến）', desc: '1997 年開到現在的糯米飯專賣店，薑黃糯米飯鋪綠豆泥與油蔥，再自選滷肉、雞肉或滷蛋。從飯店步行約 13 分鐘。', cost: '約 35,000 至 72,000 VND／碗（備現金）', address: 'Xoi Yen, 35B P. Nguyen Huu Huan, Hoan Kiem, Hanoi' }
       ]
     },
     {
@@ -787,16 +821,18 @@ window.VIETNAM_DATA = (function () {
       photo: { src: 'img/west-lake-hanoi.webp', alt: '河內西湖寧靜湖畔與夕陽城市遠景', caption: '西湖畔慢步與永續工藝採買' },
       routeNodes: [
         { label: '西湖畔選物', sub: '10:15 藍染與咖啡', leg: 'Grab 18m' },
-        { label: '還劍湖南與 Marou', sub: '12:00 午餐可可', leg: 'Grab 8m' },
-        { label: '回飯店放戰利品', sub: '13:30 輕裝續逛', leg: '步行 8m' },
-        { label: '絲綢街與越式洗頭', sub: '14:00 選物・17:00', leg: '' }
+        { label: '河粉午餐與 Marou', sub: '12:00 老城・可可', leg: 'Grab 6m' },
+        { label: '回飯店放戰利品', sub: '13:45 輕裝續逛', leg: 'Grab 8m' },
+        { label: '絲綢街與越式洗頭', sub: '14:15 選物・17:00', leg: 'Grab 5m' },
+        { label: '粉捲晚餐', sub: '19:15 老店', leg: '' }
       ],
       items: [
         { time: '10:15–11:45', kind: 'culture', art: 'textile', title: '西湖畔慢步：Kilomet109 與 Oriberry 小農咖啡', desc: '睡飽後搭 Grab 赴西湖畔，選購登上倫敦設計雙年展的天然藍染服飾，順遊同街 28 號採買越南在地小農阿拉比卡精品豆。', cost: '採買自理', address: '64 P. Quang An, Tay Ho, Hanoi' },
-        { time: '12:00–13:30', kind: 'dining', art: 'phin', title: '還劍湖南側隨興午餐 ＋ Maison Marou 旗艦店', desc: '午餐推薦 Phở 10 Lý Quốc Sư 或烤肉米線，飯後步行至 Maison Marou 慢享熱可可並挑選單一產區黑巧克力禮盒。', cost: '餐飲與禮盒自理', address: '91 P. Tho Nhuom, Cua Nam, Hanoi' },
-        { time: '13:30–14:00', kind: 'indoor', art: 'gift', title: '回 Metropole 放戰利品・輕裝續逛', desc: '將剛買好的手工黑巧克力與選品送回房間保冷安置，卸下提袋馬上輕裝出發。', cost: '住宿內含', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
-        { time: '14:00–16:45', kind: 'culture', art: 'textile', editorial: true, photo: { src: 'img/old-quarter.webp', alt: '河內老城小街，挑扁擔的小販走過花攤', caption: '河內老城街景' }, title: '絲綢街與法國區職人選物巡禮', desc: '留足近三小時從容漫遊 Tanmy Design、SilkyVietnam、Hanoia Press Club 新旗艦（緊鄰飯店）與 Anne’s Maison 質感腰果禮盒。', cost: '採買自理', address: '12 P. Ly Dao Thanh, Hoan Kiem, Hanoi' },
-        { time: '17:00–19:00', kind: 'dining', art: 'spa', editorial: true, title: '精緻越式草本洗頭體驗（或選配飯店 SPA）', desc: '60 至 90 分鐘高質感越式養生洗頭（Gội đầu dưỡng sinh），推薦 HIÊN — Vietnamese Wellness Spa、Ve’Hanoi（Meritel 五星館內）或 Le Spa du Metropole。', cost: '約 400k 至 800k VND（NT$ 520 至 1,040）', address: 'HIEN Vietnamese Wellness Spa, Hoan Kiem, Hanoi' }
+        { time: '12:10–13:40', kind: 'dining', art: 'pho', title: '李國師 10 號河粉（Phở 10 Lý Quốc Sư）＋ Maison Marou 旗艦店', desc: '在大教堂旁吃一碗牛肉河粉，再步行約 11 分鐘到 Maison Marou 喝熱可可、挑單一產區黑巧克力禮盒。', cost: '餐飲與禮盒自理', address: '10 P. Ly Quoc Su, Hoan Kiem, Hanoi' },
+        { time: '13:45–14:15', kind: 'indoor', art: 'gift', title: '回 Metropole 放戰利品・輕裝續逛', desc: '將剛買好的手工黑巧克力與選品送回房間保冷安置，卸下提袋馬上輕裝出發。', cost: '住宿內含', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
+        { time: '14:15–16:45', kind: 'culture', art: 'textile', editorial: true, photo: { src: 'img/old-quarter.webp', alt: '河內老城小街，挑扁擔的小販走過花攤', caption: '河內老城街景' }, title: '絲綢街與法國區職人選物巡禮', desc: '先逛緊鄰飯店的 Hanoia Press Club，再搭 Grab 到絲綢街看 Tanmy Design、SilkyVietnam，最後到 Anne’s Maison 買腰果禮盒，前後約兩個半小時。', cost: '採買自理', address: '12 P. Ly Dao Thanh, Hoan Kiem, Hanoi' },
+        { time: '17:00–19:00', kind: 'dining', art: 'spa', editorial: true, title: '精緻越式草本洗頭體驗（或選配飯店 SPA）', desc: '60 至 90 分鐘高質感越式養生洗頭（Gội đầu dưỡng sinh），推薦老城 Meritel 飯店內的 Ve’Hanoi，或回飯店做 Le Spa du Metropole（價位較高）。', cost: '洗頭約 400k 至 800k VND（NT$ 520 至 1,040）', address: 'Meritel Hanoi, 151-153 P. Hang Bong, Hoan Kiem, Hanoi' },
+        { time: '19:15', kind: 'dining', art: 'pho', editorial: true, title: '老店晚餐：青雲粉捲（Bánh cuốn gia truyền Thanh Vân）', desc: '家傳數代的現蒸粉捲，薄米皮包絞肉與木耳，沾魚露吃。晚上是否營業請先請飯店打電話確認；沒開就改吃月記雞肉河粉（Phở gà Nguyệt，5B Phủ Doãn）。', cost: '約 50,000 至 120,000 VND／人（備現金）', address: 'Banh Cuon Thanh Van, 14 P. Hang Ga, Hoan Kiem, Hanoi' }
       ]
     },
     {
@@ -810,12 +846,12 @@ window.VIETNAM_DATA = (function () {
       routeNodes: [
         { label: 'Metropole 早餐', sub: '09:00 睡到自然醒', leg: 'Grab 45m' },
         { label: '內排國際機場 T2', sub: '12:45 寬裕報到', leg: '飛行 2h40m' },
-        { label: '桃園國際機場 T2', sub: '19:20 溫暖返抵', leg: '' }
+        { label: '桃園國際機場', sub: '19:20 溫暖返抵', leg: '' }
       ],
       items: [
         { time: '09:00–11:30', kind: 'dining', art: 'suitcase', title: 'Metropole 睡到自然醒早餐與細心打包', desc: '告別早班機倉促，在傳奇白樓庭園慢享最後一頓豐盛早餐並從容整理行李。', cost: '住宿含早', address: '15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
         { time: '11:45–12:45', kind: 'indoor', art: 'suv', title: '搭 Grab 計程車赴內排國際機場 T2', desc: '車程僅約 45 分鐘，保留近 3 小時寬裕辦理登機與退稅。', cost: 'Grab 計程車約 350k 至 450k VND', address: 'Noi Bai International Airport T2' },
-        { time: '15:40–19:20', kind: 'indoor', art: 'plane', title: '星宇航空 JX716 溫暖返抵桃園 T2', desc: '飛行約 2 小時 40 分，傍晚抵台回家時間剛剛好。', cost: '機票內含', address: '台灣桃園國際機場 T2' }
+        { time: '15:40–19:20', kind: 'indoor', art: 'plane', title: '星宇航空 JX716 溫暖返抵桃園', desc: '飛行約 2 小時 40 分，傍晚抵台回家時間剛剛好。', cost: '機票內含', address: '台灣桃園國際機場' }
       ]
     }
   ];
@@ -838,24 +874,26 @@ window.VIETNAM_DATA = (function () {
     { id: 'annes', name: 'Anne’s Maison', cat: 'gift', badge: '精選帶皮腰果禮盒', day: 'Day 8 午後', hours: '每日 09:00 至 22:00', addr: '119 P. Hang Buom, Hoan Kiem, Hanoi', desc: '門市整潔衛生、包裝體面精緻且支援刷卡，一站購齊飽滿腰果、果乾與咖啡好禮。' },
     { id: 'star-kitchen', name: 'Star Kitchen', cat: 'gift', badge: '日籍團隊嚴選品管', day: 'Day 8 選配', hours: '每日 09:00 至 21:00', addr: '15B P. Duong Thanh, Hoan Kiem, Hanoi', desc: '主打精緻獨立小包裝多口味腰果禮盒與餅乾，貼合台灣旅客送禮習慣。' },
     { id: 'trang-tien', name: 'Trang Tien Plaza', cat: 'gift', badge: '法式精品百貨', day: 'Day 8 選配', hours: '每日 09:00 至 22:00', addr: '24 P. Hai Ba Trung, Hoan Kiem, Hanoi', desc: '距 Metropole 步行 5 分鐘，空間優雅寬敞，適合午後順遊國際精品與居家香氛。' },
-    { id: 'phat-diem', name: '發豔大教堂', cat: 'culture', badge: '國家歷史遺蹟', day: 'Day 2 下午', hours: '週一至六 05:00 至 18:00', addr: '75 Phat Diem Dong, Kim Son, Ninh Binh', desc: '1875 至 1899 年興建，石造新哥德與越南飛簷結構完美融合，52 根鐵木巨柱氣勢恢宏。' },
+    { id: 'phat-diem', name: '發豔大教堂', cat: 'culture', badge: '國家歷史遺蹟', day: 'Day 2 下午', hours: '出發前請住宿確認當日開放時間', addr: '75 Phat Diem Dong, Kim Son, Ninh Binh', desc: '1875 至 1899 年興建，石造新哥德與越南飛簷結構完美融合，52 根鐵木巨柱氣勢恢宏。' },
     { id: 'thang-long', name: '昇龍皇城與 D67 碉堡', cat: 'culture', badge: '世界文化遺產', day: 'Day 6 上午', hours: '週二至日 08:00 至 17:00', addr: '19C P. Hoang Dieu, Ba Dinh, Hanoi', desc: '見證歷代皇朝風華的考古遺址，以及保存完好的越戰地下軍事指揮空間。' },
     { id: 'women-museum', name: '越南婦女博物館', cat: 'culture', badge: '高水準人文策展', day: 'Day 7 上午', hours: '每日 08:00 至 17:00', addr: '36 P. Ly Thuong Kiet, Hoan Kiem, Hanoi', desc: '四層樓系統呈現各民族婚俗、織陶工藝與歷史角色，推薦租借多語語音導覽細細聆聽。' },
     { id: 'hoa-lo', name: '火爐監獄博物館', cat: 'culture', badge: '殖民與越戰原址', day: 'Day 7 選配', hours: '每日 08:00 至 17:00', addr: '1 P. Hoa Lo, Hoan Kiem, Hanoi', desc: '全室內史料展區規劃完善，是貼近並讀懂北越近現代史的經典據點。' },
-    { id: 'hien-spa', name: 'HIÊN — Vietnamese Wellness Spa', cat: 'wellness', badge: '古宅草本越式洗頭', day: 'Day 8 傍晚', hours: '每日 09:00 至 22:00', addr: 'HIEN Vietnamese Wellness Spa, Hoan Kiem, Hanoi', desc: '高質感法越木質空間搭配鉢場陶器，主打十種天然草本客製養生洗頭（Gội đầu dưỡng sinh），頭皮與肩頸釋壓感極佳。' },
     { id: 'vehanoi-spa', name: 'Ve’Hanoi Wellness & Spa', cat: 'wellness', badge: '五星飯店規格洗頭', day: 'Day 8 傍晚', hours: '每日 09:00 至 22:00', addr: 'Meritel Hanoi, 151-153 Hang Bong, Hoan Kiem, Hanoi', desc: '座落於老城五星 Meritel Hanoi 飯店內，提供草本養生洗頭結合蒸氣與芳療體驗，環境靜謐且服務細緻。' },
-    { id: 'gia', name: 'Nhà hàng Gia', cat: 'dining', badge: '米其林一星', day: 'Day 6 晚餐', hours: '週二至四 18:00 至 20:30 入座', addr: '61 P. Van Mieu, Dong Da, Hanoi', desc: '當代越南 Fine Dining 代表作，以風土研究與發酵技法構築 12 道季節菜單。' },
-    { id: 'luk-lak', name: 'Luk Lak', cat: 'dining', badge: '米其林必比登推介', day: 'Day 7 午餐', hours: '每日 07:30 至 21:30', addr: '4A P. Le Thanh Tong, Hoan Kiem, Hanoi', desc: '細膩詮釋北越山區風味的質感餐廳，招牌黃皮葉烤五花與糯米塞乳鴿極具記憶點。' },
-    { id: 'a-ban', name: 'A Bản Mountain Dew', cat: 'dining', badge: '米其林入選', day: 'Day 6 午餐', hours: '10:00 至 14:00／17:00 至 23:00', addr: '76 P. Tran Phu, Ba Dinh, Hanoi', desc: '專注呈現北越少數民族料理的摩登空間，香氣鮮明立體，距昇龍皇城相當順路。' },
-    { id: 'cha-ca', name: 'Chả Cá Thăng Long', cat: 'dining', badge: '米其林必比登推介', day: 'Day 5 晚餐', hours: '每日 10:00 至 22:00', addr: '6B P. Duong Thanh, Hoan Kiem, Hanoi', desc: '傳承古法的薑黃烤魚旗艦老店，熱騰騰鐵鍋拌炒青蔥蒔蘿，風味醇厚難忘。' }
+    { id: 'luk-lak', name: 'Luk Lak', cat: 'dining', badge: '北越山區菜', day: 'Day 7 午餐', hours: '每日 07:30 至 21:30', addr: '4A P. Le Thanh Tong, Hoan Kiem, Hanoi', desc: '細膩詮釋北越山區風味的質感餐廳，招牌黃皮葉烤五花與糯米塞乳鴿極具記憶點。' },
+    { id: 'cha-ca', name: '昇龍薑黃烤魚（Chả Cá Thăng Long）', cat: 'dining', badge: '約 200k VND', day: 'Day 5 晚餐', hours: '每日 10:00 至 22:00（最後點餐約 21:15）', addr: '6B P. Duong Thanh, Hoan Kiem, Hanoi', desc: '薑黃魚片在桌邊鐵鍋現煎，拌大把青蔥蒔蘿，配米線與花生。' },
+    { id: 'dac-kim', name: '得金烤肉米線（Bún chả Đắc Kim）', cat: 'dining', badge: '1960 年代老店', day: 'Day 6 午餐', hours: '每日約 09:00 至 21:00', addr: 'Bun Cha Dac Kim, 1 P. Hang Manh, Hoan Kiem, Hanoi', desc: '炭烤豬肉與肉丸泡酸甜魚露，配米線與香草，一份約 70k 至 120k VND。' },
+    { id: 'dong-thinh', name: '東盛鱔魚冬粉（Miến lươn Đông Thịnh）', cat: 'dining', badge: '四十多年老店', day: 'Day 6 晚餐', hours: '每日 06:30 至 22:00', addr: 'Mien Luon Dong Thinh, 87 P. Hang Dieu, Hoan Kiem, Hanoi', desc: '酥炸鱔魚配冬粉，乾拌或湯的都有，一碗約 50k 至 60k VND。' },
+    { id: 'xoi-yen', name: '燕糯米飯（Xôi Yến）', cat: 'dining', badge: '1997 年老店', day: 'Day 7 晚餐', hours: '每日 06:00 至約 24:00', addr: 'Xoi Yen, 35B P. Nguyen Huu Huan, Hoan Kiem, Hanoi', desc: '薑黃糯米飯鋪綠豆泥與油蔥，自選配料，一碗約 35k 至 72k VND。' },
+    { id: 'pho-10', name: '李國師 10 號河粉（Phở 10 Lý Quốc Sư）', cat: 'dining', badge: '大教堂旁', day: 'Day 8 午餐', hours: '每日 06:00 至 22:00', addr: '10 P. Ly Quoc Su, Hoan Kiem, Hanoi', desc: '大教堂旁的牛肉河粉店，生熟牛肉可選，出餐快。' },
+    { id: 'thanh-van', name: '青雲粉捲（Bánh cuốn gia truyền Thanh Vân）', cat: 'dining', badge: '家傳老店', day: 'Day 8 晚餐', hours: '早上至中午；晚間約 17:00 至 22:00，去之前先確認', addr: 'Banh Cuon Thanh Van, 14 P. Hang Ga, Hoan Kiem, Hanoi', desc: '現蒸薄米皮包絞肉與木耳，約 50k 至 120k VND。' }
   ];
 
   var QUALITY_CHOICES = [
-    { pick: '岸邊 4–5★ 連住 2 晚＋雙秘境一日船', instead: '保留兩片清澈秘境海域（景點 0% 重複），晚上回陸地安穩睡大床，雙人直接省下約 NT$ 1.6 萬至 3 萬元。' },
+    { pick: '岸邊 4–5★ 連住 2 晚＋兩趟一日船', instead: '兩天走不同海域（景點 0% 重複），晚上回陸地安穩睡大床，雙人直接省下約 NT$ 1.6 萬至 3 萬元。' },
     { pick: '發豔大教堂與寧平手搖船（三谷／長安二選一）', instead: '取代人工重建比例高的華閭古都，自由選盛黃稻浪或世界雙遺產壯闊水洞。' },
-    { pick: 'Nhà hàng Gia 當代越菜一星', instead: '偏好真正具備研發深度、發酵技法與完整敘事的精緻品嚐菜單體驗。' },
+    { pick: '河內平價老店', instead: '不吃高價品嚐菜單，改吃烤魚、烤肉米線、鱔魚冬粉與河粉，一餐多在 200k VND 以內。' },
     { pick: 'Loading T 靜巷老宅蛋咖啡', instead: '告別排隊喧囂的觀光熱點，在花磚老屋二樓優雅品味肉桂蛋咖啡。' },
-    { pick: '越南婦女博物館深度策展', instead: '避開流水線劇院演出，在涼爽靜謐的四層展館讀懂越南多元人文底蘊。' },
+    { pick: '一間博物館慢慢看（婦女博物館／火爐監獄二選一）', instead: '避開流水線劇院演出，留一個上午專心看懂一間館。' },
     { pick: 'Hiên Vân 古越陶藝與窯場直營', instead: '省去批發市場摸索時間，直達具研究脈絡與原創美感的器物選品。' },
     { pick: 'Oriberry 小農精品阿拉比卡', instead: '支持永續透明契作，遠離香精調和或具爭議的咖啡商品。' },
     { pick: 'Tanmy、SilkyVietnam、Kilomet109', instead: '嚴選品牌透明、堅持純絲與植物染色的設計館，逛街從容零殺價壓力。' }
@@ -876,17 +914,6 @@ window.VIETNAM_DATA = (function () {
       ]
     },
     {
-      id: 'g2',
-      art: 'dine',
-      group: '出發前 3 至 4 週：星級餐飲預約',
-      startRel: -28,
-      endRel: -21,
-      items: [
-        { id: 'c5', text: '預訂 Day 6 晚餐 Nhà hàng Gia（18:30 入座）' },
-        { id: 'c6', text: '向餐廳回報飲食禁忌，並確認是否加購佐餐飲 Pairing' }
-      ]
-    },
-    {
       id: 'g3',
       art: 'passport',
       group: '出發前 1 至 2 週：證件、專車與網路',
@@ -895,7 +922,7 @@ window.VIETNAM_DATA = (function () {
       items: [
         { id: 'c7', text: '申請越南電子簽證（E-Visa，約 US$ 25／人）並列印紙本隨身攜帶' },
         { id: 'c8', text: '預約跨城專屬 7 人座 SUV（機場→寧平、寧平→白齋、Day 5 傍晚下龍國際港→河內老城）；註明 Day 5 行李需寄放車上或碼頭貴賓室' },
-        { id: 'c9', text: '預訂 A Bản Mountain Dew、Luk Lak 午餐與 Day 8 精緻越式洗頭（或 SPA）時段' },
+        { id: 'c9', text: '預約 Day 8 越式洗頭（或 SPA）時段' },
         { id: 'c10', text: '開通越南 eSIM 上網方案，並預先下載 Grab 綁定信用卡方便市區叫車' }
       ]
     },
@@ -907,8 +934,9 @@ window.VIETNAM_DATA = (function () {
       endRel: -2,
       items: [
         { id: 'c11', text: '請寧平住宿禮賓部回報當週三谷稻浪轉黃與收割進度' },
-        { id: 'c12', text: '兌換足夠越盾現金小鈔（船票、小費與博物館門票使用）' },
-        { id: 'c13', text: '出發前請飯店協助確認 Hiên Vân Ceramics 陶藝館當日開放時間' }
+        { id: 'c12', text: '兌換足夠越盾現金小鈔（老店小吃、船票、小費與門票使用）' },
+        { id: 'c13', text: '出發前請飯店協助確認 Hiên Vân Ceramics 陶藝館當日開放時間' },
+        { id: 'c18', text: '請住宿確認發豔大教堂週日開放時間，並請河內飯店確認老店當天有營業（尤其青雲粉捲晚上）' }
       ]
     },
     {
@@ -920,7 +948,7 @@ window.VIETNAM_DATA = (function () {
       items: [
         { id: 'c14', text: '輕便折疊傘與防曬小物（墨鏡、草帽、防曬乳與防蚊液）' },
         { id: 'c15', text: '泳裝、快乾衣物與輕便防水拖鞋（兩趟一日船獨木舟與潟湖戲水必備）' },
-        { id: 'c16', text: '遮肩及膝優雅輕裝（造訪發豔大教堂與米其林星級晚餐適用）' },
+        { id: 'c16', text: '遮肩及膝優雅輕裝（參觀發豔大教堂與聖約瑟夫大教堂適用）' },
         { id: 'c17', text: '軟質衣物與氣泡袋，預留手提空間守護陶瓷、漆器與手工黑巧克力' }
       ]
     }
