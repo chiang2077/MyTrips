@@ -1,6 +1,6 @@
 # 越南頁美化與補照片
 
-- status：🟡 交審（待使用者看過、下令合併）
+- status：🟡 已合併進 main 上線（PR #90）；待真實手機實看
 - assignee：Claude（公司機自行動手）
 - lead：Claude
 - branch：feat/2027vietnam-visual
