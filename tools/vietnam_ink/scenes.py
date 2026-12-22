@@ -136,64 +136,98 @@ def wyndham(g):
     palm(g, 132, 168, .95); palm(g, 12, 168, .8, 3, 5); bush(g, 112, 167, 22, 9, 70); bush(g, 26, 167, 18, 8, 60); ground(g, 0, 146, 167, OCHRE, .5)
 
 
-def lalita(g):
-    sky(g, 150, 26, 10)
-    for a in ((80, 128, 60, 62, .35), (170, 128, 60, 70, .4), (-14, 134, 104, 100, .9), (214, 134, 120, 118, .95)): karst(g, *a)
-    g.wash([(-4, 128), (324, 126), (324, 184), (-4, 184)], LEAF, .5, var=.9, edge=.1, grad=(90, .6, 1.1), rough=1)
-    field(g, -4, 324, 126, 140, 200)
-    wall(g, 92, 58, 136, 94)
-    roof(g, 'M80 60l16-20h128l16 20Z', VERMILION, (80, 240, 40, 60)); g.ink('M94 40h132', 1.6)
-    for x in (100, 142.500, 185):
-        window(g, x, 68, 35, 26, AZURE, bars=(4, 2)); d = box(x - 2, 86, 39, 10); g.knock(d); g.wash(d, OCHRE, .4); rail(g, x - 2, 86, 39, 10, 2.4)
-        bush(g, x + 4, 87, 7, 4, 24); bush(g, x + 31, 87, 7, 4, 24)
-        g.dabs([(x + g.r.uniform(0, 34), 85 + g.r.uniform(-2, 1)) for _ in range(10)], 1.5, ROUGE, 1.1, .8)
-    g.ink('M92 100h136M92 103h136', .6)
-    window(g, 101, 112, 32, 38, GAMBOGE, bars=(4, 3)); window(g, 187, 112, 32, 38, GAMBOGE, bars=(4, 3)); window(g, 144, 110, 32, 41, BROWN, arch=True, bars=(4, 4)); roof(g, 'M138 110h44l4 5h-52Z')
-    for x in (137, 183): g.wash(ell(x, 121, 2.6, 3), VERMILION, 1.2); g.ink(ell(x, 121, 2.6, 3), .5); g.ink(f'M{x} 115v3M{x} 124v4', .4)
-    pool(g, 'M100 158h120l18 17H82Z'); g.ink('M97 156h126l20 21H77Z', .7)
-    palm(g, 70, 164, 1.25); palm(g, 254, 166, 1.2, -3, 5); umbrella(g, 60, 172, .8); umbrella(g, 246, 174, .8, GAMBOGE); bush(g, 90, 154, 18, 9, 70); bush(g, 230, 154, 18, 9, 70)
-
-
-def ricefields(g):
-    sky(g, 250, 38, 13)
-    for a in ((86, 114, 66, 52, .35), (190, 114, 60, 40, .3), (6, 116, 92, 86, .9), (238, 116, 88, 68, .7)): karst(g, *a)
-    field(g, -4, 324, 112, 178, 700)
-    for px in (132, 163, 196): g.ink(f'M{px} 124v14', 1.4, BROWN)
-    wall(g, 126, 88, 78, 38, (232, 206, 156), .9)
-    g.ink(''.join(f'M{x:.1f} 89v36' for x in np.arange(129, 203, 3)), .3, BROWN, .7)
-    rf = 'M106 92Q138 74 154 48h22Q192 74 224 92 165 98 106 92Z'; g.knock(rf); g.wash(rf, OCHRE, .95, grad=(90, .7, 1.3)); m = g.mask(rf, .2)
+def _thatch(g, x, y, w, h, eave=5, seed=1):
+    """茅草頂小屋的屋頂：屋簷左右端 x～x+w、屋簷高 y、屋頂高 h。"""
+    r = np.random.default_rng(seed)
+    d = f'M{x-eave} {y+1}Q{x+w*.24} {y-h*.42} {x+w*.36} {y-h}H{x+w*.64}Q{x+w*.76} {y-h*.42} {x+w+eave} {y+1}Q{x+w/2} {y+4} {x-eave} {y+1}Z'
+    g.knock(d)
+    g.wash(d, OCHRE, .9, grad=(90, .7, 1.3))
+    m = g.mask(d, .2)
     s = ''
-    for _ in range(620):
-        t = g.r.random() ** .7; u = g.r.uniform(-1, 1); x = 165 + u * (8 + 49 * t); y = 49 + 43 * t; s += f'M{x:.1f} {y:.1f}q{u*2.2:.1f} 2.500 {u*4.6:.1f} 6'
-    g.ink(s, .5, BROWN, .85, .6, clip=m); g.ink(s[:6000].rsplit('M', 1)[0], .4, INK, .8, .6, clip=m); g.ink('M106 92Q138 74 154 48h22Q192 74 224 92', 1.3); g.ink('M106 92.300q8 3 16 1t14 1.500 14-1 14 1.500 14-1.500 14 1 14-1.500 18-1M151 48h28M154 44l8 6M176 44l-8 6', .9)
-    window(g, 134, 101, 16, 13, JADE, bars=(3, 2)); window(g, 181, 101, 16, 13, JADE, bars=(3, 2)); window(g, 156, 98, 19, 28, BROWN, bars=(2, 3)); rail(g, 116, 119, 38, 8, 3); rail(g, 177, 119, 38, 8, 3); g.ink('M112 127h108', 1.4)
-    for x in (128, 202): g.wash(ell(x, 103, 2.4, 2.8), VERMILION, 1.2); g.ink(ell(x, 103, 2.4, 2.8), .5); g.ink(f'M{x} 95v5', .4)
-    palm(g, 92, 134, 1.15); palm(g, 236, 136, 1, -3, 5); bush(g, 110, 132, 16, 8, 60); bush(g, 222, 132, 16, 8, 60)
-    hat_man(g, 54, 160, 1.25, INDIGO); hat_man(g, 274, 156, 1.05, ROUGE)
-    for x, y in ((284, 128), (290, 132), (40, 124)):
-        g.ink(f'M{x} {y}q-3-1-4 1M{x} {y}l5-1M{x+1} {y}v5', .5, INK, .6)
+    for _ in range(int(w * 6)):
+        t = r.random() ** .7
+        u = r.uniform(-1, 1)
+        s += f'M{x+w/2+u*(w*.14+w*.42*t):.1f} {y-h+h*t:.1f}q{u*1.4:.1f} 1.600 {u*2.8:.1f} 4'
+    g.ink(s, .42, BROWN, .8, .6, clip=m)
+    g.ink(d, .9, INK, .9, .5)
+
+
+def _lounger(g, x, y, s=1.0):
+    with g.at(x, y, s):
+        d = 'M0 0l15-1 7-7 2.500 1.500-7 8L1 3Z'
+        g.knock(d); g.wash(d, OCHRE, .9); g.ink(d, .7); g.ink('M3 2.500v4M15 1v5', .7, BROWN)
+
+
+def _rice_front(g, n=150, top=170):
     stem = ''; G = []; O = []
-    for _ in range(150):
-        x = g.r.uniform(-4, 324); h = g.r.uniform(16, 26); b = g.r.choice((-1, 1)) * g.r.uniform(3, 7); stem += f'M{x:.1f} 184q{b*.1:.1f}-{h*.6:.1f} {b:.1f}-{h:.1f}'
+    for _ in range(n):
+        x = g.r.uniform(-4, 324); h = g.r.uniform(14, 24); b = g.r.choice((-1, 1)) * g.r.uniform(3, 7); stem += f'M{x:.1f} 184q{b*.1:.1f}-{h*.6:.1f} {b:.1f}-{h:.1f}'
         for i in range(8): (O if i % 2 else G).append((x + b * (.8 + .16 * i), 184 - h + i * 1.5))
-    g.knock('M-6 186V170q40-6 84 0t84 0 84 0 84 0v16Z', 1, amt=.7); g.ink(stem, .8, LEAF, .8, .3); g.ink(stem, .25, INK, .35, .5); g.dabs(G, (2.4, 4.2), GAMBOGE, 1.1, .45, 70, 18); g.dabs(O, (2, 3.2), OCHRE, .75, .45, 70, 18)
+    g.knock(f'M-6 186V{top}q40-6 84 0t84 0 84 0 84 0v16Z', 1, amt=.7); g.ink(stem, .8, LEAF, .8, .3); g.ink(stem, .25, INK, .35, .5); g.dabs(G, (2.4, 4.2), GAMBOGE, 1.1, .45, 70, 18); g.dabs(O, (2, 3.2), OCHRE, .75, .45, 70, 18)
 
 
-def hiddencharm(g):
-    sky(g, 160, 32, 11)
-    for a in ((84, 124, 60, 50, .35), (176, 124, 60, 58, .4), (-12, 128, 96, 84, .85), (232, 128, 102, 98, .95)): karst(g, *a)
+def peaceful(g):
+    """石山就在泳池後面，池邊一排茅草木屋。"""
+    sky(g, 268, 30, 11)
+    for a in ((150, 120, 60, 58, .35), (236, 122, 74, 50, .4), (18, 128, 92, 112, .95), (100, 128, 70, 86, .8), (206, 128, 62, 74, .75), (270, 130, 70, 92, .9)): karst(g, *a)
     g.wash([(-4, 122), (324, 122), (324, 184), (-4, 184)], LEAF, .6, var=.9, edge=.1, rough=1)
-    wall(g, 70, 76, 180, 54)
-    roof(g, 'M58 78l16-17h172l16 17Z', OCHRE, (58, 262, 61, 78)); wall(g, 146, 48, 28, 20); roof(g, 'M140 50l20-14 20 14Z', VERMILION, (140, 180, 36, 50)); window(g, 153, 53, 14, 12, AZURE, arch=True, bars=(3, 2))
-    for i in range(8):
-        x = 75 + i * 21.8; window(g, x, 82, 16.500, 15, AZURE, bars=(3, 2)); window(g, x, 106, 16.500, 21, GAMBOGE if i in (2, 5) else JADE, bars=(3, 3)); rail(g, x - 1, 93, 18.500, 6, 2)
-    g.ink('M70 101h180M70 103h180', .6)
-    pool(g, 'M84 141c34-10 118-10 152 0 26 10 4 30-30 28-30-4-62-4-92 0-34 2-56-18-30-28Z'); g.ink('M80 139c36-12 124-12 160 0 30 12 6 36-34 33-30-4-62-4-92 0-40 3-64-21-34-33Z', .6)
-    palm(g, 44, 166, 1.4); palm(g, 278, 168, 1.35, -3, 5); palm(g, 62, 134, .8); palm(g, 260, 134, .8, -2)
-    for x in (90, 118, 202, 230): bush(g, x, 134, 18, 8, 60)
-    for x in (66, 254): g.dabs([(x + g.r.normal(0, 7), 150 + g.r.normal(0, 4)) for _ in range(26)], 2.4, ROUGE, 1, .7)
-    umbrella(g, 260, 166, 1.1); umbrella(g, 52, 172, .9, GAMBOGE)
-    for x, y in ((124, 152), (190, 156)): g.wash(ell(x, y, 5, 2), LEAF, 1); g.ink(ell(x, y, 5, 2), .4); g.wash(ell(x + 1, y - 2, 2, 1.8), ROUGE, 1)
+    for i, x in enumerate((44, 96, 148, 200, 252)):
+        wall(g, x, 106, 36, 23, (222, 184, 130), .85, .7)
+        g.ink(''.join(f'M{a:.1f} 107v21' for a in np.arange(x + 2.5, x + 35, 2.6)), .28, BROWN, .7)
+        window(g, x + 4, 111, 11, 10, GAMBOGE if i % 2 else JADE, bars=(2, 2)); window(g, x + 20, 110, 11, 19, BROWN, bars=(2, 3))
+        _thatch(g, x, 107, 36, 22, 5, i + 3)
+    bush(g, 88, 131, 12, 7, 40); bush(g, 140, 131, 12, 7, 40); bush(g, 192, 131, 12, 7, 40); bush(g, 244, 131, 12, 7, 40)
+    pool(g, 'M58 141h204l34 34H24Z'); g.ink('M55 138.500h210l37 39H18Z', .7)
+    for x in (92, 160, 228): _lounger(g, x - 10, 134, .62)
+    for x in (80, 150, 220): umbrella(g, x, 137, .72, (238, 224, 196))
+    palm(g, 28, 162, 1.35); palm(g, 296, 160, 1.25, -3, 5); palm(g, 188, 134, .7, 2, 8)
+    for x in (12, 308): g.dabs([(x + g.r.normal(0, 7), 168 + g.r.normal(0, 4)) for _ in range(28)], 2.4, ROUGE, 1, .7)
+
+
+def chezcao(g):
+    """稻田中央的石砌小屋，藍綠木窗，遠處一排矮石山。"""
+    sky(g, 66, 34, 12)
+    for a in ((-8, 104, 60, 34, .4), (44, 104, 52, 44, .5), (92, 104, 64, 36, .45), (212, 104, 54, 40, .45), (258, 104, 70, 56, .6)): karst(g, *a)
+    field(g, -4, 324, 102, 176, 640)
+    for x, w, y in ((150, 76, 78), (232, 52, 90)):
+        h = 134 - y
+        wall(g, x, y, w, h, (176, 170, 158), .8, .9)
+        r = np.random.default_rng(int(x)); m = g.mask(box(x, y, w, h), .2)
+        for c, k in ((STONE, .7), (BROWN, .4), (INDIGO, .35)):
+            for _ in range(int(w * .7)):
+                g.wash(ell(r.uniform(x, x + w), r.uniform(y, y + h), r.uniform(2, 4), r.uniform(1.4, 2.8)), c, k, edge=1.2, clip=m)
+        g.ink(''.join(f'M{r.uniform(x, x+w):.1f} {r.uniform(y, y+h):.1f}q{r.uniform(1,3):.1f} {r.uniform(-2,2):.1f} {r.uniform(3,6):.1f} {r.uniform(-1,1):.1f}' for _ in range(int(w * 1.6))), .4, INK, .6, .4, clip=m)
+    T = (54, 138, 150)
+    window(g, 158, 90, 15, 17, T, bars=(2, 3)); window(g, 180, 88, 17, 45, T, arch=True, bars=(2, 4)); window(g, 204, 90, 15, 17, T, bars=(2, 3)); window(g, 241, 102, 13, 14, T, bars=(2, 2)); window(g, 262, 100, 13, 33, T, bars=(2, 4))
+    roof(g, 'M140 80l20-26h56l20 26Z', (190, 96, 62), (140, 236, 54, 80)); roof(g, 'M224 92l14-19h40l14 19Z', (190, 96, 62), (224, 292, 73, 92))
+    g.ink('M156 54h64M235 73h46', 1.5)
+    g.knock('M132 134h164l14 9H118Z'); g.wash('M132 134h164l14 9H118Z', OCHRE, .7); g.ink('M132 134h164l14 9H118Z', .8)
+    palm(g, 134, 142, 1.05); palm(g, 304, 142, 1.1, -3, 5); bush(g, 146, 136, 14, 8, 50); bush(g, 228, 136, 13, 8, 50, ROUGE, .9); bush(g, 288, 136, 13, 8, 50)
+    _lounger(g, 76, 144, 1.25); _lounger(g, 38, 150, 1.35)
+    hat_man(g, 20, 134, .8, INDIGO)
+    _rice_front(g, 150, 170)
+
+
+def passion(g):
+    """兩層樓別墅圍著弧形泳池，遠山在屋後。"""
+    sky(g, 160, 30, 11)
+    for a in ((14, 112, 74, 50, .5), (92, 112, 66, 60, .55), (166, 112, 70, 52, .5), (240, 112, 84, 66, .6)): karst(g, *a)
+    g.wash([(-4, 112), (324, 112), (324, 184), (-4, 184)], LEAF, .6, var=.9, edge=.1, rough=1)
+    for x, w in ((26, 118), (176, 118)):
+        wall(g, x, 78, w, 54, (238, 206, 160), .85)
+        n = 4; step = w / n
+        for i in range(n):
+            a = x + i * step + 4
+            window(g, a + 2, 84, step - 12, 16, BROWN, bars=(3, 2)); d = box(a, 96, step - 8, 7); g.knock(d); g.wash(d, BROWN, .35); rail(g, a, 96, step - 8, 7, 2)
+            window(g, a + 2, 110, step - 12, 21, GAMBOGE if i in (1, 3) else JADE, arch=True, bars=(2, 3))
+        g.ink(f'M{x} 105h{w}M{x} 107h{w}', .6)
+        roof(g, f'M{x-9} 80l15-18h{w-12}l15 18Z', (92, 104, 116), (x - 9, x + w + 9, 62, 80)); g.ink(f'M{x+5} 62h{w-10}', 1.5)
+    d = 'M146 133V96q14-10 28 0v37Z'; g.knock(d); g.wash(d, (230, 158, 122), .8); g.ink(d, .8); window(g, 152, 106, 16, 27, BROWN, arch=True, bars=(2, 3))
+    pool(g, 'M70 150c30-12 66-2 92-6 34-6 82-8 104 6 20 14-4 26-42 24-34-2-52-8-84-2-42 8-104-4-70-22Z'); g.ink('M66 148c32-13 68-3 95-7 36-6 86-8 109 7 24 17-4 31-46 29-34-2-52-8-84-2-46 8-114-6-74-27Z', .6)
+    for x in (52, 100, 196, 246, 290): bush(g, x, 136, 15, 8, 55)
+    palm(g, 14, 164, 1.25); palm(g, 306, 166, 1.3, -3, 5); palm(g, 160, 138, .72, 2, 9)
+    umbrella(g, 40, 164, .95, (238, 224, 196)); umbrella(g, 282, 168, .95, (238, 224, 196))
+    for x in (72, 252): g.dabs([(x + g.r.normal(0, 6), 141 + g.r.normal(0, 2.5)) for _ in range(22)], 2.2, ROUGE, 1, .7)
 
 
 def _lantern(g, x, y, s=1.0):
@@ -229,7 +263,7 @@ def lasiesta(g):
     ground(g, -4, 324, 168, OCHRE, .55)
 
 
-SCENES = dict(hyatt=hyatt, vinpearl=vinpearl, wyndham=wyndham, lalita=lalita, ricefields=ricefields, hiddencharm=hiddencharm, lasiesta=lasiesta)
+SCENES = dict(hyatt=hyatt, vinpearl=vinpearl, wyndham=wyndham, peaceful=peaceful, chezcao=chezcao, passion=passion, lasiesta=lasiesta)
 
 PAGE = (250, 248, 244)
 
