@@ -6,7 +6,7 @@
 window.VN_LIVING = (function () {
   'use strict';
 
-  var V = '?v=20261223b';
+  var V = '?v=20261223c';
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var thrifty = navigator.connection && navigator.connection.saveData;
   var hasIO = typeof IntersectionObserver !== 'undefined';
