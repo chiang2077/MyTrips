@@ -1,6 +1,6 @@
 # 越南頁美化與補照片
 
-- status：🟡 已合併進 main 上線（PR #90）；待真實手機實看；使用者回饋修正（住宿名稱、地圖位置）待合併
+- status：🟡 已合併進 main 上線（PR #90）；待真實手機實看；使用者回饋修正（住宿名稱、地圖位置）已合併上線（PR #91）
 - assignee：Claude（公司機自行動手）
 - lead：Claude
 - branch：feat/2027vietnam-visual
