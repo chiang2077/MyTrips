@@ -1,6 +1,6 @@
 # 越南頁：住宿重評、河內一屏版面、書法標誌、即時水墨
 
-- status：🟡 已開 PR 交審，待使用者下令合併；待真實手機實看
+- status：🟡 已合併進 main 上線（PR #95，2026-12-23 使用者下令）；待真實手機實看
 - assignee：Claude（公司機自行動手）
 - lead：Claude
 - branch：feat/2027vietnam-singularity
