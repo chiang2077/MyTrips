@@ -3739,8 +3739,8 @@ p, li {
 }
 
 .ink-photo {
-  -webkit-mask: url("art/ink-blot.webp?v=20261223d") center / 0% no-repeat;
-  mask: url("art/ink-blot.webp?v=20261223d") center / 0% no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261223e") center / 0% no-repeat;
+  mask: url("art/ink-blot.webp?v=20261223e") center / 0% no-repeat;
 }
 
 .ink-photo.is-bloom {
@@ -3787,8 +3787,8 @@ p, li {
 .is-washing::view-transition-new(root) {
   animation: ink-wash 900ms cubic-bezier(0.42, 0, 0.3, 1) both;
   mix-blend-mode: normal;
-  -webkit-mask: url("art/ink-blot.webp?v=20261223d") no-repeat;
-  mask: url("art/ink-blot.webp?v=20261223d") no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261223e") no-repeat;
+  mask: url("art/ink-blot.webp?v=20261223e") no-repeat;
 }
 
 @keyframes ink-wash {
