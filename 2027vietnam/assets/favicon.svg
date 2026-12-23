@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#FAF8F4"/>
-  <g transform="translate(32 32) scale(1.24) translate(-32 -32)">
-    <circle cx="41" cy="21" r="6" fill="#B87D2B"/>
-    <path d="M12 41 C18 27, 25 22, 30 33 C34 25, 42 26, 48 39 C50 40, 52 41, 52 41" fill="none" stroke="#122E2A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M16 47 C24 45, 40 45, 48 47" fill="none" stroke="#1F5C53" stroke-width="2" stroke-linecap="round"/>
-    <path d="M22 43 C27 45.5, 37 45.5, 42 42.5" fill="none" stroke="#122E2A" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M29 41 L32 36 L35 41 Z" fill="none" stroke="#122E2A" stroke-width="1.6" stroke-linejoin="round"/>
+  <clipPath id="c"><rect width="64" height="64" rx="14"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="64" height="64" fill="#FAF5E9"/>
+    <path d="M42 0L40 7 35 9 36 18 31 22 33 30 32 39 35 47 64 49V0Z" fill="#16302E"/>
+    <path d="M50 0L47 20 49 44M57 4L55 30 57 46" fill="none" stroke="#3F6B66" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+    <path d="M19 21Q26 31 23.500 45H14.500Q12.500 31 19 21ZM10 29Q14 36 12.500 45H7.500Q6 36 10 29ZM28 28Q32 36 30.500 45H25.500Q24.500 36 28 28Z" fill="#C8301C"/>
+    <path d="M4 46Q18 49.500 34 45.500Q31 52.500 20 52.500 8 52.500 4 46Z" fill="#1B2226"/>
+    <path d="M13 57.500H26" stroke="#C8301C" stroke-width="2.200" stroke-linecap="round" opacity=".55"/>
   </g>
 </svg>

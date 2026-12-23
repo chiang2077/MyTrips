@@ -1091,6 +1091,30 @@
   /* 底色跟著旅程走：稻田的金 → 海灣的青 → 老城的暖紅 */
   var DAY_BG = ['#F7EDD0', '#F3EED6', '#E7EFE4', '#DDECE8', '#DFEAEC', '#F3EADB', '#F6E6D8', '#F7E0D5', '#F3E8E1'];
 
+  /* 每日封面的水墨長卷（試作，前三天）：網址加 ?scroll=1 才會出現。
+     三天是同一張畫，換到隔壁那天時畫面橫移過去；跳著看就直接淡入。 */
+  var SCROLL_DAYS = /[?&]scroll=1/.test(location.search) ? 3 : 0;
+  var scrollAt = 0;
+
+  function turnDay(day, change) {
+    if (!state.expandAllDays && state.activeDay <= SCROLL_DAYS && day <= SCROLL_DAYS) change(); else LIVE.wash(change);
+  }
+
+  function coverHtml(d) {
+    if (d.day > SCROLL_DAYS) return '<div class="day-spread"><img src="' + d.photo.src + '" alt="' + escapeHtml(d.photo.alt) + '" loading="lazy">';
+    var from = !state.expandAllDays && Math.abs(scrollAt - d.day) === 1 ? scrollAt : d.day;
+    return '<div class="day-spread is-scroll' + (from === d.day && scrollAt !== d.day ? ' is-fade' : '') + '">' +
+      '<img class="scroll-strip" src="art/scroll-1.webp?v=20261223j" alt="" style="--d:' + from + '" data-day-at="' + d.day + '">';
+  }
+
+  function panScroll() {
+    document.querySelectorAll('.scroll-strip').forEach(function (el) {
+      el.getBoundingClientRect();
+      el.style.setProperty('--d', el.getAttribute('data-day-at'));
+    });
+    scrollAt = state.expandAllDays ? 0 : state.activeDay;
+  }
+
   function renderItinerary() {
     document.getElementById('itinerary').style.setProperty('--day-bg', state.expandAllDays ? DAY_BG[0] : DAY_BG[state.activeDay - 1]);
     document.getElementById('itinerary-panels').classList.toggle('is-all', state.expandAllDays);
@@ -1163,15 +1187,14 @@
       var dayPad = d.day < 10 ? '0' + d.day : String(d.day);
       return (
         '<article class="day-card" role="tabpanel" aria-labelledby="tab-day-' + d.day + '" style="--day-bg:' + DAY_BG[d.day - 1] + '">' +
-          '<div class="day-spread">' +
-            '<img src="' + d.photo.src + '" alt="' + escapeHtml(d.photo.alt) + '" loading="lazy">' +
+          coverHtml(d) +
             '<span class="day-stamp">' + ART.icon(d.art) + '</span>' +
             '<div class="day-spread-overlay">' +
               '<div class="day-spread-kicker">' +
                 '<span class="day-big-num">DAY ' + dayPad + '</span>' +
                 '<span class="day-date-pill tabular">' + m.md + '（' + m.weekday + '）</span>' +
               '</div>' +
-              '<h3 class="day-title">' + escapeHtml(d.title) + '</h3>' +
+              '<h3 class="day-title">' + escapeHtml(d.title.replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2')) + '</h3>' +
             '</div>' +
           '</div>' +
           buildDecisionBanners(d.day) +
@@ -1184,12 +1207,13 @@
     }).join('');
 
     phrase(box);
+    panScroll();
     updateTabsScrollButtons();
     LIVE.scan();
     renderToday(list);
   }
 
-  /* ---------- 旅途中：首屏換成今天的下一站 ----------
+  /* ---------- 旅途中：首頁換成今天的下一站 ----------
      一律用越南時間，手機還沒換時區也不會錯。
      出發前想先看效果，網址加 ?now=2027-05-24T13:20（越南時間）。 */
   var fakeNow = location.search.match(/[?&]now=(\d{4})-(\d\d)-(\d\d)T(\d\d):?(\d\d)/);
@@ -1268,6 +1292,10 @@
     phrase(box);
     var photo = document.querySelector('.hero-media');
     var p = list[now.day - 1].photo;
+    if (!photo) {
+      document.querySelector('.hero').insertAdjacentHTML('afterbegin', '<img class="hero-media" alt=""><div class="hero-scrim" aria-hidden="true"></div>');
+      photo = document.querySelector('.hero-media');
+    }
     if (photo.getAttribute('src') !== p.src) { photo.src = p.src; photo.alt = p.alt; }
   }
 
@@ -1831,8 +1859,9 @@
 
       var dayTab = e.target.closest('.day-tab');
       if (dayTab) {
-        LIVE.wash(function () {
-          state.activeDay = parseInt(dayTab.getAttribute('data-day'), 10);
+        var toDay = parseInt(dayTab.getAttribute('data-day'), 10);
+        turnDay(toDay, function () {
+          state.activeDay = toDay;
           state.expandAllDays = false;
           document.getElementById('toggle-all-days').textContent = '展開完整九日';
           renderItinerary();
@@ -1844,7 +1873,8 @@
 
       var jump = e.target.closest('[data-jump-day]');
       if (jump) {
-        LIVE.wash(function () { jumpToDay(parseInt(jump.getAttribute('data-jump-day'), 10), LIVE.canWash ? 'instant' : ''); });
+        var goDay = parseInt(jump.getAttribute('data-jump-day'), 10);
+        turnDay(goDay, function () { jumpToDay(goDay, LIVE.canWash ? 'instant' : ''); });
         return;
       }
 
@@ -2111,7 +2141,6 @@
   }
 
   function renderStaticArt() {
-    document.querySelectorAll('[data-band]').forEach(function (el) { el.innerHTML = ART.band(el.getAttribute('data-band')); });
     document.querySelectorAll('[data-icon]').forEach(function (el) { el.innerHTML = ART.icon(el.getAttribute('data-icon')); });
   }
 

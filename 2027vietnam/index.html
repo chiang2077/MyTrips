@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <title>北越九日漫旅｜金黃稻浪、翡翠山海與千年河內</title>
-  <meta name="theme-color" content="#122E2A">
+  <title>北越九日</title>
+  <meta name="theme-color" content="#FAF5E9">
   <meta name="color-scheme" content="light">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="北越九日">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261223j">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=20261223j">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png?v=20261223j">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261223i">
+  <link rel="stylesheet" href="styles.css?v=20261223j">
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 </head>
 <body>
@@ -25,7 +25,7 @@
   <header class="site-header" id="site-header">
     <div class="nav-inner">
       <a href="#top" class="brand-mark" aria-label="北越九日首頁">
-        <img src="assets/icon-180.png" alt="" class="brand-icon" width="28" height="28" aria-hidden="true">
+        <img src="assets/icon-180.png?v=20261223j" alt="" class="brand-icon" width="28" height="28" aria-hidden="true">
         <span>北越九日</span>
       </a>
       <nav class="nav-links" aria-label="主導覽">
@@ -36,10 +36,10 @@
       </nav>
       <button type="button" class="nav-print no-print" id="btn-install" aria-label="將行程加到手機主畫面">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <rect x="6" y="2" width="12" height="20" rx="2.5"/>
-          <path d="M12 8v6"/>
-          <path d="M9 11h6"/>
-          <circle cx="12" cy="18" r="0.8" fill="currentColor" stroke="none"/>
+          <rect x="5" y="1.800" width="14" height="20.400" rx="2.800"/>
+          <path d="M12 5.500q2.700 3.400 2 7.700h-4q-.6-4.300 2-7.700z" fill="#C8371F" stroke="none"/>
+          <path d="M7.800 15q4.200 1.900 8.400 0" stroke-linecap="round"/>
+          <path d="M10.200 18.600h3.600" stroke-linecap="round" opacity=".55"/>
         </svg>
         <span>加到主畫面</span>
       </button>
@@ -47,20 +47,19 @@
   </header>
 
   <main id="top">
-    <!-- 滿版首屏主視覺 -->
+    <!-- 首頁：滿版水墨。旅途中（5/22–5/30）由 app.js 換成當天資訊與當天照片 -->
     <section class="hero" aria-label="主視覺">
-      <img
-        src="img/hero-halong.webp"
-        alt="晨曦薄霧灑落於下龍灣層疊喀斯特石灰岩島群，平靜海面上點綴幾艘傳統木船"
-        width="2560"
-        height="1733"
-        fetchpriority="high"
-        class="hero-media"
-      >
-      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="vista hero-vista">
+        <div class="vista-sheet" id="hero-sheet">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset="art/hero-tall.webp?v=20261223j" width="900" height="1944">
+            <img src="art/hero-wide.webp?v=20261223j" alt="水墨：下龍灣巨岩臨水，遠處一葉紅帆" width="2000" height="1250" decoding="async" fetchpriority="high" id="hero-art">
+          </picture>
+        </div>
+      </div>
       <div class="hero-content">
-        <h1 class="hero-title">金黃稻浪、翡翠山海與千年河內</h1>
-        <p class="hero-date tabular">2027.05.22 週六 – 05.30 週日</p>
+        <h1 class="hero-title">北越九日</h1>
+        <p class="hero-date tabular"><span>2027</span><span>05.22 週六</span><span>05.30 週日</span></p>
         <div class="hero-actions">
           <a href="#itinerary" class="btn-primary">
             <span>瀏覽九日行程</span>
@@ -69,19 +68,8 @@
               <path d="m13 6 6 6-6 6"/>
             </svg>
           </a>
-          <a href="#overview" class="btn-hero-ghost">四站路線總覽</a>
+          <a href="#overview" class="hero-link">四站路線總覽</a>
         </div>
-      </div>
-      <div class="art-band hero-band" data-band="karst" aria-hidden="true"></div>
-    </section>
-
-    <!-- 旅程摘要 -->
-    <section class="meta-ribbon" aria-label="行程關鍵摘要">
-      <div class="container meta-ribbon-grid">
-        <div class="meta-item"><span class="meta-art" data-icon="rice"></span><span class="meta-val tabular">9 天 8 夜慢旅</span></div>
-        <div class="meta-item"><span class="meta-art" data-icon="sampan"></span><span class="meta-val tabular">寧平・下龍灣・河內</span></div>
-        <div class="meta-item"><span class="meta-art" data-icon="junk"></span><span class="meta-val tabular">海灣兩晚・一日船兩趟</span></div>
-        <div class="meta-item"><span class="meta-art" data-icon="palace"></span><span class="meta-val tabular">百年五星<wbr>飯店收尾</span></div>
       </div>
     </section>
 
@@ -97,17 +85,22 @@
         <div class="map-stage reveal" aria-label="北越慢旅互動路線圖">
           <div class="map-sheet">
             <img
-              src="assets/route-map-illustration.jpg"
-              alt="北越法越水彩與細墨線手繪地圖，呈現西北山巒等高線、紅河三角洲、中南部暖金寧平稻谷與右側翡翠色下龍灣群島"
-              width="1376"
-              height="768"
+              src="art/route-map.webp?v=20261223j"
+              alt="水墨北越輿圖：紅河由西北流經河內入海，寧平石林與稻田在南，下龍灣群島在東"
+              width="1600"
+              height="900"
               loading="lazy"
             >
-            <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <path class="route-path-line" data-leg="ninhbinh" d="M46 17 Q34 50 44 79"/>
-              <path class="route-path-line" data-leg="halong" d="M44 79 Q76 72 81 41"/>
-              <path class="route-path-line" data-leg="hanoi-old" d="M81 41 Q64 34 45 37"/>
-              <path class="route-path-line" data-leg="metropole" d="M45 37 L48 52 Q53 34 46 17"/>
+            <svg class="map-svg" viewBox="0 0 160 90" aria-hidden="true">
+              <mask id="route-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="90">
+                <path class="route-reveal" pathLength="1" d="M73.6 15.3Q46 46 70.4 71.1Q121.600 64.800 129.600 36.900Q102 27 72 33.300L76.800 46.800Q92 31 73.600 15.300"/>
+              </mask>
+              <g mask="url(#route-mask)">
+                <path class="route-path-line" data-leg="ninhbinh" d="M73.6 15.3Q46 46 70.4 71.1"/>
+                <path class="route-path-line" data-leg="halong" d="M70.4 71.1Q121.600 64.800 129.600 36.900"/>
+                <path class="route-path-line" data-leg="hanoi-old" d="M129.600 36.900Q102 27 72 33.300"/>
+                <path class="route-path-line" data-leg="metropole" d="M72 33.300L76.800 46.800Q92 31 73.600 15.300"/>
+              </g>
             </svg>
             <span class="map-pin map-pin-static" style="left:46%; top:17%;" aria-label="起點與終點：0. 河內機場">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -123,11 +116,22 @@
       </div>
     </section>
 
-    <!-- 滿版：水墨畫隨捲動暈成實景 -->
-    <figure class="peak peak-rice" data-paint="tam-coc">
-      <img class="peak-photo" src="img/tam-coc.webp" alt="從高處俯瞰寧平三谷蜿蜒河道與稻田" loading="lazy" decoding="async">
-      <figcaption class="peak-word">稻浪</figcaption>
-      <div class="art-band peak-band" data-band="rice" aria-hidden="true"></div>
+    <!-- 滿版：稻浪由墨染金，紅日落到山後 -->
+    <figure class="peak peak-rice">
+      <div class="peak-stage vista">
+        <div class="vista-sheet">
+          <picture class="peak-ink">
+            <source media="(max-aspect-ratio: 4/5)" srcset="art/rice-tall.webp?v=20261223j" width="900" height="1944">
+            <img src="art/rice-wide.webp?v=20261223j" alt="" width="2000" height="1250" loading="lazy" decoding="async">
+          </picture>
+          <picture class="peak-color">
+            <source media="(max-aspect-ratio: 4/5)" srcset="art/rice-tall.webp?v=20261223j" width="900" height="1944">
+            <img src="art/rice-wide.webp?v=20261223j" alt="水墨：寧平石山間的金黃稻田，小舢舨順河而行" width="2000" height="1250" loading="lazy" decoding="async">
+          </picture>
+          <div class="peak-sky"><img class="peak-sun" src="art/sun.webp?v=20261223j" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+          <p class="peak-word">稻浪</p>
+        </div>
+      </div>
     </figure>
 
     <!-- 2. 逐日行程（吸頂天數列＋雜誌跨頁＋決策導引卡＋Z 字圖文） -->
@@ -154,13 +158,16 @@
       </div>
     </section>
 
-    <!-- 滿版：水墨畫隨捲動暈成實景 -->
-    <figure class="peak peak-bay" data-paint="cruise-ship">
-      <img class="peak-photo" src="img/cruise-ship.webp" alt="下龍灣平靜海面上的三桅帆船剪影" loading="lazy" decoding="async">
-      <figcaption class="peak-word">海灣</figcaption>
+    <!-- 滿版：海灣由畫變實景，全頁只有這一次 -->
+    <figure class="peak peak-bay">
+      <div class="peak-stage">
+        <img class="peak-paint" src="art/paint-cruise-ship.webp?v=20261223j" alt="" loading="lazy" decoding="async">
+        <img class="peak-photo" src="img/cruise-ship.webp" alt="下龍灣平靜海面上的三桅帆船剪影" loading="lazy" decoding="async">
+        <p class="peak-word">海灣</p>
+      </div>
     </figure>
 
-    <!-- 3. 河內：一屏翻完的站點冊。左邊看一站、右邊是總目錄；手機左右滑 -->
+    <!-- 3. 河內：一頁翻完的站點冊。左邊看一站、右邊是總目錄；手機左右滑 -->
     <section class="section" id="hanoi">
       <div class="container">
         <div class="section-head reveal">
@@ -194,11 +201,22 @@
       </div>
     </section>
 
-    <!-- 滿版：水墨畫隨捲動暈成實景 -->
-    <figure class="peak peak-night" data-paint="west-lake-hanoi">
-      <img class="peak-photo" src="img/west-lake-hanoi.webp" alt="河內西湖的暮色與湖畔寺塔剪影" loading="lazy" decoding="async">
-      <figcaption class="peak-word">夜色</figcaption>
-      <div class="art-band peak-band" data-band="hanoi" aria-hidden="true"></div>
+    <!-- 滿版：還劍湖入夜，燈一盞一盞亮 -->
+    <figure class="peak peak-night">
+      <div class="peak-stage vista">
+        <div class="vista-sheet">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset="art/lake-tall.webp?v=20261223j" width="900" height="1944">
+            <img src="art/lake-wide.webp?v=20261223j" alt="水墨：入夜的還劍湖，朱紅棲旭橋與湖心龜塔" width="2000" height="1250" loading="lazy" decoding="async">
+          </picture>
+          <div class="peak-dusk"></div>
+          <picture class="peak-lights">
+            <source media="(max-aspect-ratio: 4/5)" srcset="art/lake-lights-tall.webp?v=20261223j" width="900" height="1944">
+            <img src="art/lake-lights-wide.webp?v=20261223j" alt="" width="2000" height="1250" loading="lazy" decoding="async">
+          </picture>
+          <p class="peak-word">夜色</p>
+        </div>
+      </div>
     </figure>
 
     <!-- 4. 透明預算、即時切換方案、匯率與行前清單 -->
@@ -311,7 +329,6 @@
   </main>
 
   <footer class="site-footer">
-    <div class="art-band footer-band" data-band="night" aria-hidden="true"></div>
     <div class="container">
       <div class="footer-inner">
         <span>北越九日漫旅｜寧平・下龍灣・河內</span>
@@ -325,11 +342,10 @@
           </svg>
         </summary>
         <div class="footer-credits-body">
-          <p>照片已縮圖、壓縮，並依版面裁切顯示；首屏與滿版段落的照片另由程式改繪成水墨版。<br>「相同方式分享」（BY-SA、BY-NC-SA）的照片，本站改作後的版本沿用原圖授權。</p>
+          <p>照片已縮圖、壓縮，並依版面裁切顯示；海灣段落的照片另由程式改繪成水墨版。<br>「相同方式分享」（BY-SA、BY-NC-SA）的照片，本站改作後的版本沿用原圖授權。</p>
           <ul>
             <li><a href="https://commons.wikimedia.org/wiki/File:H%E1%BA%A1_Long_Bay,_Vietnam_(Unsplash_-HtfdIHSbsE).jpg">Hạ Long Bay, Vietnam (Unsplash -HtfdIHSbsE).jpg</a>，Warren Wong wflwong，<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Bich_Dong_Pagoda,_Ninh_Binh,_Vietnam,_20240203_1126_5619.jpg">Bich Dong Pagoda, Ninh Binh, Vietnam, 20240203 1126 5619.jpg</a>，Jakub Hałun，<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Tam_Coc_from_Summit_-_August_2023.jpg">Tam Coc from Summit - August 2023.jpg</a>，Anass Sedrati，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Halong_Bay_junk.jpg">Halong Bay junk.jpg</a>，aschaf，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:St._Joseph%27s_Cathedral_-_50129345872.jpg">St. Joseph&#x27;s Cathedral - 50129345872.jpg</a>，John Ragai，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Main_gate_of_the_Temple_of_Literature,_Hanoi,_Vietnam,_20240123_0929_3068.jpg">Main gate of the Temple of Literature, Hanoi, Vietnam, 20240123 0929 3068.jpg</a>，Jakub Hałun，<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
@@ -362,9 +378,15 @@
         </div>
       </details>
 
-      <div class="footer-agency">
-        <img src="assets/agency-seal.webp?v=20261223i" alt="長肜旅行社" class="agency-seal" id="agency-seal" width="640" height="640" loading="lazy">
+    </div>
+    <div class="footer-sea vista">
+      <div class="vista-sheet">
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="art/night-tall.webp?v=20261223j" width="900" height="1944">
+          <img src="art/night-wide.webp?v=20261223j" alt="" width="2000" height="1250" loading="lazy" decoding="async">
+        </picture>
       </div>
+      <img src="assets/agency-seal.webp?v=20261223j" alt="長肜旅行社" class="agency-seal" id="agency-seal" width="640" height="640" loading="lazy">
     </div>
   </footer>
 
@@ -562,7 +584,7 @@
         </button>
       </div>
       <div class="install-preview">
-        <img src="assets/icon-180.png" alt="北越九日水墨主畫面圖示" width="76" height="76">
+        <img src="assets/icon-180.png?v=20261223j" alt="北越九日水墨主畫面圖示" width="76" height="76">
         <div>
           <strong>北越九日</strong>
           <p>從手機桌面一鍵全螢幕開啟。</p>
@@ -630,9 +652,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=20261223i"></script>
-  <script src="art.js?v=20261223i"></script>
-  <script src="living.js?v=20261223i"></script>
-  <script src="app.js?v=20261223i"></script>
+  <script src="data.js?v=20261223j"></script>
+  <script src="art.js?v=20261223j"></script>
+  <script src="living.js?v=20261223j"></script>
+  <script src="app.js?v=20261223j"></script>
 </body>
 </html>
