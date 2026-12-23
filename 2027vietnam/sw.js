@@ -1,7 +1,7 @@
 // 北越九日漫旅：離線瀏覽
 // 改版後跑一次 python tools/build_sw.py 2027vietnam；忘了跑，連網的手機仍會更新文字內容，只有換掉同檔名的圖片才一定要跑。
 const PREFIX = 'mytrips-2027vietnam-';
-const CACHE = PREFIX + '4992075efc90';
+const CACHE = PREFIX + '3442bf24a5b8';
 // 照片另外存，只改文字時不必整批重新下載
 const PHOTO_CACHE = PREFIX + 'photo-7740f29923bd';
 // 字體與圖表程式來自別的網站，抓過一次就留著

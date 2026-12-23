@@ -1,5 +1,5 @@
 /* 北越九日漫旅｜活的水墨
-   1. 首屏：即時水墨（WebGL）。墨從右上淌下染成巨岩；流霧、水光、遠近分層；手指或滑鼠劃過留下淡墨。
+   1. 首頁：即時水墨（WebGL）。墨從右上淌下染成巨岩；流霧、水光、遠近分層；手指或滑鼠劃過留下淡墨。
    2. 照片現身與換日：墨漬暈開。
    3. 滿版段落：稻浪由墨染金、海灣由畫變實景、夜色逐盞亮燈，都跟著捲動走。
    4. 頁尾：滑到時蓋上「長肜旅行社」印章。
@@ -12,7 +12,7 @@ window.VN_LIVING = (function () {
   var thrifty = navigator.connection && navigator.connection.saveData;
   var hasIO = typeof IntersectionObserver !== 'undefined';
 
-  /* ---------- 首屏 ---------- */
+  /* ---------- 首頁 ---------- */
   var VERT = 'attribute vec2 a;varying vec2 p;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
 
   /* 筆跡：上一格的墨慢慢化開、變淡，再加上這一格的新筆 */
@@ -30,7 +30,7 @@ window.VN_LIVING = (function () {
     'v=max(v,uInk*smoothstep(uR,uR*.25,d));gl_FragColor=vec4(clamp(v,0.,1.),0.,0.,1.);}'
   ].join('\n');
 
-  /* 首屏：墨從右上角淌下來，把白紙染成巨岩；山腳有霧在走、水面會動；手指劃過的地方留下一抹淡墨，慢慢化掉 */
+  /* 首頁：墨從右上角淌下來，把白紙染成巨岩；山腳有霧在走、水面會動；手指劃過的地方留下一抹淡墨，慢慢化掉 */
   var SCENE = [
     'precision highp float;varying vec2 p;',
     'uniform sampler2D uPaint,uDepth,uTrail;uniform vec2 uView;uniform float uAsp,uT,uGrow;',
@@ -290,7 +290,7 @@ window.VN_LIVING = (function () {
     });
   }
 
-  /* ---------- 滿版段落：先填滿整屏、停一下，再隨捲動變化；往回捲會變回去 ---------- */
+  /* ---------- 滿版段落：先填滿整個螢幕、停一下，再隨捲動變化；往回捲會變回去 ---------- */
   function peaks() {
     var list = Array.prototype.slice.call(document.querySelectorAll('.peak'));
     if (calm || thrifty || !hasIO || !window.CSS || !(CSS.supports('mask-size', '10%') || CSS.supports('-webkit-mask-size', '10%'))) return;
@@ -367,7 +367,7 @@ window.VN_LIVING = (function () {
     }, { threshold: .6 }).observe(seal);
   }
 
-  /* 旅途中首屏是當天資訊，不跑即時水墨，省電也省流量 */
+  /* 旅途中首頁是當天資訊，不跑即時水墨，省電也省流量 */
   function start(onTrip) {
     stamp();
     peaks();

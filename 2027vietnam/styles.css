@@ -3681,7 +3681,7 @@ p, li {
   clip-path: inset(0 -100vmax);
 }
 
-/* ---------- 整屏大畫 ----------
+/* ---------- 滿版大畫 ----------
    vista 是視窗，vista-sheet 是整張畫；畫一律蓋滿視窗，畫上的東西用畫的百分比定位，裁切時才會跟著走。 */
 .vista {
   position: relative;
@@ -3714,7 +3714,7 @@ p, li {
   }
 }
 
-/* ---------- 首屏 ---------- */
+/* ---------- 首頁 ---------- */
 .hero-vista {
   position: absolute;
   inset: 0;
@@ -3822,7 +3822,7 @@ body:not(.is-on-trip) .hero-actions {
   }
 }
 
-/* 首屏是淺色的紙，頁首改用墨字；選單與安裝鈕會壓到黑岩，墊一塊紙 */
+/* 首頁是淺色的紙，頁首改用墨字；選單與安裝鈕會壓到黑岩，墊一塊紙 */
 @media (max-width: 1239px) {
   body:not(.is-on-trip) .site-header:not(.is-scrolled) .nav-links {
     padding-inline: 16px;
@@ -3870,7 +3870,7 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
 }
 
 /* ---------- 滿版段落 ----------
-   預設是完成後的樣子（減少動態、省流量、列印都用這個）；living.js 加上 is-live 後才拉長，填滿整屏再隨捲動變化。 */
+   預設是完成後的樣子（減少動態、省流量、列印都用這個）；living.js 加上 is-live 後才拉長，填滿整個螢幕再隨捲動變化。 */
 .peak {
   --p: 1;
   position: relative;
@@ -4115,7 +4115,7 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
   }
 }
 
-/* ---------- 旅途中首屏 ---------- */
+/* ---------- 旅途中首頁 ---------- */
 .is-on-trip .hero {
   min-height: 100svh;
 }
