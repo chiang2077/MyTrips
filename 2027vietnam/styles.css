@@ -4054,6 +4054,16 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
   margin-left: -68px;
 }
 
+/* 平板與電腦：落款在右下方，下面留給浮動按鈕 */
+@media (min-width: 720px) {
+  .footer-sea .agency-seal {
+    left: auto;
+    right: max(24px, 50% - 620px);
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    margin-left: 0;
+  }
+}
+
 /* ---------- 每日封面長卷（試作） ----------
    一天佔畫高的 2.8 倍寬；--d 是現在停在第幾天。 */
 .day-spread.is-scroll {
