@@ -6,61 +6,42 @@
 <meta name="robots" content="noindex, nofollow">
 <title>大腸王出沒地圖｜台北街頭塗鴉檔案 2019–2026</title>
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <filter id="spray" x="-10%" y="-10%" width="120%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feGaussianBlur in="d" stdDeviation="0.4"/>
-    </filter>
-    <filter id="rough"><feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
-  </defs>
-</svg>
-
 <header class="hero">
-  <div class="splats" aria-hidden="true">
-    <svg class="splat s1" viewBox="0 0 200 200"><use href="#blob"/></svg>
-    <svg class="splat s2" viewBox="0 0 200 200"><use href="#blob"/></svg>
-    <svg class="splat s3" viewBox="0 0 200 200"><use href="#blob"/></svg>
-  </div>
-  <svg width="0" height="0" aria-hidden="true"><defs><path id="blob" d="M101 22c14 0 16 18 29 21 12 3 25-12 35-2 9 10-6 22-2 34 4 13 25 14 25 28 0 15-22 13-28 26-5 12 9 29-2 38-12 9-24-8-38-6-13 2-20 22-35 19-14-3-10-24-21-32-11-9-32-3-36-17-3-13 15-20 17-33 2-12-14-25-6-35 9-10 24 1 36-5 11-6 12-36 26-36zM176 28a8 8 0 1 1-1 0zM22 160a6 6 0 1 1-1 0zM184 170a5 5 0 1 1-1 0zM12 40a4 4 0 1 1-1 0z"/></defs></svg>
-
-  <p class="kicker">TAIPEI STREET FILE · 台北街頭塗鴉檔案</p>
-  <h1 class="title"><span class="t-main" data-text="大腸王">大腸王</span><span class="t-sub">出沒地圖</span></h1>
-  <div class="drips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <p class="lede">圓臉、西瓜皮瀏海、張口傻笑。這隻在台北牆上反覆出現的角色，被我從 2019 年追拍到 2026 年。每一個顏料點，都是一次撞見。</p>
+  <i class="burst b1" aria-hidden="true"></i><i class="burst b2" aria-hidden="true"></i>
+  <img class="hero-face" src="art/face.webp" alt="" width="760" height="699">
+  <h1 class="title"><img class="t-main" src="art/title.webp" alt="大腸王" width="1500" height="598"><img class="t-sub" src="art/t-sub.webp" alt="出沒地圖" width="900" height="323"></h1>
+  <p class="lede">圓臉、西瓜皮瀏海、張口傻笑。這隻在台北牆上反覆出現的角色，被我從 2019 年追拍到 2026 年。地圖上每一張臉，都是一次撞見。</p>
   <ul class="stats">
     <li class="tape y"><b id="st-photos">59</b><span>張照片</span></li>
     <li class="tape p"><b id="st-spots">29</b><span>個地點</span></li>
     <li class="tape c"><b id="st-years">8</b><span>個年份</span></li>
   </ul>
-  <a class="scroll-cue" href="#map-sec">看地圖 ↓</a>
+  <a class="scroll-cue" href="#map-sec">看地圖</a>
 </header>
 
 <main>
   <section id="map-sec" class="map-sec">
     <div class="sec-head">
-      <h2><span class="stencil">MAP</span> 出沒點</h2>
-      <p>點顏料看當地照片。數字是在那裡拍到的張數，顏料越大拍得越多。</p>
+      <h2><img src="art/h-map.webp" alt="出沒點" width="640" height="299"></h2>
+      <p>臉越大，拍得越多。</p>
       <div class="years" id="years" role="group" aria-label="依年份篩選"></div>
     </div>
-    <div id="map" aria-label="大腸王出沒地圖"></div>
+    <div class="map-wall"><div id="map" aria-label="大腸王出沒地圖"></div></div>
   </section>
 
   <section class="wall-sec">
     <div class="sec-head">
-      <h2><span class="stencil">WALL</span> 牆面檔案</h2>
-      <p>依拍攝時間排序。點照片放大，按「地圖」跳到拍攝地點。</p>
+      <h2><img src="art/h-wall.webp" alt="牆面檔案" width="840" height="301"></h2>
     </div>
     <div class="wall" id="wall"></div>
   </section>
 
   <section class="lost-sec" id="lost-sec">
     <div class="sec-head">
-      <h2><span class="stencil">???</span> 下落不明</h2>
+      <h2><img src="art/h-lost.webp" alt="下落不明" width="840" height="301"></h2>
       <p>這幾張照片沒有留下拍攝位置，只能先貼在這裡。</p>
     </div>
     <div class="wall lost" id="lost"></div>
@@ -83,6 +64,6 @@
 
 <script src="vendor/leaflet.js"></script>
 <script src="data.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
