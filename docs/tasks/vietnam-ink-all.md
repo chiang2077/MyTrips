@@ -1,6 +1,6 @@
 # 河內 27 站全部改水墨、縮圖與大圖一店一對
 
-- status：🟡 PR 已開，待使用者下令合併
+- status：🟡 已合併進 main 上線（PR #101）；待真實手機實看
 - assignee：Claude（公司機自行動手）
 - lead：Claude
 - branch：feat/2027vietnam-ink-all
