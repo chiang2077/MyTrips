@@ -1,4 +1,5 @@
 (function(){
+  const PIN_RATIO = 0.91;
   const D = window.DZW;
   const byId = Object.fromEntries(D.photos.map(p => [p.i, p]));
   const sorted = [...D.photos].sort((a,b) => a.t.localeCompare(b.t));
@@ -14,7 +15,7 @@
   document.getElementById('st-years').textContent = years.length;
 
   // ---------- map ----------
-  const map = L.map('map', { scrollWheelZoom: false, zoomControl: true }).setView([25.043, 121.535], 14);
+  const map = L.map('map', { scrollWheelZoom: false, zoomControl: true, zoomSnap: .5 }).setView([25.043, 121.535], 14);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者'
@@ -22,12 +23,12 @@
   map.on('focus', () => map.scrollWheelZoom.enable());
   map.on('blur', () => map.scrollWheelZoom.disable());
 
-  const blob = '<svg viewBox="0 0 200 200"><path d="M101 22c14 0 16 18 29 21 12 3 25-12 35-2 9 10-6 22-2 34 4 13 25 14 25 28 0 15-22 13-28 26-5 12 9 29-2 38-12 9-24-8-38-6-13 2-20 22-35 19-14-3-10-24-21-32-11-9-32-3-36-17-3-13 15-20 17-33 2-12-14-25-6-35 9-10 24 1 36-5 11-6 12-36 26-36z"/></svg>';
+  // 標示用大腸王的正臉（描自 dzw-58），略歪，像隨手噴的
   const markers = D.spots.map((s, k) => {
-    const n = s.p.length, size = 34 + Math.min(n, 6) * 7;
-    const icon = L.divIcon({ className: '', iconSize: [size, size],
-      html: `<div class="spot" style="width:${size}px;height:${size}px;transform:rotate(${(k*47)%60-30}deg)">${blob}<span style="transform:rotate(${-((k*47)%60-30)}deg)">${n}</span></div>` });
-    const m = L.marker([s.lat, s.lon], { icon, title: `${spotName(s)}，${n} 張`, keyboard: true });
+    const n = s.p.length, w = 46 + Math.min(n - 1, 5) * 8, h = Math.round(w * PIN_RATIO);
+    const icon = L.divIcon({ className: '', iconSize: [w, h], popupAnchor: [0, -h * .42],
+      html: `<div class="pin"><img src="art/pin.webp" alt="" style="--tilt:${(k*47)%25-12}deg">${n > 1 ? `<b>${n}</b>` : ''}</div>` });
+    const m = L.marker([s.lat, s.lon], { icon, title: `${spotName(s)}，${n} 張`, keyboard: true, zIndexOffset: -n * 100 });
     m.bindPopup(() => popupHtml(s), { maxWidth: 340 });
     m.spot = s;
     return m;
