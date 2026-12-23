@@ -68,6 +68,7 @@ a{color:inherit}
 .pop .strip img{height:96px;display:block;border:2px solid var(--chalk)}
 .pop .strip small{display:block;font-size:11px;color:var(--dim);text-align:center}
 .leaflet-container a.leaflet-popup-close-button{color:var(--chalk)}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.85) saturate(.5)}
 .leaflet-control-attribution{background:rgba(0,0,0,.6)!important;color:#bbb!important}
 .leaflet-control-attribution a{color:#ddd!important}
 
