@@ -1,9 +1,9 @@
 // 北越九日漫旅：離線瀏覽
 // 改版後跑一次 python tools/build_sw.py 2027vietnam；忘了跑，連網的手機仍會更新文字內容，只有換掉同檔名的圖片才一定要跑。
 const PREFIX = 'mytrips-2027vietnam-';
-const CACHE = PREFIX + '6703486ee2cc';
+const CACHE = PREFIX + '64669397983c';
 // 照片另外存，只改文字時不必整批重新下載
-const PHOTO_CACHE = PREFIX + 'photo-0009136ccb82';
+const PHOTO_CACHE = PREFIX + 'photo-76bf7878cb45';
 // 字體與圖表程式來自別的網站，抓過一次就留著
 const CDN_CACHE = PREFIX + 'cdn';
 const CDN = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)\//;
@@ -45,12 +45,6 @@ const FILES = [
   'art/icon-vase.webp',
   'art/ink-blot.webp',
   'art/paint-cruise-ship.webp',
-  'art/paint-egg-coffee.webp',
-  'art/paint-hanoi-heritage.webp',
-  'art/paint-hoan-kiem.webp',
-  'art/paint-old-quarter-night.webp',
-  'art/paint-old-quarter.webp',
-  'art/paint-st-joseph-hanoi.webp',
   'art/paint-tam-coc.webp',
   'art/paint-west-lake-hanoi.webp',
   'art/scene-chezcao.webp',
@@ -60,6 +54,27 @@ const FILES = [
   'art/scene-peaceful.webp',
   'art/scene-vinpearl.webp',
   'art/scene-wyndham.webp',
+  'art/shop-annes.webp',
+  'art/shop-bat-trang.webp',
+  'art/shop-blackbird.webp',
+  'art/shop-craft-link.webp',
+  'art/shop-dac-kim.webp',
+  'art/shop-dong-thinh.webp',
+  'art/shop-hanoia-house.webp',
+  'art/shop-hanoia-pc.webp',
+  'art/shop-hien-van.webp',
+  'art/shop-kilomet109.webp',
+  'art/shop-loading-t.webp',
+  'art/shop-luk-lak.webp',
+  'art/shop-oriberry.webp',
+  'art/shop-pho-10.webp',
+  'art/shop-silky.webp',
+  'art/shop-star-kitchen.webp',
+  'art/shop-tanmy.webp',
+  'art/shop-thanh-van.webp',
+  'art/shop-trung-nguyen.webp',
+  'art/shop-vehanoi-spa.webp',
+  'art/shop-xoi-yen.webp',
   'assets/agency-seal.webp',
   'assets/favicon.svg',
   'assets/icon-180.png',
@@ -86,6 +101,7 @@ const PHOTOS = [
   'img/hoa-lo.webp',
   'img/hoan-kiem.webp',
   'img/lan-ha-bay.webp',
+  'img/marou.webp',
   'img/noi-bai-airport.webp',
   'img/old-quarter-night.webp',
   'img/old-quarter.webp',
@@ -101,6 +117,7 @@ const PHOTOS = [
   'img/thien-canh-son.webp',
   'img/titop.webp',
   'img/trang-an-boat.webp',
+  'img/trang-tien.webp',
   'img/west-lake-hanoi.webp',
   'img/women-museum.webp',
 ];

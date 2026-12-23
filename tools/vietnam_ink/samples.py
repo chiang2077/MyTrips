@@ -1,0 +1,58 @@
+"""筆法樣張：一格一種筆法，輸出 tools/vietnam_ink/samples.webp。新增筆法時在 CELLS 補一格。"""
+from pathlib import Path
+
+from PIL import ImageFont
+
+from xieyi import *
+
+
+def _tone(g):
+    for i, k in enumerate((1.2, .8, .5, .3, .15)):
+        brush(g, f'M{10+i*17} 14V56', (9, 13, 6), INK, k, .3, .3)
+
+
+def _wet(g):
+    wet(g, ell(32, 34, 20, 17), INDIGO, .8, 3); wet(g, ell(62, 36, 20, 17), ROUGE, .7, 3)
+
+
+def _drop(g):
+    wet(g, ell(48, 35, 32, 21), JADE, .6, 2); drop(g, 40, 32, 9, INK, 1.0); drop(g, 62, 40, 6, INDIGO, .9)
+
+
+def _lift(g):
+    d = box(12, 12, 72, 46); wet(g, d, INDIGO, 1.1, .5)
+    lift(g, ''.join(f'M{x} 35l8-10 8 10-8 10Z' for x in range(16, 72, 16)) + 'M12 20h72M12 50h72', 1.2)
+
+
+def _hill(g):
+    q = [tuple(p) for p in smooth([(6, 56), (18, 26), (32, 14), (46, 24), (58, 18), (74, 34), (90, 56)])]
+    hill(g, q, [(6, 60), (90, 60)], 1.0, n=260)
+
+
+CELLS = [
+    ('brush 大筆飛白', lambda g: [brush(g, f'M8 {y}Q40 {y-10} 88 {y+2}', w, INK, 1, d) for y, w, d in ((20, 10, .3), (36, 13, .7), (52, 7, 1.0))]),
+    ('brush 墨分五色', _tone), ('wet 濕筆渲染', _wet), ('drop 破墨', _drop),
+    ('line 斷續輪廓', lambda g: [line(g, 'M14 50C20 8 44 60 56 26S84 20 84 48', 2.4), line(g, 'M14 60Q48 52 84 60', 1.2)]),
+    ('leaf 一筆葉', lambda g: [leaf(g, 12, 50, 56, -30, .36, JADE), leaf(g, 40, 56, 46, -8, .4, LEAF)]),
+    ('blossoms 沒骨花', lambda g: [branch(g, 'M8 56Q40 48 86 16'), blossoms(g, ((34, 44), (54, 34), (70, 24)), ROUGE, 1.2)]),
+    ('lift 蠟染留白', _lift), ('hill 皴筆山石', _hill), ('mist 淡墨托底', lambda g: [mist(g, 48, 36, 34, 18, k=.4), brush(g, 'M30 40q18-14 38-2', 8, INK, 1)]),
+    ('bowl 青花碗', lambda g: [bowl(g, 48, 26, 34, 30), filling(g, 48, 26, 32, OCHRE), rim(g, 48, 26, 34)]), ('lotus 荷花', lambda g: lotus(g, 48, 54, 1.5)),
+]
+
+
+def main():
+    font = next((p for p in ('C:/Windows/Fonts/msjh.ttc', '/System/Library/Fonts/PingFang.ttc') if Path(p).exists()), None)
+    sheet = Image.new('RGB', (4 * 300, 3 * 250), PAPER)
+    for i, (name, f) in enumerate(CELLS):
+        g = Ink(96, 70, 5, i + 3)
+        f(g)
+        cell = Image.fromarray((g.rgb(PAPER, .05) * 255).astype(np.uint8)).resize((288, 210), Image.LANCZOS)
+        x, y = i % 4 * 300 + 6, i // 4 * 250 + 4
+        sheet.paste(cell, (x, y))
+        if font:
+            ImageDraw.Draw(sheet).text((x + 10, y + 208), name, fill=INK, font=ImageFont.truetype(font, 19))
+    sheet.save(Path(__file__).parent / 'samples.webp', 'WEBP', quality=82, method=6)
+
+
+if __name__ == '__main__':
+    main()

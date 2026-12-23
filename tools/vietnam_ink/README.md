@@ -10,32 +10,65 @@
 |---|---|
 | `ink.py` | 繪圖引擎：顏料疊色、毛筆線、點苔、留白、燈火。**跟越南無關，任何題材都能用** |
 | `motifs.py` | 現成元件：石山、水面、椰子樹、灌木、斗笠人、舢舨、屋瓦、窗、地面、太陽 |
+| `xieyi.py` | **寫意筆法庫**：大筆飛白、濕筆渲染、破墨、留白、皴筆山石等，見下方「筆法一覽」。跟題材無關 |
 | `icons.py` | 26 個小圖（64×64 畫布） |
 | `scenes.py` | 7 張旅宿插畫（320×180 畫布）與 4 條章節長景（1440 寬） |
+| `shops.py` | 河內店家的招牌水墨（240×160 畫布），一店一張，共 23 張（2 張備用） |
+| `peaks.py` | 三段滿版水墨。構圖照實景照的位置畫，捲動時才能暈成同一張照片 |
+| `samples.py` | 產生筆法樣張 `samples.webp` |
 | `agency_logo.py` | 長肜旅行社印章。小篆字形是自己刻的筆畫，要刻別的字照 `GLYPHS` 的寫法加 |
-| `photo_ink.py` | 把實景照改繪成青綠水墨版，另外算遠近圖，給首屏即時水墨用。照片授權要允許改作。`--all` 會照檔案裡的 `PAINT` 設定表，把 9 張實景照畫成 `art/paint-*.webp`（後面接名稱就只重畫那幾張）；任何照片都能用 `paint()` 轉成水墨，可指定亮處與暗處的顏料、濃淡、四邊要不要化進紙裡 |
+| `photo_ink.py` | 把首屏的海灣照改繪成青綠水墨版，另外算遠近圖，給即時水墨效果用。照片授權要允許改作 |
 | `blot.py` | 墨漬遮罩，給照片現身與換日動畫用 |
 | `build.py` | 一次重畫越南頁的圖，輸出到 `2027vietnam/art/` |
 
 需要 Python、numpy、Pillow。
 
+## 筆法一覽
+
+![筆法樣張](samples.webp)
+
+| 筆法 | 函式 | 用在 |
+|---|---|---|
+| 大筆飛白 | `brush(g, 路徑, (起, 中, 收), 顏色, 濃度, 乾度)` | 幾乎所有東西。每根筆毛各自帶墨，越到收筆越乾 |
+| 濕筆渲染 | `wet(g, 形狀, 顏色, 濃度, 暈開)` | 大面積上色，邊緣自然暈開 |
+| 破墨 | `drop(g, x, y, r, 顏色, 濃度)` | 趁濕點濃墨，做出濃淡變化 |
+| 斷續輪廓 | `line(g, 路徑, 筆寬)` | 勾形。刻意留缺口，不要描滿 |
+| 淡墨托底 | `mist(g, x, y, 寬, 高)` | 主體背後一片淡墨 |
+| 蠟染留白 | `lift(g, 路徑, 筆寬, 遮罩)` | 把上好的顏色洗掉，露出紙 |
+| 皴筆山石 | `hill(g, 稜線, 山腳線, 遠近)` | 照指定稜線畫山；遠近越小越淡 |
+| 照片取稜線 | `crest(g, 遮罩, x0, x1)`、`smooth(點)` | 從照片量出輪廓，再用筆法重畫 |
+| 花葉枝 | `leaf`、`branch`、`blossoms`、`lotus`、`orchid`、`herbs` | 配景 |
+| 器物飲食 | `bowl`、`filling`、`rim`、`noodles`、`chop`、`steam`、`under` | 碗、湯、麵、筷、熱氣、影子 |
+
+### 學到的事
+
+- **照片套效果不是水墨畫。** 描邊、色塊化、甚至自動逐筆上墨都試過，招牌字和人臉還在，或主體糊成一團。要像畫，就得選題材、重新下筆。
+- 先決定畫什麼：一張圖一個主角，周圍留白，不畫滿。
+- 順序：淡墨托底 → 影子 → `knock` 留白 → 濕筆上色 → 大筆壓暗面 → 斷續勾線 → 點綴。
+- 飽和的彩色要少，靠墨色壓住；葉子半邊加墨就不會像剪紙。
+- 手機版會裁掉左右各約一成，主體四周要留邊。
+
+### 新增筆法的規矩（2026-12-23 使用者裁示：新的筆法、作畫方法要持續更新進來）
+
+任何專案畫出新的筆法，都加回 `xieyi.py`，不要留在單一張圖的程式裡；上表補一列，`samples.py` 補一格後重跑，踩到的坑寫進「學到的事」。
+
 ## 重畫越南頁
 
 ```
-python tools/vietnam_ink/build.py            # 全部，約 40 秒
+python tools/vietnam_ink/build.py            # 全部，約 1 分鐘
 python tools/vietnam_ink/build.py pho night  # 只畫指定的
-python tools/vietnam_ink/build.py icon       # 整類：icon／scene／band
+python tools/vietnam_ink/build.py shop       # 整類：icon／scene／band／shop／peak
 ```
 
 重畫後要把 `2027vietnam/art.js` 的 `V` 與 `index.html` 的版號一起換掉，否則看過的人會繼續看到舊圖。
 
 ## 給其他專案用
 
-把 `ink.py` 和 `motifs.py` 複製到該專案的 `tools/` 底下（或用路徑指到這裡），照這個寫：
+把 `ink.py`、`motifs.py`、`xieyi.py` 複製到該專案的 `tools/` 底下（或用路徑指到這裡），照這個寫：
 
 ```python
 import sys
-sys.path.insert(0, 'tools/vietnam_ink')          # 放這兩個檔的資料夾
+sys.path.insert(0, 'tools/vietnam_ink')          # 放這三個檔的資料夾
 from ink import Ink, ell, INK, VERMILION, LEAF
 from motifs import karst, water, sampan
 
@@ -48,6 +81,8 @@ g.ink('M20 110q40-6 80 0t80 0', 1.2, INK)        # 毛筆線：SVG 路徑、筆�
 g.dabs([(30, 100), (36, 102)], (1, 2), LEAF)     # 點苔：位置、大小範圍、顏色
 g.save('out.webp', (800, 480))                   # 透明底；第三個參數給 RGB 就變成有底色
 ```
+
+要寫意的水墨感就 `from xieyi import *`，它已經包含前兩個檔；`ink.py` 的 `wash`／`ink`／`dabs` 偏工整，適合小圖示。
 
 - 形狀一律寫 SVG 路徑字串，`ell`、`box` 是橢圓與方框的捷徑。
 - 先畫遠的、再畫近的。近物要蓋住遠物時，先用 `g.knock(形狀)` 留白，再上色。

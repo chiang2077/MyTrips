@@ -1327,10 +1327,9 @@
     { id: 'wellness', label: '舒壓洗頭', art: 'spa' }
   ];
   var GUIDE_ART_BY_ID = { 'women-museum': 'museum', 'hoa-lo': 'museum' };
-  /* 背景：有那一站的實景才放照片並標出地點；沒有的用水墨街景，不會被當成店面 */
-  var GUIDE_SCENE = {
-    craft: ['art/paint-old-quarter'], textile: ['art/paint-hoan-kiem'], cafe: ['art/paint-egg-coffee'], dining: ['art/paint-old-quarter-night'],
-    culture: ['art/paint-hanoi-heritage'], gift: ['art/paint-st-joseph-hanoi'], wellness: ['art/paint-west-lake-hanoi'],
+  /* 背景：這幾站有實景或那道菜的照片，標出是什麼；其餘每站一張自己的招牌水墨（art/shop-店名），不畫店面 */
+  var GUIDE_PHOTO = {
+    marou: ['img/marou', 'Maison Marou 店面'], 'trang-tien': ['img/trang-tien', 'Trang Tien Plaza'],
     'cha-ca': ['img/cha-ca', '薑黃烤魚'], 'thang-long': ['img/thang-long', '昇龍皇城'], 'women-museum': ['img/women-museum', '越南婦女博物館'], 'hoa-lo': ['img/hoa-lo', '火爐監獄']
   };
   var guideItems = [];
@@ -1428,10 +1427,11 @@
     if (how) grid.scrollTo({ left: i * grid.clientWidth, behavior: how });
     if (!g) return;
     state.guideId = g.id;
-    var sc = GUIDE_SCENE[g.id] || GUIDE_SCENE[g.cat];
+    var sc = GUIDE_PHOTO[g.id] || ['art/shop-' + g.id];
     var fig = document.getElementById('guide-scene');
     if (fig.getAttribute('data-scene') === sc[0]) return;
     fig.setAttribute('data-scene', sc[0]);
+    fig.classList.toggle('is-ink', !GUIDE_PHOTO[g.id]);
     var old = fig.querySelectorAll('img');
     fig.insertAdjacentHTML('afterbegin', '<img src="' + sc[0] + '.webp" alt="" decoding="async" loading="lazy">');
     var cap = fig.querySelector('figcaption') || fig.appendChild(document.createElement('figcaption'));
