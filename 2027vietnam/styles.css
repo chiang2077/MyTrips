@@ -4048,6 +4048,7 @@ p, li {
   #itinerary,
   .is-all .day-card {
     background: #FFFFFF !important;
+    transition: none;
     box-shadow: none;
     clip-path: none;
   }
