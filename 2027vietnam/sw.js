@@ -1,7 +1,7 @@
 // 北越九日漫旅：離線瀏覽
 // 改版後跑一次 python tools/build_sw.py 2027vietnam；忘了跑，連網的手機仍會更新文字內容，只有換掉同檔名的圖片才一定要跑。
 const PREFIX = 'mytrips-2027vietnam-';
-const CACHE = PREFIX + 'd7455d7b8d9d';
+const CACHE = PREFIX + '7496e85e4119';
 // 照片另外存，只改文字時不必整批重新下載
 const PHOTO_CACHE = PREFIX + 'photo-eead2932246f';
 // 字體與圖表程式來自別的網站，抓過一次就留著
@@ -42,10 +42,6 @@ const FILES = [
   'art/icon-ticket.webp',
   'art/icon-vase.webp',
   'art/ink-blot.webp',
-  'art/lake-lights-tall.webp',
-  'art/lake-lights-wide.webp',
-  'art/lake-tall.webp',
-  'art/lake-wide.webp',
   'art/mini-annes.webp',
   'art/mini-bat-trang.webp',
   'art/mini-blackbird.webp',
