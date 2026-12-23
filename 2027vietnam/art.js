@@ -6,7 +6,7 @@
 window.VN_ART = (function () {
   'use strict';
 
-  var V = '?v=20261223j';
+  var V = '?v=20261224c';
   var ICONS = ['sampan', 'junk', 'oldtown', 'palace', 'plane', 'suv', 'stay', 'temple', 'kayak', 'hat', 'pho', 'phin', 'vase', 'textile',
     'spa', 'museum', 'cable', 'cave', 'gift', 'dine', 'passport', 'rice', 'suitcase', 'ticket', 'note'];
   var SCENES = ['hyatt', 'vinpearl', 'wyndham', 'peaceful', 'chezcao', 'passion', 'lasiesta'];

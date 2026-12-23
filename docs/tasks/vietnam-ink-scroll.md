@@ -1,6 +1,6 @@
 # 越南頁〈一點紅〉：水墨從配角變主角
 
-- status：🟡 已合併上線（PR #102，2026-12-23 使用者下令）；待真實手機實看，長卷是否補齊九天、每日行程補照片待裁示
+- status：🟡 已合併上線（PR #102，2026-12-23 使用者下令）；待真實手機實看；長卷不補齊九天、封面維持真實照片（同日使用者裁示），補照片與夜色搬家見 vietnam-photos-polish.md
 - assignee：Claude（公司機自行動手）
 - lead：Claude
 - branch：feat/2027vietnam-ink-scroll

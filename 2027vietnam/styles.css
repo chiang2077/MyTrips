@@ -2570,24 +2570,6 @@ p, li {
   opacity: 1;
 }
 
-.route-reveal {
-  fill: none;
-  stroke: #FFFFFF;
-  stroke-width: 5;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 0;
-}
-
-/* 地圖進入畫面時，路線照走訪順序畫一遍 */
-.map-stage.is-waiting .route-reveal {
-  stroke-dashoffset: 1;
-}
-
-.map-stage.is-drawing .route-reveal {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 3200ms cubic-bezier(0.45, 0.05, 0.3, 1);
-}
-
 @media (max-width: 719px) {
   .map-stage {
     aspect-ratio: 5 / 4;
@@ -2658,7 +2640,6 @@ p, li {
   background-color: #FFFAEE;
   outline: 1.5px dashed var(--gold);
   outline-offset: -7px;
-  transform: rotate(-7deg);
 }
 
 .day-stamp .art-icon {
@@ -3576,8 +3557,8 @@ p, li {
 
 /* ---------- 活的水墨（living.js） ---------- */
 .ink-photo {
-  -webkit-mask: url("art/ink-blot.webp?v=20261223j") center / 0% no-repeat;
-  mask: url("art/ink-blot.webp?v=20261223j") center / 0% no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261224c") center / 0% no-repeat;
+  mask: url("art/ink-blot.webp?v=20261224c") center / 0% no-repeat;
 }
 
 .ink-photo.is-bloom {
@@ -3624,8 +3605,8 @@ p, li {
 .is-washing::view-transition-new(root) {
   animation: ink-wash 900ms cubic-bezier(0.42, 0, 0.3, 1) both;
   mix-blend-mode: normal;
-  -webkit-mask: url("art/ink-blot.webp?v=20261223j") no-repeat;
-  mask: url("art/ink-blot.webp?v=20261223j") no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261224c") no-repeat;
+  mask: url("art/ink-blot.webp?v=20261224c") no-repeat;
 }
 
 @keyframes ink-wash {
@@ -3917,8 +3898,8 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
 .peak-color,
 .peak-photo {
   --blot: calc(var(--p) * max(100cqw, 100cqh) * 3.1);
-  -webkit-mask: url("art/ink-blot.webp?v=20261223j") var(--from, 50% 50%) / var(--blot) auto no-repeat;
-  mask: url("art/ink-blot.webp?v=20261223j") var(--from, 50% 50%) / var(--blot) auto no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261224c") var(--from, 50% 50%) / var(--blot) auto no-repeat;
+  mask: url("art/ink-blot.webp?v=20261224c") var(--from, 50% 50%) / var(--blot) auto no-repeat;
 }
 
 .peak:not(.is-live) .peak-color,
@@ -3929,7 +3910,7 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
   mask: none;
 }
 
-/* 稻浪：畫面唯一的紅是落日，疊印在畫上，碰到山就沉到山後 */
+/* 稻浪：日出。天色由暗轉亮，紅日從地平線升起，稻田跟著染金 */
 .peak-rice {
   --from: 54% 74%;
 }
@@ -3954,7 +3935,16 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
   height: auto;
   left: 48.4%;
   top: 22%;
-  transform: translateY(calc(var(--p) * 235%));
+  transform: translateY(calc((1 - var(--p)) * 235%));
+}
+
+.peak-dawn {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, #7F8DA3 0%, #A9A7B4 34%, #D9B7A6 50.6%, #8D96A6 56%, #6F7E92 100%);
+  mix-blend-mode: multiply;
+  opacity: calc(1 - var(--p));
 }
 
 /* 海灣 */
@@ -3978,7 +3968,18 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
   color: var(--deep);
 }
 
-/* 夜色：同一張畫壓上暮色，燈從橋頭往湖心亮過去 */
+/* 夜色：第 6 天行程收尾。還劍湖壓上暮色，燈從橋頭往湖心亮過去 */
+.day-night {
+  --p: 1;
+  position: relative;
+  margin: 28px 0 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  border-radius: var(--radius-md, 18px);
+}
+
 .peak-dusk {
   position: absolute;
   inset: 0;
@@ -3996,7 +3997,7 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
   mask-image: linear-gradient(250deg, #000 var(--edge), transparent calc(var(--edge) + 14%));
 }
 
-.peak-night .peak-word {
+.day-night .peak-word {
   left: 7.5%;
   top: 9%;
   color: color-mix(in srgb, #FFF6E2 calc((var(--p) - 0.46) * 900%), #1C211F);
@@ -4016,14 +4017,19 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
     width: 20%;
     left: 53%;
     top: 26%;
-    transform: translateY(calc(var(--p) * 340%));
+    transform: translateY(calc((1 - var(--p)) * 340%));
   }
 
   .peak-bay .peak-word {
     top: 11%;
   }
 
-  .peak-night .peak-word {
+  .day-night {
+    aspect-ratio: 3 / 4;
+    --ay: 0.8;
+  }
+
+  .day-night .peak-word {
     left: 9%;
     top: 74%;
     font-size: clamp(4rem, min(10.5cqh, 19cqw), 8rem);
@@ -4265,6 +4271,7 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
 /* ---------- 列印樣式 ---------- */
 @media print {
   .peak,
+  .day-night,
   .hero-vista,
   .footer-sea .vista-sheet {
     display: none;

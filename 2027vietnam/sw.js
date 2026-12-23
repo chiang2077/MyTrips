@@ -1,9 +1,9 @@
 // 北越九日漫旅：離線瀏覽
 // 改版後跑一次 python tools/build_sw.py 2027vietnam；忘了跑，連網的手機仍會更新文字內容，只有換掉同檔名的圖片才一定要跑。
 const PREFIX = 'mytrips-2027vietnam-';
-const CACHE = PREFIX + '35273d5ecb49';
+const CACHE = PREFIX + 'd7455d7b8d9d';
 // 照片另外存，只改文字時不必整批重新下載
-const PHOTO_CACHE = PREFIX + 'photo-7740f29923bd';
+const PHOTO_CACHE = PREFIX + 'photo-eead2932246f';
 // 字體與圖表程式來自別的網站，抓過一次就留著
 const CDN_CACHE = PREFIX + 'cdn';
 const CDN = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)\//;
@@ -130,9 +130,10 @@ const PHOTOS = [
   'img/bai-tu-long-kayak.webp',
   'img/bai-tu-long.webp',
   'img/bich-dong.webp',
-  'img/cha-ca.webp',
+  'img/cable-car.webp',
   'img/cruise-ship.webp',
   'img/egg-coffee.webp',
+  'img/halong-kayak.webp',
   'img/hanoi-heritage.webp',
   'img/hanoi-metropole.webp',
   'img/hanoi-opera.webp',
@@ -140,15 +141,16 @@ const PHOTOS = [
   'img/hoa-lo.webp',
   'img/hoan-kiem.webp',
   'img/lan-ha-bay.webp',
+  'img/maison-marou.webp',
   'img/noi-bai-airport.webp',
   'img/old-quarter-night.webp',
   'img/old-quarter.webp',
   'img/phat-diem-front.webp',
   'img/phat-diem.webp',
-  'img/quang-ninh-museum.webp',
   'img/st-joseph-hanoi.webp',
   'img/sung-sot.webp',
   'img/tam-coc-river.webp',
+  'img/tam-coc.webp',
   'img/thai-vi.webp',
   'img/thang-long.webp',
   'img/thien-canh-son.webp',

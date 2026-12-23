@@ -146,6 +146,7 @@ window.VIETNAM_DATA = (function () {
           time: '13:30–15:30',
           kind: 'outdoor',
           art: 'kayak',
+          photo: { src: 'img/halong-kayak.webp', alt: '遊客在下龍灣碧綠海面划雙人獨木舟，四周是石灰岩島', caption: '下龍灣雙人獨木舟' },
           title: '暗亮洞雙人獨木舟／手搖竹筏・青蛙湖潟湖戲水',
           desc: '穿梭天然海蝕拱門探訪靜謐內海潟湖，再停泊於水質清澈的青蛙湖（Ao Ếch）海域自由游泳或划獨木舟放空。',
           cost: '船票內含',
@@ -231,7 +232,6 @@ window.VIETNAM_DATA = (function () {
           time: '20:00–21:45',
           kind: 'dining',
           art: 'pho',
-          photo: { src: 'img/cha-ca.webp', alt: '平底鍋裡的薑黃烤魚與大把蒔蘿、青蔥', caption: '河內薑黃烤魚' },
           title: '入住拉西埃斯塔 → 昇龍薑黃烤魚晚餐',
           desc: '放好行李後步行約 12 分鐘，到昇龍薑黃烤魚（Chả Cá Thăng Long）吃老城名菜。最後點餐約 21:15，若路上塞車就直接先去餐廳。',
           cost: '約 200,000 VND／人',
@@ -398,7 +398,6 @@ window.VIETNAM_DATA = (function () {
           time: '20:00–21:45',
           kind: 'dining',
           art: 'pho',
-          photo: { src: 'img/cha-ca.webp', alt: '平底鍋裡的薑黃烤魚與大把蒔蘿、青蔥', caption: '河內薑黃烤魚' },
           title: '入住拉西埃斯塔 → 昇龍薑黃烤魚晚餐',
           desc: '放好行李後步行約 12 分鐘，到昇龍薑黃烤魚（Chả Cá Thăng Long）吃老城名菜。最後點餐約 21:15，若路上塞車就直接先去餐廳。',
           cost: '約 200,000 VND／人',
@@ -693,7 +692,7 @@ window.VIETNAM_DATA = (function () {
       items: [
         { time: '08:10–10:30', kind: 'indoor', art: 'plane', title: '星宇航空 JX715 直飛河內內排 T2', desc: '飛行約 3 小時 20 分，越南時間比台灣慢 1 小時。通關後領取行李並啟用 eSIM。', cost: '機票內含', address: 'Noi Bai International Airport T2' },
         { time: '10:30–12:15', kind: 'dining', art: 'pho', title: '內排機場簡單午餐・整裝出發', desc: '於 T2 航廈享用熱騰騰越式河粉、法國麵包或咖啡簡餐，墊好胃再搭車最舒服。', cost: '餐飲自理', address: 'Noi Bai International Airport T2' },
-        { time: '12:15–15:00', kind: 'indoor', art: 'suv', isNbStay: true, title: '專屬 7 人座 SUV 前往寧平並辦理入住', desc: '車程約 130 km（2.5 至 3 小時），直達所選寧平住宿放行李小歇。', cost: '整車約 US$ 85 至 95', address: '__NB_ADDR__' },
+        { time: '12:15–15:00', kind: 'indoor', art: 'suv', isNbStay: true, photo: { src: 'img/tam-coc.webp', alt: '從高處俯瞰三谷：石灰岩山谷間的稻田與吳同河', caption: '寧平三谷的山谷稻田' }, title: '專屬 7 人座 SUV 前往寧平並辦理入住', desc: '車程約 130 km（2.5 至 3 小時），直達所選寧平住宿放行李小歇。', cost: '整車約 US$ 85 至 95', address: '__NB_ADDR__' },
         { time: '16:15–17:30', kind: 'outdoor', art: 'rice', photo: { src: 'img/thai-vi.webp', alt: '寧平太微廟石造殿宇與鐘樓，後方是喀斯特山', caption: '太微廟・陳朝古廟' }, title: '午後輕鬆散步：太微廟田畔步道', desc: '搭短程 Grab 到三谷田邊，沿平坦安靜的鄉間小路漫步約 20 至 30 分鐘，兩側盡是蓮花池、喀斯特石峰與金黃稻田，順訪陳朝太微廟（Thái Vi Temple）。', cost: '免費參觀', address: 'Thai Vi Temple, Tam Coc, Ninh Binh' },
         { time: '18:15', kind: 'dining', art: 'pho', editorial: true, title: '晚餐推薦：三谷小館（Tam Coc Délices）', desc: '三谷街區的家常越南小館，可點烤肉米線、香茅辣椒羊肉與蔬菜春捲。約 21:30 打烊。', cost: '餐飲自理', address: 'Tam Coc Délices Restaurants, Ninh Hai, Nam Hoa Lu, Ninh Binh' }
       ]
@@ -738,7 +737,7 @@ window.VIETNAM_DATA = (function () {
         { time: '09:00–12:30', kind: 'indoor', art: 'suv', title: '睡飽退房・專屬 7 人座 SUV 前往下龍灣白齋', desc: '免趕上午船班，吃飽早餐後從容出發，沿途補眠約 3.5 小時抵達白齋海岸。', cost: '整車約 US$ 90 至 100', address: '__HL_ADDR__' },
         { time: '12:30–14:00', kind: 'dining', art: 'pho', editorial: true, title: '在地老字號午餐：鴻幸海鮮館（Hồng Hạnh 3）', desc: '白齋當地人與回訪旅人最愛的海鮮名店，推薦現蒸鮮蝦、蒜香炒蜆與清甜蛤蜊湯，明碼實價安心點菜。', cost: '餐飲自理', address: 'Hong Hanh 3 Restaurant, 50 Ha Long, Bai Chay, Quang Ninh' },
         { time: '14:00–16:15', kind: 'stay', art: 'stay', isHalongStay: true, title: '入住下龍灣岸邊飯店・泳池避暑純放空', desc: '辦理連住兩晚入住手續，徹底避開正午酷熱，在無邊際泳池或私人沙灘慢享海灣假期。', cost: '已併入試算', address: '__HL_ADDR__' },
-        { time: '16:30–18:30', kind: 'outdoor', art: 'cable', photo: { src: 'img/quang-ninh-museum.webp', alt: '廣寧博物館黑色玻璃外牆與館名', caption: '廣寧博物館「黑煤礦」外牆' }, title: '黃昏搭下龍女王纜車，或提早看廣寧博物館', desc: '搭跨海雙層纜車從高空看石灰岩島群與夕陽。想改看「黑煤礦」外牆的廣寧博物館，泳池時間要縮短，15:30 前抵達，館方 17:00 閉館。', cost: '纜車約 380k VND／博物館約 40k VND', address: 'Sun World Ha Long Queen Cable Car' },
+        { time: '16:30–18:30', kind: 'outdoor', art: 'cable', photo: { src: 'img/cable-car.webp', alt: '下龍女王纜車的雙層大車廂正離開白齋站', caption: '下龍女王纜車' }, title: '黃昏搭下龍女王纜車，或提早看廣寧博物館', desc: '搭跨海雙層纜車從高空看石灰岩島群與夕陽。想改看「黑煤礦」外牆的廣寧博物館，泳池時間要縮短，15:30 前抵達，館方 17:00 閉館。', cost: '纜車約 380k VND／博物館約 40k VND', address: 'Sun World Ha Long Queen Cable Car' },
         { time: '19:00', kind: 'dining', art: 'pho', photo: { src: 'img/bai-chay-dusk.webp', alt: '白齋海灣金黃夕陽與對岸城市剪影', caption: '白齋海灣黃昏' }, title: '白齋海景晚餐與岸邊散步', desc: '於海岸餐廳輕鬆享用晚餐（入住珍珠獨島亦可留島用餐），早點休息，明天出海。', cost: '餐飲自理', address: 'Bai Chay, Ha Long' }
       ]
     },
@@ -831,7 +830,7 @@ window.VIETNAM_DATA = (function () {
       ],
       items: [
         { time: '10:15–11:45', kind: 'culture', art: 'textile', title: '西湖畔慢步：Kilomet109 與 Oriberry 小農咖啡', desc: '睡飽後搭 Grab 赴西湖畔，選購登上倫敦設計雙年展的天然藍染服飾，順遊同街 28 號採買越南在地小農阿拉比卡精品豆。', cost: '採買自理', address: 'Kilomet109, 64 P. Quang An, Tay Ho, Hanoi' },
-        { time: '12:10–13:40', kind: 'dining', art: 'pho', title: '李國師 10 號河粉（Phở 10 Lý Quốc Sư）＋ Maison Marou 旗艦店', desc: '在大教堂旁吃一碗牛肉河粉，再步行約 15 分鐘到 Maison Marou 喝熱可可、挑單一產區黑巧克力禮盒。', cost: '餐飲與禮盒自理', address: 'Phở 10 Lý Quốc Sư, 10 P. Ly Quoc Su, Hoan Kiem, Hanoi' },
+        { time: '12:10–13:40', kind: 'dining', art: 'pho', photo: { src: 'img/maison-marou.webp', alt: 'Maison Marou 河內店紅門藍招牌的臨街店面', caption: 'Maison Marou 河內店' }, title: '李國師 10 號河粉（Phở 10 Lý Quốc Sư）＋ Maison Marou 旗艦店', desc: '在大教堂旁吃一碗牛肉河粉，再步行約 15 分鐘到 Maison Marou 喝熱可可、挑單一產區黑巧克力禮盒。', cost: '餐飲與禮盒自理', address: 'Phở 10 Lý Quốc Sư, 10 P. Ly Quoc Su, Hoan Kiem, Hanoi' },
         { time: '13:45–14:15', kind: 'indoor', art: 'gift', title: '回 Metropole 放戰利品・輕裝續逛', desc: '將剛買好的手工黑巧克力與選品送回房間保冷安置，卸下提袋馬上輕裝出發。', cost: '住宿內含', address: 'Sofitel Legend Metropole Hanoi, 15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
         { time: '14:15–16:45', kind: 'culture', art: 'textile', editorial: true, photo: { src: 'img/old-quarter.webp', alt: '河內老城小街，挑扁擔的小販走過花攤', caption: '河內老城街景' }, title: '絲綢街與法國區職人選物巡禮', desc: '先逛緊鄰飯店的 Hanoia Press Club，再搭 Grab 到絲綢街看 Tanmy Design、SilkyVietnam，最後到 Anne’s Maison 買腰果禮盒，前後約兩個半小時。', cost: '採買自理', address: 'Hanoia Press Club, 12 P. Ly Dao Thanh, Hoan Kiem, Hanoi' },
         { time: '17:00–19:00', kind: 'dining', art: 'spa', editorial: true, title: '精緻越式草本洗頭體驗（或選配飯店 SPA）', desc: '60 至 90 分鐘高質感越式養生洗頭（Gội đầu dưỡng sinh），推薦老城 Meritel 飯店內的 Ve’Hanoi，或回飯店做 Le Spa du Metropole（價位較高）。', cost: '洗頭約 400k 至 800k VND（NT$ 520 至 1,040）', address: 'Meritel Hanoi, 151-153 P. Hang Bong, Hoan Kiem, Hanoi' },

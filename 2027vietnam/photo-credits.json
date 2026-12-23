@@ -116,15 +116,6 @@
     "license_url": "",
     "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
   },
-  "quang-ninh-museum": {
-    "file": "img/quang-ninh-museum.webp",
-    "source": "https://commons.wikimedia.org/wiki/File:Quang_Ninh_Museum_facade_1.jpg",
-    "title": "File:Quang Ninh Museum facade 1.jpg",
-    "author": "Hoangkid",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
-  },
   "bai-chay-dusk": {
     "file": "img/bai-chay-dusk.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Bai_Chay_2023.jpg",
@@ -159,15 +150,6 @@
     "author": "Jakub Hałun",
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0",
-    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
-  },
-  "cha-ca": {
-    "file": "img/cha-ca.webp",
-    "source": "https://commons.wikimedia.org/wiki/File:Ch%E1%BA%A3_c%C3%A1_L%C3%A3_V%E1%BB%8Dng_H%C3%A0_N%E1%BB%99i_th%C3%A1ng_2_n%C4%83m_2018_(2).jpg",
-    "title": "File:Chả cá Lã Vọng Hà Nội tháng 2 năm 2018 (2).jpg",
-    "author": "Phương Huy",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
   },
   "hoan-kiem": {
@@ -267,6 +249,42 @@
     "author": "travel oriented from Manila, Philippines",
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "halong-kayak": {
+    "file": "img/halong-kayak.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Kayaking_in_Ha_Long_Bay_2.jpg",
+    "title": "File:Kayaking in Ha Long Bay 2.jpg",
+    "author": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "cable-car": {
+    "file": "img/cable-car.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Newone_-_Quang_Ninh_Queen_cable_car.jpg",
+    "title": "File:Newone - Quang Ninh Queen cable car.jpg",
+    "author": "Newone",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "裁掉右側建築與下方停車場、縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "maison-marou": {
+    "file": "img/maison-marou.webp",
+    "source": "https://www.flickr.com/photos/pranavbhatt/46101404854/",
+    "title": "Maison Marou Chocolaterie, Hanoi, Vietnam",
+    "author": "Pranav Bhatt",
+    "license": "CC BY-NC-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "tam-coc": {
+    "file": "img/tam-coc.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Tam_Coc_from_Summit_-_August_2023.jpg",
+    "title": "File:Tam Coc from Summit - August 2023.jpg",
+    "author": "Anass Sedrati",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
   }
 }
