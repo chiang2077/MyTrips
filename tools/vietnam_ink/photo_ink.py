@@ -2,6 +2,9 @@
 python tools/vietnam_ink/photo_ink.py 來源照片 輸出前綴 水面線（0～1，從上往下）
 
 輸出 <前綴>-ink.webp（水墨版，與照片同構圖）與 <前綴>-depth.webp（紅＝遠近、綠＝水面、藍＝墨暈雜訊）。
+
+一般照片（街景、店面、稻田）用 paint()，不必有水面：
+python tools/vietnam_ink/photo_ink.py --all   重畫越南頁用到的全部照片水墨版，設定在 PAINT
 """
 import sys
 import numpy as np
@@ -115,5 +118,66 @@ def main(src, pre, line):
     Image.fromarray((np.clip(dep, 0, 1) * 255).astype('uint8')).resize((640, round(640 * H / W)), Image.LANCZOS).save(pre + '-depth.webp', quality=82, method=6)
 
 
-if __name__ == '__main__':
+# 名稱: (寬, 亮處顏料, 暗處顏料, 染色比例, 濃淡, 四邊化開)
+PAINT = {
+    'tam-coc': (1600, (240, 184, 84), (74, 116, 98), .74, .95, 0),
+    'cruise-ship': (1600, (110, 170, 158), (44, 92, 100), .45, .95, 0),
+    'west-lake-hanoi': (1600, (236, 146, 98), (78, 72, 88), .78, .85, 0),
+    'old-quarter': (900, (214, 176, 120), (70, 92, 88), .38, .80, .06),
+    'hoan-kiem': (900, (206, 190, 130), (52, 104, 92), .38, .85, .06),
+    'egg-coffee': (900, (224, 176, 110), (110, 76, 56), .30, .80, .06),
+    'old-quarter-night': (900, (236, 160, 84), (104, 66, 60), .38, .72, .06),
+    'hanoi-heritage': (900, (206, 186, 112), (56, 100, 80), .40, .80, .06),
+    'st-joseph-hanoi': (900, (216, 186, 134), (66, 100, 96), .36, .85, .06),
+}
+
+
+def paint(src, out, w, light, dark_, mix, k, fade):
+    """任何照片轉水墨：收成筆觸、換成顏料的吸光量、勾墨線，四邊化進紙裡。"""
+    r = np.random.default_rng(5)
+    im = Image.open(src).convert('RGB')
+    h = round(w * im.height / im.width)
+    a = np.asarray(im.resize((w, h), Image.LANCZOS), 'float32') / 255
+    lum = np.array([.3, .59, .11], 'float32')
+    u = w / 1600
+    n1, n2, fine = fbm(r, h, w, 240 * u), fbm(r, h, w, 60 * u), fbm(r, h, w, 5, 2)
+    q = max(3, round(6 * u))
+    p = kuwahara(kuwahara(np.pad(a, ((24, 24), (24, 24), (0, 0)), mode='edge'), q), max(2, q // 2))[24:-24, 24:-24]
+    L = p @ lum
+    lo, hi = np.percentile(L, (2, 97))
+    t = np.clip((L - lo) / (hi - lo), 0, 1) ** .72
+    # 顏色保留照片的色相，濃淡改由墨色決定
+    hue = p / np.maximum(p.max(2, keepdims=True), .05)
+    hue = hue * .72 + hue.mean(2, keepdims=True) * .28          # 壓掉數位相機的螢光感
+    A, B = (np.array(c, 'float32') / max(c) for c in (light, dark_))
+    f = ss(blur(t, 16 * u) + (n1 - .5) * .15, .30, .72)[..., None]
+    hue = hue * (1 - mix) + (A * f + B * (1 - f)) * mix
+    paper = np.array([250, 243, 226], 'float32') / 255 * (1 - .07 * n1[..., None] * np.array([.3, .7, 1.4]))
+    d = (1 - t) * (.70 + .60 * n2) * k
+    out_ = paper * np.exp(np.log(np.clip(hue, .12, .97)) * (.35 + 2.1 * d[..., None]))
+    ink = np.array([24, 30, 34], 'float32') / 255
+    S = a @ lum
+    line = np.clip((blur(S, 3.4 * u + 1) - blur(S, .9)) * 11 - .16, 0, 1) * (.30 + .85 * n2)
+    dark = ss(d, .52, .98) * .62
+    out_ = out_ * np.exp(np.log(ink)[None, None] * np.clip(line * .62 + dark, 0, 1)[..., None])
+    if fade:
+        yy, xx = np.mgrid[0:h, 0:w].astype('float32')
+        e = np.minimum(np.minimum(xx, w - xx) / w, np.minimum(yy, h - yy) / h) + (n2 - .5) * fade
+        m = ss(e, 0, fade * 1.5)[..., None]
+        out_ = out_ * m + paper * (1 - m)
+    out_ = out_ * (1 - .06 * (fine[..., None] - .5) * 2)
+    Image.fromarray((np.clip(out_, 0, 1) * 255).astype('uint8')).save(out, quality=58, method=6)
+
+
+def paint_named(name):
+    from pathlib import Path
+    base = Path(__file__).resolve().parents[2] / '2027vietnam'
+    paint(base / 'img' / f'{name}.webp', base / 'art' / f'paint-{name}.webp', *PAINT[name])
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['--all']:
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(5) as ex:
+        list(ex.map(paint_named, sys.argv[2:] or PAINT))
+elif __name__ == '__main__':
     main(sys.argv[1], sys.argv[2], float(sys.argv[3]))

@@ -181,6 +181,44 @@
     return 'NT$ ' + Math.round(n).toLocaleString('zh-TW');
   }
 
+  /* 中文在詞與詞之間才換行，「飯店」「午後」不會被拆成兩行。瀏覽器不支援就照原本的方式斷行 */
+  var segmenter = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
+  var PHRASE_TARGETS = '.meta-val, .chapter-title, .chapter-stay, .chapter-lead, .chapter-drive, .day-title, .day-note, .tl-title, .tl-desc, .tl-cost, ' +
+    '.decision-title, .decision-meta, .guide-meta, .guide-name, .guide-desc, .pick-summary-name, .picker-card h3, .picker-summary, .stay-features li, ' +
+    '.quality-row strong, .quality-row p, .cash-note, .ck-item span, .today-title, .today-next span, .today-stay strong';
+  /* 斷詞工具不認得的地名與慣用語，整組不拆 */
+  var KEEP = /(拜子龍灣|下龍灣|蘭哈灣|還劍湖|聖約瑟夫|手搖船|一日船|一日郵輪|日式郵輪|防空洞|大教堂|博物館|纜車站|昇龍皇城|寧平|三谷|碧洞古寺|太微廟|發豔|白齋|老城|稻浪|水洞|白樓|河粉|米線|粉捲|草本洗頭)/;
+  function wordsOf(text) {
+    var out = [];
+    text.replace(/(Day \d|US\$|NT\$|約) (?=\S)/g, '$1\u00a0').split(KEEP).forEach(function (part, i) {
+      if (i % 2) out.push(part);
+      else if (part) Array.from(segmenter.segment(part), function (s) { out.push(s.segment); });
+    });
+    return out;
+  }
+  function phrase(root) {
+    if (!segmenter) return;
+    (root || document).querySelectorAll(PHRASE_TARGETS).forEach(function (el) {
+      if (el.classList.contains('phrase')) return;
+      el.classList.add('phrase');
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (node) {
+        var words = wordsOf(node.data);
+        if (words.length < 2) return;
+        var out = document.createDocumentFragment(), prev = '';
+        words.forEach(function (w) {
+          var glued = !prev || /^[\s，。、；：！？）」』】〉》・…—–～％%／/.,)]/.test(w) || /[（「『【〈《(\s]$/.test(prev) ||
+            (/[\d.,]$/.test(prev) && /^[\u4e00-\u9fff]/.test(w)) || (/[A-Za-z0-9’'&.\-]$/.test(prev) && /^[A-Za-z0-9’'&.\-]/.test(w));
+          if (!glued) out.appendChild(document.createElement('wbr'));
+          out.appendChild(document.createTextNode(w));
+          prev = w;
+        });
+        node.replaceWith(out);
+      });
+    });
+  }
+
   function mapsUrl(addr) {
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
   }
@@ -466,7 +504,7 @@
         pickBtn = '<button type="button" class="chapter-btn-pick" data-open-hanoi-modal="' + hId + '">看飯店</button>';
       }
       return (
-        '<article class="chapter-card' + (active ? ' is-active' : '') + '">' +
+        '<article class="chapter-card' + (active ? ' is-active' : '') + '" data-card="' + stop.id + '">' +
           '<div class="chapter-photo">' +
             '<img src="' + stop.photo + '" alt="' + escapeHtml(stop.photoAlt) + '" loading="lazy">' +
             '<span class="chapter-num">' + stop.num + '</span>' +
@@ -476,6 +514,8 @@
           '<div class="chapter-body">' +
             '<h3 class="chapter-title">' + escapeHtml(stop.shortLabel) + '</h3>' +
             '<p class="chapter-stay">' + escapeHtml(getStopStayText(stop)) + '</p>' +
+            '<p class="chapter-lead">' + escapeHtml(stop.highlight) + '</p>' +
+            '<p class="chapter-drive">' + ART.icon('suv') + '<span>' + escapeHtml(stop.drive) + '</span></p>' +
             '<div class="chapter-actions">' +
               '<button type="button" class="chapter-btn-main" data-jump-day="' + stop.jumpDay + '">看行程</button>' +
               pickBtn +
@@ -484,6 +524,15 @@
         '</article>'
       );
     }).join('');
+    phrase(box);
+  }
+
+  /* 地圖上的站、路線與卡片一起亮；不重畫，左右滑卡片時才不會跳動 */
+  function selectStop(id) {
+    state.selectedStop = id;
+    document.querySelectorAll('[data-stop-id]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-stop-id') === id)); });
+    document.querySelectorAll('[data-leg]').forEach(function (l) { l.classList.toggle('is-active', l.getAttribute('data-leg') === id); });
+    document.querySelectorAll('[data-card]').forEach(function (c) { c.classList.toggle('is-active', c.getAttribute('data-card') === id); });
   }
 
   function renderRouteMap() {
@@ -499,25 +548,8 @@
       );
     }).join('');
 
-    var stop = D.ROUTE_STOPS.find(function (s) { return s.id === state.selectedStop; }) || D.ROUTE_STOPS[0];
-    document.getElementById('stop-detail-panel').innerHTML =
-      '<div class="stop-head">' +
-        ART.icon(stop.art, 'stop-art') +
-        '<div>' +
-          '<div class="stop-meta">' + stop.num + '｜' + stop.days + '</div>' +
-          '<h3 class="stop-title">' + stop.name + '</h3>' +
-        '</div>' +
-      '</div>' +
-      '<p class="section-lead">' + stop.highlight + '</p>' +
-      '<div class="stop-list">' +
-        '<div class="stop-row"><span class="stop-row-label">交通銜接</span><span class="stop-row-val">' + stop.drive + '</span></div>' +
-        '<div class="stop-row"><span class="stop-row-label">目前選擇</span><span class="stop-row-val">' + escapeHtml(getStopStayText(stop)) + '</span></div>' +
-      '</div>';
-
-    var legs = document.querySelectorAll('[data-leg]');
-    for (var i = 0; i < legs.length; i++) legs[i].classList.toggle('is-active', legs[i].getAttribute('data-leg') === stop.id);
-
     renderChapterCards();
+    selectStop(state.selectedStop);
   }
 
   /* ---------- 2. 各挑選視窗渲染（統一做法 A 結構） ---------- */
@@ -551,6 +583,7 @@
       );
     }).join('');
     wirePickerCarousel(grid.closest('.picker-carousel'));
+    phrase(document.getElementById('stay-modal'));
   }
 
   function renderHalongStayModal() {
@@ -583,6 +616,7 @@
       );
     }).join('');
     wirePickerCarousel(grid.closest('.picker-carousel'));
+    phrase(document.getElementById('halong-stay-modal'));
   }
 
   function renderCruiseModal() {
@@ -627,6 +661,7 @@
       '<p class="cruise-tip-note">預訂提醒：' + escapeHtml(sel.tip) + '</p>';
 
     renderCruiseRadar();
+    phrase(document.getElementById('cruise-modal'));
   }
 
   function renderCruiseRadar() {
@@ -708,6 +743,7 @@
       );
     }).join('');
     wirePickerCarousel(grid.closest('.picker-carousel'));
+    phrase(document.getElementById('hanoi-stay-modal'));
   }
 
   function renderBoatModal() {
@@ -741,6 +777,7 @@
       );
     }).join('');
     wirePickerCarousel(grid.closest('.picker-carousel'));
+    phrase(document.getElementById('boat-modal'));
   }
 
   function renderMuseumModal() {
@@ -773,6 +810,7 @@
       );
     }).join('');
     wirePickerCarousel(grid.closest('.picker-carousel'));
+    phrase(document.getElementById('museum-modal'));
   }
 
   /* ---------- 3. 逐日雜誌跨頁＋顯眼決策卡＋Z 字圖文 ---------- */
@@ -1050,7 +1088,12 @@
     );
   }
 
+  /* 底色跟著旅程走：稻田的金 → 海灣的青 → 老城的暖紅 */
+  var DAY_BG = ['#F7EDD0', '#F3EED6', '#E7EFE4', '#DDECE8', '#DFEAEC', '#F3EADB', '#F6E6D8', '#F7E0D5', '#F3E8E1'];
+
   function renderItinerary() {
+    document.getElementById('itinerary').style.setProperty('--day-bg', state.expandAllDays ? DAY_BG[0] : DAY_BG[state.activeDay - 1]);
+    document.getElementById('itinerary-panels').classList.toggle('is-all', state.expandAllDays);
     var list = buildResolvedItinerary();
     var tablist = document.getElementById('day-tablist');
     var prevScrollLeft = tablist.scrollLeft;
@@ -1078,7 +1121,7 @@
       var noteObj = getDynamicNote(d.day, d.note);
       var storyIdx = 0;
 
-      var flowHtml = d.items.map(function (it) {
+      var flowHtml = d.items.map(function (it, itemIdx) {
         var media = '';
         if (it.photo) {
           media =
@@ -1092,7 +1135,7 @@
         }
         var cls = 'tl-item' + (media ? ' has-photo' + (storyIdx % 2 === 0 ? ' is-flip' : '') : it.editorial ? ' is-feature' : '');
         return (
-          '<li class="' + cls + '">' +
+          '<li class="' + cls + '" data-item="' + d.day + '-' + itemIdx + '">' +
             '<div class="tl-time tabular">' + escapeHtml(it.time) + '</div>' +
             '<div class="tl-node">' + ART.icon(it.art) + '</div>' +
             '<div class="tl-card">' +
@@ -1119,7 +1162,7 @@
 
       var dayPad = d.day < 10 ? '0' + d.day : String(d.day);
       return (
-        '<article class="day-card" role="tabpanel" aria-labelledby="tab-day-' + d.day + '">' +
+        '<article class="day-card" role="tabpanel" aria-labelledby="tab-day-' + d.day + '" style="--day-bg:' + DAY_BG[d.day - 1] + '">' +
           '<div class="day-spread">' +
             '<img src="' + d.photo.src + '" alt="' + escapeHtml(d.photo.alt) + '" loading="lazy">' +
             '<span class="day-stamp">' + ART.icon(d.art) + '</span>' +
@@ -1140,8 +1183,137 @@
       );
     }).join('');
 
+    phrase(box);
     updateTabsScrollButtons();
     LIVE.scan();
+    renderToday(list);
+  }
+
+  /* ---------- 旅途中：首屏換成今天的下一站 ----------
+     一律用越南時間，手機還沒換時區也不會錯。
+     出發前想先看效果，網址加 ?now=2027-05-24T13:20（越南時間）。 */
+  var fakeNow = location.search.match(/[?&]now=(\d{4})-(\d\d)-(\d\d)T(\d\d):?(\d\d)/);
+  var openedAt = Date.now();
+  var lastToday = '';
+
+  function vietnamNow() {
+    var ms = fakeNow ? Date.UTC(+fakeNow[1], fakeNow[2] - 1, +fakeNow[3], +fakeNow[4], +fakeNow[5]) + Date.now() - openedAt : Date.now() + 7 * 3600000;
+    var d = new Date(ms);
+    var s = parseDate(state.startDate);
+    var day = Math.round((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(s.getFullYear(), s.getMonth(), s.getDate())) / 86400000) + 1;
+    return { day: day, min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+  }
+
+  function minutesOf(time) {
+    return (time.match(/\d\d:\d\d/g) || []).map(function (t) { return t.slice(0, 2) * 60 + +t.slice(3); });
+  }
+
+  /* 回傳現在或接下來要做的那一項；今天都結束了就給明天第一項，全程結束回傳 null */
+  function findStop(list, now) {
+    if (now.day < 1 || now.day > 9) return null;
+    var items = list[now.day - 1].items;
+    for (var i = 0; i < items.length; i++) {
+      var t = minutesOf(items[i].time);
+      if (!t.length) continue;
+      var next = items[i + 1] ? minutesOf(items[i + 1].time)[0] : Infinity;
+      var end = t.length > 1 ? t[t.length - 1] : Math.min(next, t[0] + 90);
+      if (now.min < end) return { day: now.day, idx: i, label: now.min >= t[0] ? '現在' : '接下來' };
+    }
+    return now.day < 9 ? { day: now.day + 1, idx: 0, label: '明天' } : null;
+  }
+
+  function stayOfDay(day) {
+    if (day <= 2) return getNbStay();
+    if (day <= 4) return getHalongStay();
+    if (day <= 8) return D.HANOI_STAYS[day <= 6 ? 0 : 1];
+    return null;
+  }
+
+  function renderToday(list) {
+    var now = vietnamNow();
+    var at = findStop(list, now);
+    var onTrip = Boolean(at);
+    document.body.classList.toggle('is-on-trip', onTrip);
+    document.querySelectorAll('.tl-item.is-now').forEach(function (el) { el.classList.remove('is-now'); });
+    if (!onTrip) return;
+
+    var li = document.querySelector('[data-item="' + at.day + '-' + at.idx + '"]');
+    if (li && at.label !== '明天') li.classList.add('is-now');
+    document.querySelectorAll('.day-tab').forEach(function (t) {
+      if (+t.getAttribute('data-day') === now.day) t.setAttribute('aria-current', 'date'); else t.removeAttribute('aria-current');
+    });
+
+    var it = list[at.day - 1].items[at.idx];
+    var after = list[at.day - 1].items.slice(at.idx + 1, at.idx + 3);
+    var m = getDayMeta(now.day);
+    var stay = stayOfDay(now.day);
+    var html =
+      '<p class="today-day"><span class="today-num">DAY 0' + now.day + '</span><span class="tabular">' + m.md + ' ' + m.weekday + '</span></p>' +
+      '<p class="today-when tabular"><span class="today-label">' + at.label + '</span>' + escapeHtml(it.time) + '</p>' +
+      '<h1 class="today-title">' + escapeHtml(it.title) + '</h1>' +
+      '<div class="hero-actions">' +
+        '<a class="btn-primary" href="' + mapsUrl(it.address) + '" target="_blank" rel="noopener noreferrer">' + ICONS.pin + '<span>地圖</span></a>' +
+        '<button type="button" class="btn-hero-ghost" data-jump-day="' + at.day + '">' + (at.label === '明天' ? '明天' : '今天') + '全部行程</button>' +
+      '</div>' +
+      (after.length ? '<ol class="today-next">' + after.map(function (x) {
+        return '<li><time class="tabular">' + escapeHtml(x.time.slice(0, 5)) + '</time><span>' + escapeHtml(x.title) + '</span></li>';
+      }).join('') + '</ol>' : '') +
+      (stay ? '<div class="today-stay"><p>今晚住<strong>' + escapeHtml(stayNameZh(stay)) + '</strong></p>' +
+        '<a href="tel:' + stay.phone.replace(/\s/g, '') + '" aria-label="撥打' + escapeHtml(stayNameZh(stay)) + '電話">電話</a>' +
+        '<a href="' + mapsUrl(stayMapQuery(stay)) + '" target="_blank" rel="noopener noreferrer" aria-label="在地圖開啟' + escapeHtml(stayNameZh(stay)) + '">地圖</a></div>' : '');
+    if (html === lastToday) return;
+    lastToday = html;
+    var box = document.querySelector('.hero-content');
+    box.innerHTML = html;
+    phrase(box);
+    var photo = document.querySelector('.hero-media');
+    var p = list[now.day - 1].photo;
+    if (photo.getAttribute('src') !== p.src) { photo.src = p.src; photo.alt = p.alt; }
+  }
+
+  function keepTodayFresh() {
+    var shown = vietnamNow().day;
+    function tick() {
+      if (document.hidden) return;
+      var day = vietnamNow().day;
+      if (day !== shown && day >= 1 && day <= 9) {
+        shown = day;
+        state.activeDay = day;
+        renderItinerary();
+        scrollActiveDayTabIntoView('auto');
+      } else {
+        renderToday(buildResolvedItinerary());
+      }
+    }
+    setInterval(tick, 30000);
+    document.addEventListener('visibilitychange', tick);
+  }
+
+  /* ---------- 離線：第一次連網打開後，整頁與照片存進手機 ---------- */
+  function setupOffline() {
+    if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+    var status = document.getElementById('offline-status');
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      var d = e.data || {};
+      if (d.type !== 'offline') return;
+      var ready = d.done === d.total;
+      status.hidden = false;
+      status.textContent = ready ? '已存到這支手機，沒有網路也能看。' : '正在存到這支手機… ' + d.done + '／' + d.total;
+      if (!ready) return;
+      try {
+        if (localStorage.getItem('nv3_offline')) return;
+        localStorage.setItem('nv3_offline', '1');
+      } catch (err) { return; }
+      showToast('已存好，沒有網路也能看');
+    });
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+        var cdn = performance.getEntriesByType('resource').map(function (r) { return r.name; }).filter(function (u) { return /^https:\/\/(fonts\.g|cdn\.jsdelivr)/.test(u); });
+        reg.active.postMessage({ type: 'cdn', urls: cdn });
+        var link = navigator.connection;
+        if (!(link && link.saveData)) reg.active.postMessage({ type: 'photos' });
+      }).catch(function () { /* 存不了就照一般網頁使用 */ });
+    });
   }
 
   /* ---------- 4. 河內站點冊 ---------- */
@@ -1155,11 +1327,11 @@
     { id: 'wellness', label: '舒壓洗頭', art: 'spa' }
   ];
   var GUIDE_ART_BY_ID = { 'women-museum': 'museum', 'hoa-lo': 'museum' };
-  /* 背景照：有那一站的實景就用實景，沒有就用該分類的河內街景，角落標明拍的是哪裡 */
+  /* 背景：有那一站的實景才放照片並標出地點；沒有的用水墨街景，不會被當成店面 */
   var GUIDE_SCENE = {
-    craft: ['old-quarter', '河內老城'], textile: ['hoan-kiem', '還劍湖'], cafe: ['egg-coffee', '河內蛋咖啡'],
-    dining: ['old-quarter-night', '老城夜街'], culture: ['hanoi-heritage', '文廟'], gift: ['st-joseph-hanoi', '聖約瑟夫大教堂'], wellness: ['west-lake-hanoi', '西湖'],
-    'cha-ca': ['cha-ca', '薑黃烤魚'], 'thang-long': ['thang-long', '昇龍皇城'], 'women-museum': ['women-museum', '越南婦女博物館'], 'hoa-lo': ['hoa-lo', '火爐監獄']
+    craft: ['art/paint-old-quarter'], textile: ['art/paint-hoan-kiem'], cafe: ['art/paint-egg-coffee'], dining: ['art/paint-old-quarter-night'],
+    culture: ['art/paint-hanoi-heritage'], gift: ['art/paint-st-joseph-hanoi'], wellness: ['art/paint-west-lake-hanoi'],
+    'cha-ca': ['img/cha-ca', '薑黃烤魚'], 'thang-long': ['img/thang-long', '昇龍皇城'], 'women-museum': ['img/women-museum', '越南婦女博物館'], 'hoa-lo': ['img/hoa-lo', '火爐監獄']
   };
   var guideItems = [];
 
@@ -1224,6 +1396,7 @@
     }).join('') : '<p class="guide-empty">還沒有收藏的站點。</p>';
 
     var at = guideItems.findIndex(function (g) { return g.id === state.guideId; });
+    phrase(grid);
     showGuide(Math.max(0, at), 'instant');
 
     var qGrid = document.getElementById('quality-grid');
@@ -1260,9 +1433,10 @@
     if (fig.getAttribute('data-scene') === sc[0]) return;
     fig.setAttribute('data-scene', sc[0]);
     var old = fig.querySelectorAll('img');
-    fig.insertAdjacentHTML('afterbegin', '<img src="img/' + sc[0] + '.webp" alt="" decoding="async" loading="lazy">');
+    fig.insertAdjacentHTML('afterbegin', '<img src="' + sc[0] + '.webp" alt="" decoding="async" loading="lazy">');
     var cap = fig.querySelector('figcaption') || fig.appendChild(document.createElement('figcaption'));
-    cap.textContent = sc[1];
+    cap.textContent = sc[1] || '';
+    cap.hidden = !sc[1];
     old.forEach(function (o) { o.classList.add('is-leaving'); setTimeout(function () { o.remove(); }, 620); });
   }
 
@@ -1341,6 +1515,7 @@
         '<div class="pick-summary-text"><div class="pick-summary-lbl">下龍灣一日郵輪（2 趟）</div><div class="pick-summary-name">' + escapeHtml(getCruiseCombo().name) + '</div></div>' +
         '<button type="button" class="chapter-btn-pick" data-open-cruise-modal="1">切換 ⇄</button>' +
       '</div>';
+    phrase(document.getElementById('budget-picks-bar'));
   }
 
   function renderBudget() {
@@ -1464,6 +1639,7 @@
         '</div>'
       );
     }).join('');
+    phrase(document.getElementById('checklist-grid'));
   }
 
   /* ---------- 照片放大檢視 ---------- */
@@ -1502,9 +1678,15 @@
   function setupScrollEffects() {
     var header = document.getElementById('site-header');
     var fabDock = document.getElementById('fab-dock');
+    var lastY = window.scrollY;
     function onScroll() {
       header.classList.toggle('is-scrolled', window.scrollY > 40);
-      if (fabDock) fabDock.classList.toggle('is-scrolled-far', window.scrollY > 300);
+      if (!fabDock) return;
+      var y = window.scrollY, atEnd = y + window.innerHeight > document.documentElement.scrollHeight - 160;
+      fabDock.classList.toggle('is-scrolled-far', y > 300);
+      if (atEnd || y < lastY - 6) fabDock.classList.remove('is-away');
+      else if (y > lastY + 6 && document.getElementById('fab-menu').hidden) fabDock.classList.add('is-away');
+      if (Math.abs(y - lastY) > 6) lastY = y;
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -1547,8 +1729,10 @@
     document.addEventListener('click', function (e) {
       var pin = e.target.closest('[data-stop-id]');
       if (pin) {
-        state.selectedStop = pin.getAttribute('data-stop-id');
-        renderRouteMap();
+        selectStop(pin.getAttribute('data-stop-id'));
+        var cards = document.getElementById('chapter-cards');
+        var card = cards.querySelector('.is-active');
+        cards.scrollTo({ left: card.offsetLeft - (cards.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' });
         return;
       }
 
@@ -1752,6 +1936,21 @@
       if (e.key === 'ArrowLeft') stepPhotoViewer(-1);
     });
 
+    /* 手機左右滑卡片時，地圖跟著亮到那一站 */
+    var cardRow = document.getElementById('chapter-cards'), cardTimer = 0;
+    cardRow.addEventListener('scroll', function () {
+      clearTimeout(cardTimer);
+      cardTimer = setTimeout(function () {
+        if (cardRow.scrollWidth <= cardRow.clientWidth + 4) return;
+        var mid = cardRow.scrollLeft + cardRow.clientWidth / 2, best = null, gap = Infinity;
+        cardRow.querySelectorAll('[data-card]').forEach(function (c) {
+          var g = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+          if (g < gap) { gap = g; best = c; }
+        });
+        if (best) selectStop(best.getAttribute('data-card'));
+      }, 110);
+    }, { passive: true });
+
     var dayTablist = document.getElementById('day-tablist');
     dayTablist.addEventListener('scroll', updateTabsScrollButtons, { passive: true });
     window.addEventListener('resize', updateTabsScrollButtons, { passive: true });
@@ -1931,9 +2130,7 @@
 
   /* 旅途中打開網頁，直接翻到當天 */
   (function openToday() {
-    var now = new Date();
-    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var n = Math.round((today - parseDate(state.startDate)) / 86400000) + 1;
+    var n = vietnamNow().day;
     if (n >= 1 && n <= 9) state.activeDay = n;
   })();
 
@@ -1952,5 +2149,9 @@
   bindEvents();
   setupScrollEffects();
   initChartsWhenReady();
-  LIVE.start();
+  phrase(document);
+  if (state.activeDay > 1) scrollActiveDayTabIntoView('auto');
+  keepTodayFresh();
+  setupOffline();
+  LIVE.start(document.body.classList.contains('is-on-trip'));
 })();

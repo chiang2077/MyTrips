@@ -1,12 +1,13 @@
 /* 北越九日漫旅｜活的水墨
    1. 首屏：照片與水墨版即時交融（WebGL）。墨從水面往上暈，手指或滑鼠劃過的地方化成畫；遠近分層、流霧、水光。
    2. 照片現身與換日：墨漬暈開。
-   3. 頁尾：滑到時蓋上「長肜旅行社」印章。
+   3. 滿版段落：水墨畫隨捲動暈成實景。
+   4. 頁尾：滑到時蓋上「長肜旅行社」印章。
    瀏覽器不支援、使用者要求減少動態或節省流量時，全部退回靜態畫面，內容不受影響。 */
 window.VN_LIVING = (function () {
   'use strict';
 
-  var V = '?v=20261223e';
+  var V = '?v=20261223f';
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var thrifty = navigator.connection && navigator.connection.saveData;
   var hasIO = typeof IntersectionObserver !== 'undefined';
@@ -281,6 +282,44 @@ window.VN_LIVING = (function () {
     });
   }
 
+  /* ---------- 滿版段落：先看到畫，捲到中間時實景從墨裡暈出來 ---------- */
+  function peaks() {
+    var list = Array.prototype.slice.call(document.querySelectorAll('.peak[data-paint]'));
+    if (calm || thrifty || !hasIO || !window.CSS || !(CSS.supports('mask-size', '10%') || CSS.supports('-webkit-mask-size', '10%'))) return;
+    var near = [], queued = false;
+    function step() {
+      queued = false;
+      var vh = window.innerHeight;
+      near = near.filter(function (el) {
+        var r = el.getBoundingClientRect(), from = vh * .62, to = Math.min((vh - r.height) / 2, vh * .1);
+        var p = Math.min(1, Math.max(0, (from - r.top) / (from - to)));
+        if (p >= 1) { el.classList.remove('is-painted'); return false; }
+        el.style.setProperty('--p', Math.max(p, +el.style.getPropertyValue('--p') || 0).toFixed(3));
+        return true;
+      });
+    }
+    function queue() { if (!queued && near.length) { queued = true; requestAnimationFrame(step); } }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var el = e.target;
+        if (el.getBoundingClientRect().top < window.innerHeight * .1) return;
+        loadImage('art/paint-' + el.getAttribute('data-paint') + '.webp' + V).then(function (im) {
+          im.className = 'peak-paint';
+          im.alt = '';
+          el.insertBefore(im, el.firstChild);
+          el.classList.add('is-painted');
+          near.push(el);
+          queue();
+        }).catch(function () { /* 畫沒載到就直接看照片 */ });
+      });
+    }, { rootMargin: '80% 0px' });
+    list.forEach(function (el) { io.observe(el); });
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue, { passive: true });
+  }
+
   /* ---------- 換頁墨暈：新的一天從手指按下的地方暈開 ---------- */
   var from = null;
   document.addEventListener('pointerdown', function (e) { from = { x: e.clientX, y: e.clientY, t: Date.now() }; }, { passive: true, capture: true });
@@ -317,10 +356,13 @@ window.VN_LIVING = (function () {
     }, { threshold: .6 }).observe(seal);
   }
 
-  function start() {
-    inkTitle();
+  /* 旅途中首屏是當天資訊，不跑即時水墨，省電也省流量 */
+  function start(onTrip) {
     stamp();
+    peaks();
     scanPhotos();
+    if (onTrip) return;
+    inkTitle();
     startHero();
   }
 
