@@ -1,6 +1,6 @@
 # 河內 27 站每站自己的圖＋水墨畫風重做
 
-- status：🟡 待使用者下令合併
+- status：🟡 已合併進 main 上線（PR #100）；待真實手機實看、部分店家照片待補查
 - assignee：Claude（公司機自行動手）
 - lead：Claude
 - branch：feat/2027vietnam-shop-ink
