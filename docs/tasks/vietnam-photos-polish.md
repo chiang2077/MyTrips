@@ -1,6 +1,6 @@
 # 越南頁：真實照片補齊、日出稻浪、夜色移進第 6 天
 
-- status：🟡 交審（待使用者看過後下令合併）
+- status：🟡 已合併進 main（PR #103，2026-12-24 使用者下令），待真實手機實看
 - assignee：Claude（公司機自行動手）
 - lead：Claude
 - branch：feat/2027vietnam-photos-polish
