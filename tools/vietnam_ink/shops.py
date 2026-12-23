@@ -1,32 +1,34 @@
-"""河內店家的寫意水墨（240×160 畫布）：一店一張，畫該店的招牌，不畫店面。
+"""河內店家的寫意水墨（240×160 畫布）：一站一張。店家畫招牌，不畫店面；古蹟畫建築。
 
 大筆帶飛白、濕筆暈開、輪廓不描滿、背景留白。重畫：python tools/vietnam_ink/build.py shop
 """
+from pathlib import Path
+
 from xieyi import *
 
 
 # ---- 一店一張 ----
 def blackbird(g):
-    """枝頭一隻黑鳥，旁邊幾顆咖啡果。"""
-    mist(g, 150, 70, 74, 48)
-    branch(g, 'M22 126Q70 112 104 108T168 90T226 54', (8, 5, 1.6))
-    brush(g, 'M118 105q14 10 30 8', (3, 2, .6), (74, 60, 52), .9, .7)
-    for a in ((172, 88, 34, -70), (186, 80, 30, 22), (150, 98, 32, 62), (62, 114, 34, -118), (52, 117, 30, 40), (208, 66, 26, -96)):
-        leaf(g, *a, c=JADE)
-    for x, y in ((158, 102), (166, 99), (161, 110)):
-        wet(g, ell(x, y, 4.2), VERMILION, .95, .6, edge=.5); g.dabs([(x + 1, y + 2.6)], 1.5, INK, .9, .9)
-    # 鳥：尾、背、腹、翅、頭
-    brush(g, 'M100 92Q80 112 64 134', (9, 8, 3), INK, 1.2, .55, .3)
-    brush(g, 'M96 94Q84 108 74 122', (5, 6, 1), INK, 1.0, .8, .3)
-    bd = 'M128 50C112 54 97 72 94 96c12 9 28 5 35-8 5-10 8-24 8-32-2-5-5-7-9-6Z'
-    wet(g, bd, INK, .85, 1.6, var=.95); drop(g, 108, 84, 11, INDIGO, .7); drop(g, 126, 66, 7, INK, .8)
-    brush(g, 'M122 62Q100 74 88 106', (7, 15, 3), INK, 1.1, .75, .25)
-    brush(g, 'M126 70Q108 84 97 106', (4, 9, 2), INDIGO, .9, .8, .3)
-    wet(g, ell(132, 47, 11, 10), INK, 1.15, 1.2, var=.6)
-    g.knock(ell(135.5, 45, 2.5), .1); wet(g, ell(135.5, 45, 2.4), GAMBOGE, 1, 0); g.dabs([(136, 45)], 2.0, INK, 1.6, .9)
-    brush(g, 'M141 45L156 48', (5, 3.4, .6), OCHRE, 1.3, .2, .05); line(g, 'M141 46.500L156 48', .7)
-    line(g, 'M117 98l1 9-5 2M118 107l5 1M125 95l2 9-4 3M127 104l6 0', 1.3, BROWN)
-    g.splash(26, INK, (.5, 2), (30, 40, 90, 100), .35)
+    """咖啡杯緣停一隻黑鳥，桌上幾顆烘好的豆子。"""
+    mist(g, 116, 84, 82, 46)
+    x, y, r = 116, 84, 42
+    p = ell(x + 2, y + 45, 64, 12); under(g, x + 6, y + 55, 50); g.knock(p, .3); wet(g, p, SHADE, .24, 0, edge=.6); brush(g, f'M{x-40} {y+52}Q{x+10} {y+62} {x+54} {y+49}', (2, 5, 2), INDIGO, .7, .6, .5); line(g, f'M{x-62} {y+45}A64 12 0 0 0 {x+66} {y+45}', 1.8); line(g, f'M{x-62} {y+45}A64 12 0 0 1 {x-30} {y+35}', 1.1)
+    brush(g, f'M{x+r-3} {y+10}C{x+r+26} {y+2} {x+r+24} {y+34} {x+r-9} {y+31}', (5, 6, 4), INDIGO, .75, .4, .3); line(g, f'M{x+r-1} {y+7}C{x+r+31} {y-2} {x+r+28} {y+39} {x+r-10} {y+34}', 1.4)
+    bowl(g, x, y, r, 44, ry=.27); m = filling(g, x, y, r * .94, (86, 50, 34), 1.15, .27)
+    brush(g, f'M{x-24} {y+1}Q{x-4} {y+9} {x+18} {y+2}', (2, 5, 1), (214, 160, 100), .9, .4, .6, m); rim(g, x, y, r, .27)
+    # 鳥：尾、背、翅、頭，腳抓著杯緣
+    with g.at(178, -8, .86, 0, -.86):       # 站左邊、面朝左：手機版右上角是換頁按鈕
+        line(g, 'M117 98l1 11-5 2M118 108l6 1M126 95l2 13-5 2M127 107l6 1', 1.5, BROWN)
+        bd = 'M128 50C112 54 97 72 94 96c12 9 28 5 35-8 5-10 8-24 8-32-2-5-5-7-9-6Z'
+        g.knock(bd, .4); g.knock(ell(132, 47, 11, 10), .4)
+        brush(g, 'M100 90Q84 104 66 112', (9, 8, 3), INK, 1.2, .55, .3); brush(g, 'M96 92Q84 100 74 103', (5, 6, 1), INK, 1.0, .8, .3)
+        wet(g, bd, INK, .85, 1.0, var=.95); drop(g, 108, 84, 11, INDIGO, .7); drop(g, 126, 66, 7, INK, .8)
+        brush(g, 'M122 62Q100 74 88 106', (7, 15, 3), INK, 1.1, .75, .25); brush(g, 'M126 70Q108 84 97 106', (4, 9, 2), INDIGO, .9, .8, .3)
+        wet(g, ell(132, 47, 11, 10), INK, 1.15, .8, var=.6)
+        g.knock(ell(135.5, 45, 2.5), .1); wet(g, ell(135.5, 45, 2.4), GAMBOGE, 1, 0); g.dabs([(136, 45)], 2.0, INK, 1.6, .9)
+        brush(g, 'M141 45L156 48', (5, 3.4, .6), OCHRE, 1.3, .2, .05); line(g, 'M141 46.500L156 48', .7)
+    beans(g, ((188, 126, 24), (202, 118, -30), (206, 132, 62), (34, 122, -18), (42, 134, 40)))
+    steam(g, (122, 136), 66, 34)
 
 
 def pho_10(g):
@@ -414,17 +416,115 @@ def thanh_van(g):
     steam(g, (166, 182), 34, 26)
 
 
+def cha_ca(g):
+    """炭爐上一鍋薑黃魚，大把蒔蘿與青蔥。"""
+    mist(g, 118, 76, 82, 46)
+    b = 'M78 104L88 138H148L158 104Z'; under(g, 122, 140, 40); g.knock(b, .4); m = g.mask(b, .4); wet(g, b, CLAY, .9, .3, grad=(0, .6, 1.4)); brush(g, 'M150 106L140 138', (8, 14, 8), INK, .55, .7, .7, m)
+    o = 'M106 136V126Q118 114 130 126V136Z'; g.knock(o); wet(g, o, INK, 1.0, 0); g.dabs([(112, 132), (119, 129), (125, 133), (117, 134)], (3, 5), VERMILION, 1.4, .8); wet(g, ell(118, 132, 9, 4), GAMBOGE, .5, 1.5)
+    line(g, 'M78 104L88 138H148L158 104', 1.8)
+    x, y, r = 118, 82, 70; b = r * .33; d = f'M{x-r} {y}C{x-r*.9} {y+24} {x-r*.5} {y+33} {x} {y+33}S{x+r*.9} {y+24} {x+r} {y}A{r} {b} 0 0 1 {x-r} {y}Z'
+    for q in (-1, 1): brush(g, f'M{x+q*(r-3)} {y-3}q{q*17}-7 {q*15} 5t{-q*16} 7', (3.4, 4, 3), DEEP, 1, .4, .2)
+    g.knock(d, .3); m = g.mask(d, .3); wet(g, d, DEEP, .85, .2, var=.9); brush(g, f'M{x-r*.8} {y+15}Q{x-10} {y+32} {x+r*.6} {y+20}', (2, 5, 1), SHADE, .5, .7, .6, m)
+    line(g, f'M{x-r} {y}C{x-r*.9} {y+24} {x-r*.5} {y+33} {x} {y+33}S{x+r*.9} {y+24} {x+r} {y}', 1.8)
+    f = filling(g, x, y, r * .95, (226, 172, 74), .62, .33)
+    for a in ((96, 80, 34, -164), (104, 84, 38, -140), (120, 86, 40, -112), (130, 84, 40, -84), (140, 86, 40, -58), (150, 86, 34, -30), (142, 88, 32, -8), (112, 86, 36, -96), (128, 90, 38, -36)): dill(g, *a, c=LEAF)
+    for x0, y0, a in ((88, 72, -30), (112, 68, 14), (150, 74, -18), (164, 84, 30), (74, 84, 8), (132, 96, -4)):
+        with g.at(x0, y0, 1, a): brush(g, 'M-9 0Q0-2 10 0', (3.4, 3.6, 3), LEAF, 1.05, .3, .2); line(g, 'M-9-1.600Q0-3.500 10-1.600', .6)
+    for x0, y0, a, z in ((74, 78, -12, .95), (98, 74, 8, .9), (88, 91, 4, 1.05), (115, 94, -8, 1.05), (143, 92, 10, 1.0)):
+        with g.at(x0, y0, z, a):
+            e = 'M-16-5L-8-10 9-9 16-4 14 5 4 9-12 7-17 2Z'; g.knock(e, .7); k = g.mask(e, .7); wet(g, e, (246, 206, 104), 1.0, .2, edge=.6)
+            sd = 'M-17 2L-2 1 15-2 14 5 4 9-12 7Z'; wet(g, sd, CLAY, .85, .3, k); brush(g, 'M-14 5Q0 9 13 3', (2, 5, 1), INK, .7, .7, .4, k)
+            g.ink('M-10-8q4 3 2 9M-3-9q4 4 2 10M4-9q4 4 2 9M10-8q3 3 2 6', .7, CLAY, .95, .4, clip=k); brush(g, 'M-14-5Q-4-10 10-8', (1, 3, 1), CLAY, .8, .7, .3, k)
+            line(g, 'M-16-5L-8-10 9-9 16-4 14 5 4 9-12 7-17 2Z', 1.2); line(g, 'M-17 2L-2 1 15-3', .8)
+    dill(g, 96, 84, 26, -28, LEAF); dill(g, 124, 86, 26, 176, LEAF)
+    g.dabs([(g.r.uniform(66, 170), g.r.uniform(68, 100)) for _ in range(18)], (1.6, 2.8), (250, 238, 206), 1.0, .6, clip=f); rim(g, x, y, r, .33, 1.5); steam(g, (82, 164), 50, 30)
+
+
+def thang_long(g):
+    """昇龍皇城端門：磚牆三拱，黃牆城樓兩層飛簷。"""
+    mist(g, 118, 62, 92, 42)
+    tree(g, 40, 88, .95, JADE); tree(g, 198, 90, 1.15, LEAF, ((-13, -24, 12, 7), (8, -30, 14, 8), (-3, -41, 11, 7)))
+    for x, h in ((66, 44), (86, 30)):
+        line(g, f'M{x} 88V{h}', 1.0); f = f'M{x} {h+1}q-5-3-8 1t-7 1q1 5-1 10 4-2 8 0t8-1Z'; wet(g, f, VERMILION, 1.1, .2); line(g, f[:-1], .7)
+    # 城樓
+    w1 = wall(g, 'M92 66H150V89H92Z', GAMBOGE, .85, brick=0); brush(g, 'M146 66V88', (5, 9, 5), OCHRE, .6, .6, .6, w1); line(g, 'M92 66V88M150 66V88', 1.2)
+    for x in (105, 121, 137): arch(g, x, 88, 9, 14)
+    eaves(g, 121, 66, 76, 11, CLAY); w2 = wall(g, 'M106 44H136V55H106Z', GAMBOGE, .85, brick=0); line(g, 'M106 45V55M136 45V55', 1.0); arch(g, 121, 55, 7, 9); eaves(g, 121, 45, 54, 12, CLAY)
+    brush(g, 'M109 32q-3-3-1-7M133 32q3-3 1-7', (2.4, 2, .6), INK, 1, .3, .1)
+    # 磚牆與女牆
+    m = wall(g, 'M22 90Q118 86 218 91L222 130Q118 133 18 130Z', (172, 134, 104), .85, 4.6, brick=.45); brush(g, 'M210 92L216 130', (8, 16, 9), INK, .4, .8, .9, m)
+    brush(g, 'M20 90Q118 85.500 220 91', (4, 4, 4), GAMBOGE, .9, .5, .3); line(g, 'M20 87.500Q118 83 220 88.500', 1.2); line(g, 'M20 93Q118 88.500 220 94', 1.1); g.ink(''.join(f'M{x} {88-2.2*math.sin(math.pi*(x-20)/200):.1f}v4' for x in range(28, 216, 9)), .8, INK, .8, .5)
+    for x, w, h in ((74, 14, 23), (120, 19, 30), (166, 14, 23)): arch(g, x, 131, w, h, trim=(206, 190, 160), tw=3.4)
+    line(g, 'M20 92L17 130', 1.4); line(g, 'M219 93L223 130', 1.8); brush(g, 'M14 133Q100 137 226 132', (3, 6, 1), SHADE, .5, .8, .6)
+    for x in (45, 195): tree(g, x, 136, .55, JADE)
+
+
+def women_museum(g):
+    """女子的日常：斗笠、扁擔與兩籃花。"""
+    mist(g, 118, 78, 84, 46)
+    brush(g, 'M30 44Q118 24 210 46', (4, 6, 4), OCHRE, 1.05, .5, .2); line(g, 'M30 46Q118 27 210 48', 1.1)
+    for x, y, c in ((56, 112, ROUGE), (182, 114, GAMBOGE)):
+        t = 41 if x < 100 else 42; line(g, f'M{x} {t}L{x-28} {y}M{x} {t}L{x+28} {y}M{x} {t}L{x+4} {y-6}', .9, BROWN)
+        b = f'M{x-30} {y}Q{x-26} {y+22} {x-12} {y+22}H{x+12}Q{x+26} {y+22} {x+30} {y}Z'; under(g, x + 3, y + 24, 24); g.knock(b, .3); m = g.mask(b, .3); wet(g, b, (206, 160, 98), .95, .3, grad=(0, .6, 1.35))
+        g.ink(''.join(f'M{x-30+i*5} {y}l{4-i*.6:.1f} 23M{x-30+i*5+2.5} {y}l{-3+(12-i)*.5-3:.1f} 23' for i in range(13)) + f'M{x-29} {y+8}q29 7 58 0M{x-25} {y+15}q25 6 50 0', .7, BROWN, .9, .5, clip=m); brush(g, f'M{x+25} {y+3}Q{x+20} {y+20} {x+4} {y+22}', (4, 9, 3), INK, .5, .7, .7, m)
+        for a in ((x - 16, y - 2, 24, -150), (x + 16, y - 2, 24, -34), (x, y - 6, 24, -100), (x + 7, y - 4, 23, -64), (x - 9, y - 3, 23, -122)): leaf(g, *a, c=JADE)
+        for q in ((x - 19, y - 6), (x - 7, y - 13), (x + 7, y - 12), (x + 19, y - 6), (x, y - 3)): g.knock(ell(*q, 7.4), 1.2, amt=.92)
+        blossoms(g, ((x - 19, y - 6), (x - 7, y - 13), (x + 7, y - 12), (x + 19, y - 6), (x, y - 3)), c, 1.05)
+        line(g, f'M{x-31} {y}Q{x} {y+8} {x+31} {y}', 2.0); line(g, f'M{x-30} {y+2}Q{x-26} {y+22} {x-12} {y+22}H{x+12}Q{x+26} {y+22} {x+30} {y+2}', 1.4)
+    # 斗笠擱在中間
+    h = 'M119 72L156 120Q119 134 82 120Z'; under(g, 122, 130, 32); g.knock(h, .3); m = g.mask(h, .3); wet(g, h, (232, 208, 150), .85, .3, grad=(0, .6, 1.3)); brush(g, 'M122 76Q142 100 148 121', (3, 14, 8), OCHRE, .6, .6, .8, m)
+    g.ink(''.join(f'M119 72L{82+i*3.36:.1f} {120+7*math.sin(math.pi*i/22):.1f}' for i in range(1, 22)), .5, BROWN, .6, .6, (.3, .5), clip=m)
+    g.ink(''.join(f'M{119-37*t:.1f} {72+48*t:.1f}Q119 {72+48*t+13*t:.1f} {119+37*t:.1f} {72+48*t:.1f}' for t in np.linspace(.18, .9, 8)), .65, BROWN, .8, .4, clip=m)
+    line(g, 'M119 71L82 120', 1.4); line(g, 'M119 71L156 120', 1.9); line(g, 'M82 120Q119 134 156 120', 2.0); brush(g, 'M88 123Q74 140 96 141T124 134', (2, 3.4, 1), ROUGE, 1.05, .3, .3)
+
+
+def hoa_lo(g):
+    """火爐監獄：黃牆黑拱門，門前老欖仁樹。"""
+    mist(g, 118, 76, 88, 50)
+    w = 'M48 26Q118 23 194 27L196 128Q118 131 46 128Z'; m = wall(g, w, GAMBOGE, .85, 13, 24, .22); brush(g, 'M188 30L190 126', (9, 17, 10), OCHRE, .6, .7, .9, m)
+    for x, a in ((52, 0), (160, 0)):                 # 兩側亂石牆
+        d = f'M{x} 72H{x+30}V126H{x}Z'; g.knock(d, .6); k = g.mask(d, .5); wet(g, d, STONE, .75, .3, var=.95)
+        for i in range(5):
+            for j in range(4): q = (x + 4 + j * 7.6 + (i % 2) * 3 + g.r.normal(0, 1), 77 + i * 10.5 + g.r.normal(0, 1.4)); t = np.sort(g.r.uniform(0, 6.28, 6)); e = 'M' + 'L'.join(f'{q[0]+4.8*math.cos(v):.1f} {q[1]+6*math.sin(v):.1f}' for v in t) + 'Z'; wet(g, e, OCHRE if g.r.random() < .4 else SHADE, .3, 0, k); line(g, e, .9, INK, .8, .5, k)
+        line(g, d[:-1], 1.0)
+    for x in (54, 100, 162):                         # 綠百葉窗
+        g.knock(box(x, 34, 26, 26), .2); wet(g, box(x, 34, 26, 26), INK, .85, 0)
+        for q in (x, x + 17): b = box(q, 34, 9, 26); g.knock(b, .2); wet(g, b, JADE, 1.05, 0); line(g, b, .9); g.ink(''.join(f'M{q+1} {37+i*3}h7' for i in range(8)), .6, INK, .75, .4)
+        brush(g, f'M{x-3} 62H{x+29}', (3, 3, 3), OCHRE, .8, .5, .2)
+    line(g, 'M44 30Q118 26 198 31', 1.8); brush(g, 'M42 28Q118 24 200 29', (4, 5, 4), OCHRE, .8, .5, .3); line(g, 'M47 30L45 128', 1.2); line(g, 'M195 31L197 128', 1.9)
+    o = 'M88 129V98A32 32 0 0 1 152 98V129Z'; g.knock(o, .3); wet(g, o, DEEP, 1.25, .2, var=.6); line(g, o[:-1], 1.8); g.knock('M99 129V99A21 21 0 0 1 141 99V129Z', .2, amt=.8)
+    k = arch(g, 120, 129, 40, 50, (62, 48, 40)); fan = ''.join(f'M120 99L{120+20*math.cos(t):.1f} {99-20*math.sin(t):.1f}' for t in np.linspace(.25, 2.89, 7)) + 'M100 99h40'; lift(g, fan, 1.5, k, .8)
+    dv = 'M104 129V103H118V129Z'; wet(g, dv, OCHRE, .55, 0); lift(g, 'M121 104V129', 1.6, k, .75)
+    g.ink(''.join(f'M{120+26.5*math.cos(t):.1f} {98-26.5*math.sin(t):.1f}L{120+30*math.cos(t):.1f} {98-30*math.sin(t):.1f}' for t in np.linspace(.1, 3.04, 15)), .7, SHADE, .9, .3)
+    brush(g, 'M34 132Q118 136 212 131', (4, 7, 1), SHADE, .5, .8, .7)
+    branch(g, 'M218 134Q208 92 214 62T192 16', (8, 5, 1.6)); branch(g, 'M212 70Q222 58 228 50', (3, 2.4, .8))
+    for a in ((196, 20, 24, -160), (196, 18, 24, -60), (204, 30, 24, 170), (208, 34, 22, -10), (226, 52, 20, -70), (222, 60, 18, 40), (212, 50, 20, 200)): leaf(g, *a, w=.46, c=VERMILION if a[3] in (-60, 110, 30) else LEAF)
+    for x in (78, 160): pot = f'M{x-6} 124h12l-2 8h-8Z'; tree(g, x, 125, .5, JADE); g.knock(pot); wet(g, pot, CLAY, 1.1, 0); line(g, pot[:-1], 1.0)
+
+
 SHOPS = {'hanoia-pc': hanoia_pc, 'hanoia-house': hanoia_house, 'hien-van': hien_van, 'bat-trang': bat_trang, 'kilomet109': kilomet109, 'craft-link': craft_link,
          'tanmy': tanmy, 'silky': silky, 'oriberry': oriberry, 'loading-t': loading_t, 'blackbird': blackbird, 'trung-nguyen': trung_nguyen,
          'annes': annes, 'star-kitchen': star_kitchen, 'vehanoi-spa': vehanoi_spa, 'luk-lak': luk_lak, 'dac-kim': dac_kim,
-         'dong-thinh': dong_thinh, 'xoi-yen': xoi_yen, 'pho-10': pho_10, 'thanh-van': thanh_van}
-SPARE = {'marou': marou, 'trang-tien': trang_tien}       # 已找到實景照，畫留著備用
+         'dong-thinh': dong_thinh, 'xoi-yen': xoi_yen, 'pho-10': pho_10, 'thanh-van': thanh_van,
+         'marou': marou, 'trang-tien': trang_tien, 'cha-ca': cha_ca, 'thang-long': thang_long, 'women-museum': women_museum, 'hoa-lo': hoa_lo}
+
+
+# 圓形小圖：從同一張畫裡取主角特寫 (中心 x, 中心 y, 邊長)，大圖改了小圖會跟著改
+MINI = {'hanoia-pc': (118, 92, 96), 'hanoia-house': (127, 76, 74), 'hien-van': (112, 88, 100), 'bat-trang': (110, 86, 112), 'kilomet109': (113, 86, 118), 'craft-link': (118, 83, 92),
+        'tanmy': (118, 78, 84), 'silky': (105, 76, 100), 'marou': (138, 90, 100), 'oriberry': (116, 67, 84), 'loading-t': (112, 84, 100), 'blackbird': (108, 76, 132),
+        'trung-nguyen': (117, 82, 110), 'annes': (124, 92, 92), 'star-kitchen': (100, 86, 92), 'trang-tien': (108, 84, 106), 'thang-long': (122, 66, 82), 'women-museum': (119, 98, 78),
+        'hoa-lo': (120, 98, 80), 'vehanoi-spa': (115, 98, 104), 'luk-lak': (125, 104, 100), 'cha-ca': (118, 90, 124), 'dac-kim': (97, 98, 94), 'dong-thinh': (116, 76, 106),
+        'xoi-yen': (115, 82, 108), 'pho-10': (116, 84, 106), 'thanh-van': (101, 100, 96)}
 
 
 def paint_shop(name, out):
     g = Ink(240, 160, 5, sum(map(ord, name)) + 11)
     with g.at(9.6, 8, .92):          # 四周留邊：手機版會裁掉左右各一成
-        (SHOPS | SPARE)[name](g)
+        SHOPS[name](g)
     a = g.rgb(PAPER, .07)
     im = Image.fromarray((a * 255 + .5).astype(np.uint8)).resize((1080, 720), Image.LANCZOS)
     im.save(out, 'WEBP', quality=74, method=6)
+    x, y, n = MINI[name]
+    k = im.width / 240
+    im.crop([round(v * k) for v in (x - n / 2, y - n / 2, x + n / 2, y + n / 2)]).resize((160, 160), Image.LANCZOS).save(
+        Path(out).with_name(f'mini-{name}.webp'), 'WEBP', quality=80, method=6)
