@@ -1326,12 +1326,6 @@
     { id: 'gift', label: '質感好禮', art: 'gift' },
     { id: 'wellness', label: '舒壓洗頭', art: 'spa' }
   ];
-  var GUIDE_ART_BY_ID = { 'women-museum': 'museum', 'hoa-lo': 'museum' };
-  /* 背景：這幾站有實景或那道菜的照片，標出是什麼；其餘每站一張自己的招牌水墨（art/shop-店名），不畫店面 */
-  var GUIDE_PHOTO = {
-    marou: ['img/marou', 'Maison Marou 店面'], 'trang-tien': ['img/trang-tien', 'Trang Tien Plaza'],
-    'cha-ca': ['img/cha-ca', '薑黃烤魚'], 'thang-long': ['img/thang-long', '昇龍皇城'], 'women-museum': ['img/women-museum', '越南婦女博物館'], 'hoa-lo': ['img/hoa-lo', '火爐監獄']
-  };
   var guideItems = [];
 
   function guideShortName(g) { return stayNameZh(g); }
@@ -1349,8 +1343,6 @@
 
   function renderGuide() {
     var all = guideSorted();
-    var artOf = {};
-    GUIDE_CATS.forEach(function (c) { artOf[c.id] = c.art; });
     guideItems = all.filter(function (g) {
       if (state.guideCat === 'wishlist') return state.wishlist.indexOf(g.id) !== -1;
       return state.guideCat === 'all' || g.cat === state.guideCat;
@@ -1377,7 +1369,7 @@
       return (
         '<article class="guide-item" data-guide-id="' + g.id + '">' +
           '<div class="guide-top">' +
-            ART.icon(GUIDE_ART_BY_ID[g.id] || artOf[g.cat], 'guide-art') +
+            ART.mini(g.id, 'guide-art') +
             '<span class="guide-meta">' + escapeHtml(g.badge) + '・' + escapeHtml(g.day) + '</span>' +
             wishButton(g) +
           '</div>' +
@@ -1427,16 +1419,11 @@
     if (how) grid.scrollTo({ left: i * grid.clientWidth, behavior: how });
     if (!g) return;
     state.guideId = g.id;
-    var sc = GUIDE_PHOTO[g.id] || ['art/shop-' + g.id];
     var fig = document.getElementById('guide-scene');
-    if (fig.getAttribute('data-scene') === sc[0]) return;
-    fig.setAttribute('data-scene', sc[0]);
-    fig.classList.toggle('is-ink', !GUIDE_PHOTO[g.id]);
+    if (fig.getAttribute('data-scene') === g.id) return;
+    fig.setAttribute('data-scene', g.id);
     var old = fig.querySelectorAll('img');
-    fig.insertAdjacentHTML('afterbegin', '<img src="' + sc[0] + '.webp" alt="" decoding="async" loading="lazy">');
-    var cap = fig.querySelector('figcaption') || fig.appendChild(document.createElement('figcaption'));
-    cap.textContent = sc[1] || '';
-    cap.hidden = !sc[1];
+    fig.insertAdjacentHTML('afterbegin', ART.shop(g.id));
     old.forEach(function (o) { o.classList.add('is-leaving'); setTimeout(function () { o.remove(); }, 620); });
   }
 

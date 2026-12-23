@@ -37,12 +37,14 @@ CELLS = [
     ('blossoms 沒骨花', lambda g: [branch(g, 'M8 56Q40 48 86 16'), blossoms(g, ((34, 44), (54, 34), (70, 24)), ROUGE, 1.2)]),
     ('lift 蠟染留白', _lift), ('hill 皴筆山石', _hill), ('mist 淡墨托底', lambda g: [mist(g, 48, 36, 34, 18, k=.4), brush(g, 'M30 40q18-14 38-2', 8, INK, 1)]),
     ('bowl 青花碗', lambda g: [bowl(g, 48, 26, 34, 30), filling(g, 48, 26, 32, OCHRE), rim(g, 48, 26, 34)]), ('lotus 荷花', lambda g: lotus(g, 48, 54, 1.5)),
+    ('wall 破墨牆／arch 拱門', lambda g: [wall(g, 'M8 14H88V60H8Z', OCHRE, .7), arch(g, 48, 60, 20, 34, trim=CREAM_)]), ('eaves 飛簷', lambda g: [eaves(g, 48, 30, 58, 14, CLAY), eaves(g, 48, 58, 82, 14, CLAY)]),
+    ('tree 點葉樹', lambda g: [tree(g, 32, 62, 1.1), tree(g, 70, 62, .8, LEAF)]), ('dill 蒔蘿／beans 豆', lambda g: [dill(g, 10, 56, 50, -38), dill(g, 34, 60, 44, -62), beans(g, ((70, 48, 20), (82, 56, -30)), 1.1)]),
 ]
 
 
 def main():
     font = next((p for p in ('C:/Windows/Fonts/msjh.ttc', '/System/Library/Fonts/PingFang.ttc') if Path(p).exists()), None)
-    sheet = Image.new('RGB', (4 * 300, 3 * 250), PAPER)
+    sheet = Image.new('RGB', (4 * 300, 4 * 250), PAPER)
     for i, (name, f) in enumerate(CELLS):
         g = Ink(96, 70, 5, i + 3)
         f(g)

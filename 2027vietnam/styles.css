@@ -3389,37 +3389,24 @@ p, li {
 }
 
 .guide-scene {
+  --edge: 57%;
   position: absolute;
   inset: 0;
   margin: 0;
+  background: linear-gradient(180deg, #FAF5E9 calc(var(--edge) - 12%), var(--deep) var(--edge));
 }
 
 .guide-scene img {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 62%;
+  height: calc(var(--edge) + 1%);
   object-fit: cover;
 }
 
 .guide-scene::after {
   content: "";
   position: absolute;
-  inset: 20% 0 0;
-  background: linear-gradient(180deg, rgba(18, 46, 42, 0), rgba(18, 46, 42, 0.88) 31%, var(--deep) 48%);
-}
-
-/* 水墨圖留住整片紙，不壓暗；畫到底邊才接上深色卡 */
-.guide-scene.is-ink {
-  --edge: 57%;
-  background: linear-gradient(180deg, #FAF5E9 calc(var(--edge) - 12%), var(--deep) var(--edge));
-}
-
-.guide-scene.is-ink img {
-  height: calc(var(--edge) + 1%);
-}
-
-.guide-scene.is-ink::after {
   inset: 0;
   background: linear-gradient(180deg, rgba(18, 46, 42, 0) calc(var(--edge) - 12%), var(--deep) var(--edge));
 }
@@ -3427,19 +3414,6 @@ p, li {
 .guide-scene img.is-leaving {
   opacity: 0;
   transition: opacity 560ms var(--ease-out);
-}
-
-.guide-scene figcaption {
-  position: absolute;
-  z-index: 1;
-  top: 20px;
-  left: 16px;
-  padding: 3px 11px;
-  border-radius: 999px;
-  background-color: rgba(18, 46, 42, 0.72);
-  color: #FFFFFF;
-  font-size: var(--text-xs);
-  font-weight: 600;
 }
 
 .guide-deck {
@@ -3471,10 +3445,10 @@ p, li {
 }
 
 .guide-item .guide-art {
-  box-sizing: content-box;
-  padding: 7px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  background-color: #FFFAEE;
+  background-color: #FAF5E9;
 }
 
 .guide-item .guide-meta {
@@ -3673,7 +3647,7 @@ p, li {
   }
 
   /* 店名折成兩行時文字會往上長，畫提早收邊才不會壓到字 */
-  .guide-scene.is-ink {
+  .guide-scene {
     --edge: 43%;
   }
 }
@@ -3699,8 +3673,8 @@ p, li {
 }
 
 .ink-photo {
-  -webkit-mask: url("art/ink-blot.webp?v=20261223h") center / 0% no-repeat;
-  mask: url("art/ink-blot.webp?v=20261223h") center / 0% no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261223i") center / 0% no-repeat;
+  mask: url("art/ink-blot.webp?v=20261223i") center / 0% no-repeat;
 }
 
 .ink-photo.is-bloom {
@@ -3747,8 +3721,8 @@ p, li {
 .is-washing::view-transition-new(root) {
   animation: ink-wash 900ms cubic-bezier(0.42, 0, 0.3, 1) both;
   mix-blend-mode: normal;
-  -webkit-mask: url("art/ink-blot.webp?v=20261223h") no-repeat;
-  mask: url("art/ink-blot.webp?v=20261223h") no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261223i") no-repeat;
+  mask: url("art/ink-blot.webp?v=20261223i") no-repeat;
 }
 
 @keyframes ink-wash {
@@ -3834,8 +3808,8 @@ p, li {
 }
 
 .is-painted .peak-photo {
-  -webkit-mask: url("art/ink-blot.webp?v=20261223h") center / calc(var(--p) * 290%) auto no-repeat;
-  mask: url("art/ink-blot.webp?v=20261223h") center / calc(var(--p) * 290%) auto no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261223i") center / calc(var(--p) * 290%) auto no-repeat;
+  mask: url("art/ink-blot.webp?v=20261223i") center / calc(var(--p) * 290%) auto no-repeat;
 }
 
 .is-painted::before,

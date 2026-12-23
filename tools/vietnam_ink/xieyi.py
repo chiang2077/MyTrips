@@ -269,3 +269,94 @@ def smooth(p, n=90):
             a, b, c, d = p[i - 1:i + 3]
             out.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
     return np.array(out + [p[-2]])
+
+
+# ---- 建築：牆、拱、飛簷、樹 ----
+def wall(g, d, c=OCHRE, k=.6, course=5.0, joint=None, brick=.55, clip=None):
+    """破墨牆：濕筆鋪底、雨漬往下掛，再用斷續的短筆帶出磚縫，不畫滿。回傳牆的遮罩。"""
+    g.knock(d, .4)
+    m = g.mask(d, .5)
+    if clip is not None:
+        m = m * clip
+    wet(g, d, c, k, .3, m, var=.95, edge=.4)
+    p = np.concatenate([q for q, _ in flatten(d)])
+    (x0, y0), (x1, y1) = p.min(0), p.max(0)
+    for _ in range(int((x1 - x0) / 9)):                        # 雨漬
+        x = g.r.uniform(x0, x1); L = g.r.uniform(.3, .8) * (y1 - y0)
+        brush(g, f'M{x:.1f} {y0}q{g.r.normal(0,1.2):.1f} {L*.5:.1f} {g.r.normal(0,1.5):.1f} {L:.1f}', (3, g.r.uniform(4, 9), 1), INK if g.r.random() < .4 else SHADE, .24, .7, 1, m)
+    if brick:
+        s, j = '', joint or course * 2.1
+        for i, y in enumerate(np.arange(y0 + course, y1, course)):
+            for x in np.arange(x0 + (i % 2) * j / 2, x1, j):
+                if g.r.random() < brick:
+                    s += f'M{x:.1f} {y+g.r.normal(0,.3):.1f}h{j*g.r.uniform(.4,.95):.1f}'
+                if g.r.random() < brick * .6:
+                    s += f'M{x:.1f} {y-course+.6:.1f}v{course*.75:.1f}'
+        g.ink(s, .5, INK, .55, .75, (.7, .2), clip=m)
+    return m
+
+
+def arch(g, x, y, w, h, c=INK, trim=None, tw=4.0):
+    """拱門：門洞一團濃墨、下方透一點淡，外圈一筆石框。(x, y) 是門腳正中。"""
+    r = w / 2
+    d = f'M{x-r} {y}V{y-h+r}A{r} {r} 0 0 1 {x+r} {y-h+r}V{y}Z'
+    if trim:
+        o = f'M{x-r-tw/2} {y}V{y-h+r}A{r+tw/2} {r+tw/2} 0 0 1 {x+r+tw/2} {y-h+r}V{y}'
+        brush(g, o, (tw, tw, tw), trim, 1.1, .3, .15)
+    g.knock(d, .3)
+    wet(g, d, c, 1.05, .3, grad=(90, .55, 1.25), var=.7)
+    line(g, d[:-1], 1.1)
+    return g.mask(d, .3)
+
+
+def eaves(g, x, y, w, h, c=VERMILION, up=.26):
+    """飛簷：屋面一片濕彩，瓦溝順勢下拉，簷口一筆壓重，兩角往上挑。(x, y) 是簷口正中。"""
+    a, t, u = w / 2, w * .30, w * up * .5
+    d = f'M{x-t} {y-h}H{x+t}Q{x+a*.72} {y-h*.12} {x+a} {y-u}Q{x+a*.55} {y+1} {x} {y+1}T{x-a} {y-u}Q{x-a*.72} {y-h*.12} {x-t} {y-h}Z'
+    d = d.replace(f'T{x-a} {y-u}', f'Q{x-a*.55} {y+1} {x-a} {y-u}')
+    g.knock(d, .3); m = g.mask(d, .3)
+    wet(g, d, c, .9, .3, grad=(90, .7, 1.25))
+    s = ''.join(f'M{x+t*e:.1f} {y-h}Q{x+(t+a*.72)/2*e:.1f} {y-h*.4:.1f} {x+a*.92*e:.1f} {y+1:.1f}' for e in np.linspace(-1, 1, max(7, int(w / 4))))
+    g.ink(s, .7, INK, .75, .5, (.6, .3), clip=m)
+    line(g, f'M{x-a-1} {y-u-2}Q{x-a*.55} {y+1.6} {x} {y+1.4}', 2.0); line(g, f'M{x+a+1} {y-u-2}Q{x+a*.55} {y+1.6} {x} {y+1.4}', 2.4)
+    brush(g, f'M{x-t-2} {y-h-.4}Q{x} {y-h+1} {x+t+2} {y-h-.4}', (2.6, 2.4, 2.6), INK, 1, .4, .1)
+    return m
+
+
+def tree(g, x, y, s=1.0, c=JADE, pads=((-9, -26, 11, 6), (8, -31, 12, 7), (-1, -41, 9, 6)), n=26):
+    """點葉樹：樹幹兩筆，葉團先一片淡彩，再用大小墨點堆出來。pads 是葉團 (x, y, 寬, 高)。"""
+    with g.at(x, y, s):
+        top = min(p[1] for p in pads)
+        brush(g, f'M0 0Q-3 {top*.35} 1 {top*.62}T0 {top*.92}', (4.4, 2.8, 1), (74, 60, 52), 1, .6, .3)
+        for px, py, rx, ry in pads:
+            line(g, f'M0 {py*.55}Q{px*.4} {py*.8} {px} {py+ry*.3}', 1.4, (74, 60, 52))
+        for px, py, rx, ry in pads:
+            wet(g, ell(px, py, rx, ry), c, .75, 1.2, var=.95)
+            q = [(px + rx * r_ * math.cos(t), py + ry * r_ * math.sin(t)) for r_, t in zip(np.sqrt(g.r.random(n)) * 1.05, g.r.uniform(0, 6.28, n))]
+            g.dabs(q, (2.2, 4), c, .8, .55, ang=0)
+            g.dabs([p for p in q if p[1] > py - ry * .2], (1.8, 3.4), INK, .75, .55, ang=0)
+
+
+def dill(g, x, y, L, a, c=LEAF, k=1.0):
+    """蒔蘿：主梗分幾枝，每枝再散成一小撮細絲，像羽毛不像松針。"""
+    with g.at(x, y, 1, a):
+        line(g, f'M0 0Q{L*.5} {-L*.12} {L*.9} 0', 1.2, c, k)
+        s = ''
+        for i, t in enumerate(np.linspace(.28, .95, 6)):
+            q = (-1) ** i; bx, by = L * t, -L * .24 * t * (1 - t)
+            an = q * g.r.uniform(30, 62) * (1.15 - t); l = L * g.r.uniform(.24, .36)
+            ex, ey = bx + l * math.cos(math.radians(an)), by + l * math.sin(math.radians(an))
+            s += f'M{bx:.1f} {by:.1f}L{ex:.1f} {ey:.1f}'
+            for _ in range(9):
+                u = g.r.uniform(.35, 1); b = math.radians(an + g.r.normal(0, 42)); m = l * g.r.uniform(.25, .5)
+                px, py = bx + (ex - bx) * u, by + (ey - by) * u
+                s += f'M{px:.1f} {py:.1f}q{m*.5*math.cos(b):.1f} {m*.5*math.sin(b)-.6:.1f} {m*math.cos(b):.1f} {m*math.sin(b):.1f}'
+        g.ink(s, .85, c, 1.1 * k, .25, (.7, .15)); g.ink(s, .32, INK, .6 * k, .85, (.7, .1))
+
+
+def beans(g, pts, s=1.0):
+    """烘好的咖啡豆：一點濃赭，中間洗出一道彎縫。pts 是 (x, y, 角度)。"""
+    for x, y, a in pts:
+        with g.at(x, y, s, a):
+            e = ell(0, 0, 7, 4.6); under(g, 1, 5, 5); g.knock(e, .2); wet(g, e, (88, 50, 34), 1.2, .2); line(g, e, .9)
+            lift(g, 'M-6 .5Q-2-2.500 0 0T6-.5', 1.3, g.mask(e, .2), .8)
