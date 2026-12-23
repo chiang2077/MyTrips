@@ -1,13 +1,13 @@
 /* 北越九日漫旅｜活的水墨
-   1. 首屏：照片與水墨版即時交融（WebGL）。墨從水面往上暈，手指或滑鼠劃過的地方化成畫；遠近分層、流霧、水光。
+   1. 首屏：即時水墨（WebGL）。墨從右上淌下染成巨岩；流霧、水光、遠近分層；手指或滑鼠劃過留下淡墨。
    2. 照片現身與換日：墨漬暈開。
-   3. 滿版段落：水墨畫隨捲動暈成實景。
+   3. 滿版段落：稻浪由墨染金、海灣由畫變實景、夜色逐盞亮燈，都跟著捲動走。
    4. 頁尾：滑到時蓋上「長肜旅行社」印章。
    瀏覽器不支援、使用者要求減少動態或節省流量時，全部退回靜態畫面，內容不受影響。 */
 window.VN_LIVING = (function () {
   'use strict';
 
-  var V = '?v=20261223i';
+  var V = '?v=20261223j';
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var thrifty = navigator.connection && navigator.connection.saveData;
   var hasIO = typeof IntersectionObserver !== 'undefined';
@@ -30,36 +30,34 @@ window.VN_LIVING = (function () {
     'v=max(v,uInk*smoothstep(uR,uR*.25,d));gl_FragColor=vec4(clamp(v,0.,1.),0.,0.,1.);}'
   ].join('\n');
 
+  /* 首屏：墨從右上角淌下來，把白紙染成巨岩；山腳有霧在走、水面會動；手指劃過的地方留下一抹淡墨，慢慢化掉 */
   var SCENE = [
     'precision highp float;varying vec2 p;',
-    'uniform sampler2D uPhoto,uPaint,uDepth,uTrail;uniform vec2 uRes,uView;uniform float uAsp,uT,uGrow,uScroll;',
+    'uniform sampler2D uPaint,uDepth,uTrail;uniform vec2 uView;uniform float uAsp,uT,uGrow;',
+    'const vec3 PAPER=vec3(.976,.961,.914);',
     'float m(float x){return abs(mod(x,2.)-1.);}',
     'float n(vec2 q){return texture2D(uDepth,vec2(m(q.x),m(q.y))).b;}',
     'void main(){',
-    /* 與 CSS 的 object-fit:cover、object-position:center 56% 同一個裁切 */
-    'float ca=uRes.x/uRes.y;vec2 s=ca>uAsp?vec2(1.,uAsp/ca):vec2(ca/uAsp,1.);',
-    'vec2 uv=p*s+(1.-s)*vec2(.5,.56);',
-    'vec2 z=(uv-vec2(.5,.7))*.968+vec2(.5,.7);',
-    /* 遠近視差：近山動得多、遠山動得少 */
-    'float d=texture2D(uDepth,z).r;vec2 q=z-uView*(d-.25);d=texture2D(uDepth,q).r;q=z-uView*(d-.25);',
-    'vec4 g=texture2D(uDepth,q);float w=smoothstep(.3,.9,g.g);float near=clamp((q.y-.757)/.243,0.,1.);',
-    /* 水光 */
-    'float r1=n(vec2(q.x*3.+uT*.010,q.y*26.-uT*.045)),r2=n(vec2(q.x*5.-uT*.014,q.y*41.+uT*.036));',
-    'vec2 rip=vec2((r1-.5)*.010,(r2-.5)*.006)*w*(.25+near);',
-    'vec3 photo=texture2D(uPhoto,q+rip).rgb,paint=texture2D(uPaint,q+rip*.8).rgb;',
-    'photo+=w*pow(max(0.,r1*r2*2.4-.62),2.)*(1.4-near)*vec3(1.,.86,.6);',
-    /* 流霧：只在山間，被近山擋住 */
-    'float f=n(vec2(q.x*1.15-uT*.0065,q.y*2.4+uT*.0018))*.6+n(vec2(q.x*2.6+uT*.0095,q.y*4.8))*.4;',
-    'float band=exp(-pow((q.y-.70)/.135,2.));',
-    'float fog=smoothstep(.38,.78,f)*band*(1.-w*.75)*(1.-smoothstep(.45,1.,g.r)*.72);',
-    'photo=mix(photo,vec3(.95,.90,.76),fog*.62);paint=mix(paint,vec3(.985,.955,.88),fog*.74);',
-    /* 墨從下往上暈，邊緣積墨 */
-    'float ns=n(p*vec2(1.3*ca,1.3))*.62+n(p*vec2(4.1*ca,4.1)+.37)*.27+n(p*vec2(11.*ca,11.))*.11;',
-    'float t=texture2D(uTrail,vec2(p.x,1.-p.y)).r;',
-    'float e=max(uGrow*1.55-(1.-p.y)*1.02-ns*.58,t*1.25-ns*.62);',
-    'float k=smoothstep(-.02,.17,e);float rim=smoothstep(-.03,.045,e)*(1.-smoothstep(.045,.24,e));',
-    'vec3 c=mix(photo,paint,k);c*=1.-rim*vec3(.34,.25,.2)*(1.-w*.4);',
-    'c=mix(c,vec3(.98,.972,.957),smoothstep(.35,1.,uScroll)*.55*smoothstep(.2,1.,p.y));',
+    'vec2 z=(p-vec2(1.,.8))*.985+vec2(1.,.8);',
+    /* 近岩動得多、遠山動得少 */
+    'float d=texture2D(uDepth,z).r;vec2 q=z-uView*(d-.2);',
+    'vec4 g=texture2D(uDepth,q);float w=g.g;',
+    'float r1=n(vec2(q.x*2.*uAsp+uT*.012,q.y*22.-uT*.05)),r2=n(vec2(q.x*3.4*uAsp-uT*.016,q.y*35.+uT*.04));',
+    'vec2 rip=vec2((r1-.5)*.013,(r2-.5)*.005)*w;',
+    'vec3 paint=texture2D(uPaint,q+rip).rgb;',
+    /* 流霧：貼著水面，被近岩擋住一半 */
+    'float f=n(vec2(q.x*.9*uAsp-uT*.010,q.y*2.6+uT*.003))*.62+n(vec2(q.x*2.1*uAsp+uT*.014,q.y*5.))*.38;',
+    'float band=exp(-pow((q.y-FOGY)/.085,2.));',
+    'paint=mix(paint,PAPER,smoothstep(.34,.80,f)*band*(.86-g.r*.42));',
+    /* 墨往下淌：直的紋路走得快，邊緣積墨 */
+    'float ns=n(p*vec2(5.*uAsp,.9))*.52+n(p*vec2(1.7*uAsp,1.7)+.37)*.33+n(p*vec2(13.*uAsp,9.))*.15;',
+    'float e=uGrow*2.05-p.y*.92-(1.-p.x)*.46-ns*.50;',
+    'float k=smoothstep(0.,.16,e);float rim=smoothstep(-.02,.05,e)*(1.-smoothstep(.05,.30,e));',
+    'vec3 c=mix(PAPER,paint,k);c*=1.-rim*(.03+.6*g.r)*vec3(1.,.93,.88);',
+    /* 筆跡 */
+    'float t=texture2D(uTrail,vec2(p.x,1.-p.y)).r;float te=t*1.2-n(p*vec2(3.*uAsp,3.))*.46-n(p*vec2(11.*uAsp,11.))*.18;',
+    'float tk=smoothstep(0.,.5,te);float tr=smoothstep(0.,.07,te)*(1.-smoothstep(.07,.26,te));',
+    'c=mix(c*(1.-(tk*.30+tr*.20)*vec3(1.,.90,.84)),mix(c,PAPER,tk*.34),g.r);',
     'gl_FragColor=vec4(c,1.);}'
   ].join('\n');
 
@@ -74,25 +72,38 @@ window.VN_LIVING = (function () {
 
   function startHero() {
     var hero = document.querySelector('.hero');
-    var photo = hero && hero.querySelector('.hero-media');
-    if (!photo || calm || thrifty) return;
+    var sheet = document.getElementById('hero-sheet');
+    var art = document.getElementById('hero-art');
+    if (!art || calm || thrifty) return;
     var cv = document.createElement('canvas');
     cv.className = 'hero-living';
     cv.setAttribute('aria-hidden', 'true');
     var gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
     if (!gl) return;
-    /* 沒有顯示卡、靠處理器硬算的電腦會很卡，直接用靜態照片 */
+    /* 沒有顯示卡、靠處理器硬算的電腦會很卡，直接用靜態的畫 */
     var info = gl.getExtension('WEBGL_debug_renderer_info');
     if (info && /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL) || '') && !/[?&]ink=1/.test(location.search)) return;
 
-    Promise.all([
-      photo.complete ? photo : new Promise(function (ok, no) { photo.addEventListener('load', function () { ok(photo); }); photo.addEventListener('error', no); }),
-      loadImage('art/hero-ink.webp' + V),
-      loadImage('art/hero-depth.webp' + V)
-    ]).then(function (im) { runHero(hero, photo, cv, gl, im); }).catch(function () { /* 素材沒載到就維持靜態照片 */ });
+    /* 先把靜態的畫藏起來，墨才能從白紙開始淌；素材遲遲不到或失敗就還原 */
+    var back = function () { hero.classList.remove('is-living'); cv.remove(); };
+    hero.classList.add('is-living');
+    var tall = window.matchMedia('(max-aspect-ratio: 4/5)');
+    var late = setTimeout(function () { hero.classList.remove('is-living'); }, 4000);
+    var map = loadImage('art/hero-map-' + (tall.matches ? 'tall' : 'wide') + '.webp' + V);
+    var ready = art.complete && art.naturalWidth ? Promise.resolve(art) : new Promise(function (ok, no) {
+      art.addEventListener('load', function () { ok(art); }, { once: true });
+      art.addEventListener('error', no, { once: true });
+    });
+    Promise.all([ready, map]).then(function (im) {
+      clearTimeout(late);
+      hero.classList.add('is-living');
+      runHero(hero, sheet, cv, gl, im, tall.matches);
+      /* 轉向時畫會換一張，直接退回靜態版 */
+      tall.addEventListener('change', back, { once: true });
+    }).catch(function () { clearTimeout(late); back(); });
   }
 
-  function runHero(hero, photo, cv, gl, im) {
+  function runHero(hero, sheet, cv, gl, im, tall) {
     function program(fs) {
       var pr = gl.createProgram();
       [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, fs]].forEach(function (s) {
@@ -122,15 +133,15 @@ window.VN_LIVING = (function () {
       return t;
     }
 
-    /* 照片縮到用得到的大小再上傳，手機記憶體才夠 */
+    /* 畫縮到用得到的大小再上傳，手機記憶體才夠 */
     var small = document.createElement('canvas');
-    var limit = Math.min(im[0].naturalWidth, window.innerWidth < 900 ? 1600 : 2048);
+    var limit = Math.min(im[0].naturalWidth, window.innerWidth < 900 ? 900 : 2000);
     small.width = limit;
     small.height = Math.round(limit * im[0].naturalHeight / im[0].naturalWidth);
     small.getContext('2d').drawImage(im[0], 0, 0, small.width, small.height);
 
-    var trail = program(TRAIL), scene = program(SCENE);
-    var tex = [texture(small), texture(im[1]), texture(im[2])];
+    var trail = program(TRAIL), scene = program(SCENE.replace('FOGY', tall ? '.745' : '.80'));
+    var tex = [texture(small), texture(im[1])];
     var TW = 256, TH = 160, pair = [0, 1].map(function () {
       var t = texture(null, TW, TH), f = gl.createFramebuffer();
       gl.bindFramebuffer(gl.FRAMEBUFFER, f);
@@ -144,10 +155,10 @@ window.VN_LIVING = (function () {
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
-    var quality = Math.min(window.devicePixelRatio || 1, window.innerWidth < 900 ? 1.5 : 1.25);
+    var quality = Math.min(window.devicePixelRatio || 1, window.innerWidth < 900 ? 2 : 1.25);
     var W = 0, H = 0;
     function resize() {
-      var r = hero.getBoundingClientRect();
+      var r = sheet.getBoundingClientRect();
       W = r.width; H = r.height;
       var w = Math.round(W * quality), h = Math.round(H * quality);
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
@@ -189,11 +200,11 @@ window.VN_LIVING = (function () {
           if (quality > .7) { quality *= .72; resize(); } else { running = false; seen = false; return; }
         }
       }
-      /* 沒人碰的時候，自己先揮一筆 */
-      if (!touched && t > 1.5 && t < 4.1) {
-        var a = (t - 1.5) / 2.6;
-        tip.x = .58 + .46 * a; tip.y = .30 + .20 * Math.sin(a * 5.4) - .10 * a;
-        if (t < 1.56) { last.x = tip.x; last.y = tip.y; }
+      /* 沒人碰的時候，墨淌完後在水面上自己掃一筆 */
+      if (!touched && t > 3.2 && t < 5.2) {
+        var a = (t - 3.2) / 2;
+        tip.x = .10 + .40 * a; tip.y = (tall ? .86 : .93) - .012 * Math.sin(a * 6);
+        if (t < 3.26) { last.x = tip.x; last.y = tip.y; }
         ink = Math.min(1, a * 6, (1 - a) * 5);
       }
       view.x += (aim.x - view.x) * .045; view.y += (aim.y - view.y) * .045;
@@ -202,7 +213,7 @@ window.VN_LIVING = (function () {
       gl.useProgram(trail.p);
       gl.bindFramebuffer(gl.FRAMEBUFFER, pair[1].f);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pair[0].t);
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[2]);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[1]);
       gl.uniform1i(trail.u.uPrev, 0); gl.uniform1i(trail.u.uDepth, 1);
       gl.uniform2f(trail.u.uA, last.x, last.y); gl.uniform2f(trail.u.uB, tip.x, tip.y);
       gl.uniform2f(trail.u.uPx, 1 / TW, 1 / TH);
@@ -214,20 +225,17 @@ window.VN_LIVING = (function () {
       ink *= .8;
 
       var sc = Math.min(1, Math.max(0, window.scrollY / Math.max(1, H)));
-      var g = 1 - Math.pow(1 - Math.min(1, t / 5), 3);
+      var g = 1 - Math.pow(1 - Math.min(1, t / 4.6), 2.2);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, cv.width, cv.height);
       gl.useProgram(scene.p);
-      [tex[0], tex[1], tex[2], pair[0].t].forEach(function (x, i) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); });
-      ['uPhoto', 'uPaint', 'uDepth', 'uTrail'].forEach(function (k, i) { gl.uniform1i(scene.u[k], i); });
-      gl.uniform2f(scene.u.uRes, cv.width, cv.height);
-      gl.uniform2f(scene.u.uView, view.x * .030 + Math.sin(t * .21) * .0045, view.y * .012 - sc * .03);
+      [tex[0], tex[1], pair[0].t].forEach(function (x, i) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); });
+      ['uPaint', 'uDepth', 'uTrail'].forEach(function (k, i) { gl.uniform1i(scene.u[k], i); });
+      gl.uniform2f(scene.u.uView, view.x * .016 + Math.sin(t * .21) * .0022, view.y * .007 - sc * .035);
       gl.uniform1f(scene.u.uAsp, small.width / small.height);
       gl.uniform1f(scene.u.uT, t);
-      gl.uniform1f(scene.u.uGrow, g * (.54 + .012 * Math.sin(t * .4)) + sc * 1.05);
-      gl.uniform1f(scene.u.uScroll, sc);
+      gl.uniform1f(scene.u.uGrow, g);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (!cv.classList.contains('is-on')) cv.classList.add('is-on');
     }
     function go() {
       if (running || !seen || document.hidden) return;
@@ -235,8 +243,8 @@ window.VN_LIVING = (function () {
       requestAnimationFrame(draw);
     }
 
-    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); running = false; seen = false; cv.remove(); });
-    photo.insertAdjacentElement('afterend', cv);
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); running = false; seen = false; hero.classList.remove('is-living'); cv.remove(); });
+    sheet.appendChild(cv);
     resize();
     window.addEventListener('resize', resize, { passive: true });
     if (hasIO) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; go(); }).observe(hero);
@@ -282,42 +290,45 @@ window.VN_LIVING = (function () {
     });
   }
 
-  /* ---------- 滿版段落：先看到畫，捲到中間時實景從墨裡暈出來 ---------- */
+  /* ---------- 滿版段落：先填滿整屏、停一下，再隨捲動變化；往回捲會變回去 ---------- */
   function peaks() {
-    var list = Array.prototype.slice.call(document.querySelectorAll('.peak[data-paint]'));
+    var list = Array.prototype.slice.call(document.querySelectorAll('.peak'));
     if (calm || thrifty || !hasIO || !window.CSS || !(CSS.supports('mask-size', '10%') || CSS.supports('-webkit-mask-size', '10%'))) return;
     var near = [], queued = false;
     function step() {
       queued = false;
-      var vh = window.innerHeight;
-      near = near.filter(function (el) {
-        var r = el.getBoundingClientRect(), from = vh * .62, to = Math.min((vh - r.height) / 2, vh * .1);
-        var p = Math.min(1, Math.max(0, (from - r.top) / (from - to)));
-        if (p >= 1) { el.classList.remove('is-painted'); return false; }
-        el.style.setProperty('--p', Math.max(p, +el.style.getPropertyValue('--p') || 0).toFixed(3));
-        return true;
+      near.forEach(function (el) {
+        var r = el.getBoundingClientRect(), go = r.height - el.firstElementChild.offsetHeight;
+        var p = Math.min(1, Math.max(0, (-r.top / Math.max(1, go) - .10) / .74));
+        el.style.setProperty('--p', p.toFixed(3));
+        el.classList.toggle('is-done', p >= 1);
       });
     }
     function queue() { if (!queued && near.length) { queued = true; requestAnimationFrame(step); } }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        var el = e.target;
-        if (el.getBoundingClientRect().top < window.innerHeight * .1) return;
-        loadImage('art/paint-' + el.getAttribute('data-paint') + '.webp' + V).then(function (im) {
-          im.className = 'peak-paint';
-          im.alt = '';
-          el.insertBefore(im, el.firstChild);
-          el.classList.add('is-painted');
-          near.push(el);
-          queue();
-        }).catch(function () { /* 畫沒載到就直接看照片 */ });
+        near = near.filter(function (el) { return el !== e.target; });
+        if (e.isIntersecting) near.push(e.target);
       });
-    }, { rootMargin: '80% 0px' });
-    list.forEach(function (el) { io.observe(el); });
+      queue();
+    }, { rootMargin: '20% 0px' });
+    list.forEach(function (el) { el.classList.add('is-live'); el.style.setProperty('--p', 0); io.observe(el); });
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue, { passive: true });
+  }
+
+  /* ---------- 路線：地圖進入畫面時畫一遍 ---------- */
+  function route() {
+    var stage = document.querySelector('.map-stage');
+    if (!stage || calm || !hasIO) return;
+    stage.classList.add('is-waiting');
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      stage.classList.add('is-drawing');
+      stage.classList.remove('is-waiting');
+    }, { threshold: .45 });
+    io.observe(stage);
   }
 
   /* ---------- 換頁墨暈：新的一天從手指按下的地方暈開 ---------- */
@@ -360,6 +371,7 @@ window.VN_LIVING = (function () {
   function start(onTrip) {
     stamp();
     peaks();
+    route();
     scanPhotos();
     if (onTrip) return;
     inkTitle();

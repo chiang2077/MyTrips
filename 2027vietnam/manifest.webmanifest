@@ -1,11 +1,11 @@
 {
-  "name": "北越九日漫旅｜稻浪・山海・河內",
+  "name": "北越九日",
   "short_name": "北越九日",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FAF8F4",
-  "theme_color": "#122E2A",
+  "background_color": "#FAF5E9",
+  "theme_color": "#FAF5E9",
   "icons": [
     {
       "src": "assets/icon-192.png",
@@ -18,6 +18,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

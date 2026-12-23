@@ -24,6 +24,12 @@ def draw(job):
     elif kind == 'peak':
         from peaks import paint_peak
         paint_peak(name, OUT / f'paint-{name}.webp')
+    elif kind == 'atlas':
+        from atlas import paint_atlas
+        paint_atlas(name, OUT)
+    elif kind == 'vista':
+        from vistas import paint_vista
+        paint_vista(name, OUT)
     else:
         from scenes import SCENES, BANDS, melt
         if kind == 'scene':
@@ -44,11 +50,13 @@ def main():
         from scenes import SCENES, BANDS
         from shops import SHOPS
         from peaks import PEAKS
-        jobs += [('scene', n) for n in SCENES] + [('band', n) for n in BANDS] + [('shop', n) for n in SHOPS] + [('peak', n) for n in PEAKS]
+        from vistas import VISTAS
+        jobs += [('scene', n) for n in SCENES] + [('shop', n) for n in SHOPS] + [('peak', n) for n in PEAKS] + [('vista', f'{n}-{f}') for n in VISTAS for f in ('tall', 'wide')] + [('vista', 'scroll-1'), ('atlas', 'route-map'), ('atlas', 'app-icon')]
     except ImportError:
         pass
     want = set(sys.argv[1:])
-    jobs = [j for j in jobs if not want or j[1] in want or j[0] in want]
+    if 'band' in want: jobs += [('band', n) for n in BANDS]          # 章節分隔長景：越南頁已不用，要用時指定 band
+    jobs = [j for j in jobs if not want or {j[0], j[1], j[1].rsplit('-', 1)[0]} & want]
     OUT.mkdir(exist_ok=True)
     with ProcessPoolExecutor(6) as ex:
         fs = {n: ex.submit(draw, n) for n in jobs}

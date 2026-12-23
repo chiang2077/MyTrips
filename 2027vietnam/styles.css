@@ -349,7 +349,7 @@ p, li {
   object-position: center 56%;
 }
 
-.hero-scrim {
+.is-on-trip .hero-scrim {
   position: absolute;
   inset: 0;
   background:
@@ -2107,14 +2107,6 @@ p, li {
   text-underline-offset: 2px;
 }
 
-.footer-agency {
-  margin-top: 26px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line-dark);
-  display: flex;
-  justify-content: center;
-}
-
 .agency-seal {
   display: block;
   width: 136px;
@@ -2512,77 +2504,6 @@ p, li {
   object-fit: cover;
 }
 
-.art-band {
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.art-band svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .art-bob {
-    animation: art-bob 5s ease-in-out infinite alternate;
-  }
-  @keyframes art-bob {
-    from { transform: translate(-7px, 0) rotate(-1.2deg); }
-    to { transform: translate(7px, 2px) rotate(1.2deg); }
-  }
-}
-
-.hero-content {
-  padding-bottom: clamp(104px, 11.5vw, 184px);
-}
-
-.hero-band {
-  position: absolute;
-  inset: auto 0 -1px;
-  z-index: 1;
-  height: clamp(84px, 10.4vw, 170px);
-}
-
-.footer-band {
-  height: clamp(120px, 11.8vw, 190px);
-  margin-bottom: 30px;
-}
-
-/* 旅程摘要 */
-.meta-ribbon {
-  position: relative;
-  z-index: 2;
-  margin-top: -1px;
-  background-color: var(--bg);
-}
-
-.meta-ribbon-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  padding-block: 18px 10px;
-}
-
-.meta-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.meta-art .art-icon {
-  width: 58px;
-  height: 58px;
-}
-
-.meta-val {
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: 700;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
 .nav-links a {
   position: relative;
   padding-block: 8px;
@@ -2637,28 +2558,53 @@ p, li {
 /* 路線圖 */
 .route-path-line {
   fill: none;
-  stroke: var(--deep);
-  stroke-width: 2.5;
-  stroke-dasharray: 2 8;
+  stroke: var(--seal);
+  stroke-width: 0.5;
   stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  opacity: 0.55;
+  opacity: 0.5;
   transition: stroke 220ms var(--ease-out), opacity 220ms var(--ease-out);
 }
 
 .route-path-line.is-active {
-  stroke: var(--seal);
-  stroke-width: 4;
-  stroke-dasharray: 9 8;
+  stroke-width: 0.8;
   opacity: 1;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .route-path-line.is-active {
-    animation: route-march 1.4s linear infinite;
+.route-reveal {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 5;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+}
+
+/* 地圖進入畫面時，路線照走訪順序畫一遍 */
+.map-stage.is-waiting .route-reveal {
+  stroke-dashoffset: 1;
+}
+
+.map-stage.is-drawing .route-reveal {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 3200ms cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+
+@media (max-width: 719px) {
+  .map-stage {
+    aspect-ratio: 5 / 4;
   }
-  @keyframes route-march {
-    to { stroke-dashoffset: -17; }
+
+  .map-sheet {
+    inset: 0 auto 0 0;
+    height: 100%;
+    transform: translateX(-26.500%);
+  }
+
+  .route-path-line {
+    stroke-width: 0.7;
+  }
+
+  .route-path-line.is-active {
+    stroke-width: 1.2;
   }
 }
 
@@ -2710,7 +2656,7 @@ p, li {
   aspect-ratio: 1;
   border-radius: 50%;
   background-color: #FFFAEE;
-  outline: 1.5px dashed var(--seal);
+  outline: 1.5px dashed var(--gold);
   outline-offset: -7px;
   transform: rotate(-7deg);
 }
@@ -2824,8 +2770,8 @@ p, li {
 }
 
 .route-node.is-last .route-step-num {
-  border-color: var(--seal);
-  background-color: var(--seal);
+  border-color: var(--deep);
+  background-color: var(--deep);
   color: #FFFFFF;
 }
 
@@ -3219,7 +3165,6 @@ p, li {
 }
 
 /* 中文標題優先在空格與標點處換行，不把詞拆開 */
-.meta-val,
 .day-title,
 .tl-title,
 .pick-summary-name,
@@ -3236,7 +3181,6 @@ p, li {
 }
 
 /* 標題字體的數字改用等高數字，避免「62,178」高低不齊 */
-.meta-val,
 .chapter-num,
 .chapter-title,
 .day-big-num,
@@ -3254,10 +3198,6 @@ p, li {
 }
 
 @media (max-width: 1099px) {
-  .meta-ribbon-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .tl-item.has-photo .tl-card,
   .tl-item.is-flip .tl-card {
     grid-template-columns: 1fr;
@@ -3275,24 +3215,6 @@ p, li {
 }
 
 @media (max-width: 719px) {
-  .meta-ribbon-grid {
-    gap: 14px 10px;
-    padding-top: 14px;
-  }
-
-  .meta-item {
-    gap: 9px;
-  }
-
-  .meta-art .art-icon {
-    width: 42px;
-    height: 42px;
-  }
-
-  .meta-val {
-    font-size: var(--text-sm);
-  }
-
   .map-pin {
     padding-left: 5px;
   }
@@ -3652,29 +3574,10 @@ p, li {
   }
 }
 
-@media (max-width: 719px) {
-  .hero-scrim {
-    background: linear-gradient(180deg, rgba(13, 33, 30, 0.62) 0%, rgba(13, 33, 30, 0.1) 15%, rgba(13, 33, 30, 0.1) 26%, rgba(13, 33, 30, 0.74) 52%, rgba(13, 33, 30, 0.8) 84%, rgba(13, 33, 30, 0.3) 100%);
-  }
-}
-
 /* ---------- 活的水墨（living.js） ---------- */
-.hero-living {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 900ms linear;
-}
-
-.hero-living.is-on {
-  opacity: 1;
-}
-
 .ink-photo {
-  -webkit-mask: url("art/ink-blot.webp?v=20261223i") center / 0% no-repeat;
-  mask: url("art/ink-blot.webp?v=20261223i") center / 0% no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261223j") center / 0% no-repeat;
+  mask: url("art/ink-blot.webp?v=20261223j") center / 0% no-repeat;
 }
 
 .ink-photo.is-bloom {
@@ -3721,8 +3624,8 @@ p, li {
 .is-washing::view-transition-new(root) {
   animation: ink-wash 900ms cubic-bezier(0.42, 0, 0.3, 1) both;
   mix-blend-mode: normal;
-  -webkit-mask: url("art/ink-blot.webp?v=20261223i") no-repeat;
-  mask: url("art/ink-blot.webp?v=20261223i") no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261223j") no-repeat;
+  mask: url("art/ink-blot.webp?v=20261223j") no-repeat;
 }
 
 @keyframes ink-wash {
@@ -3778,18 +3681,283 @@ p, li {
   clip-path: inset(0 -100vmax);
 }
 
-/* ---------- 滿版段落 ---------- */
-.peak {
-  --p: 0;
+/* ---------- 整屏大畫 ----------
+   vista 是視窗，vista-sheet 是整張畫；畫一律蓋滿視窗，畫上的東西用畫的百分比定位，裁切時才會跟著走。 */
+.vista {
   position: relative;
-  height: 82svh;
-  min-height: 460px;
-  margin: 0;
   overflow: hidden;
-  isolation: isolate;
-  background-color: #F3EBD8;
+  container-type: size;
 }
 
+.vista-sheet {
+  --ratio: 1.6;
+  --w: max(100cqw, 100cqh * var(--ratio));
+  --h: calc(var(--w) / var(--ratio));
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  left: calc((100cqw - var(--w)) * var(--ax, 0.5));
+  top: calc((100cqh - var(--h)) * var(--ay, 0.6));
+}
+
+.vista-sheet picture,
+.vista-sheet picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .vista-sheet {
+    --ratio: 0.46296;
+  }
+}
+
+/* ---------- 首屏 ---------- */
+.hero-vista {
+  position: absolute;
+  inset: 0;
+  --ax: 1;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 90px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 90px), transparent);
+}
+
+.hero-living {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.is-living #hero-art {
+  opacity: 0;
+}
+
+.hero-title {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-family: "Noto Serif TC", "PingFang TC", Georgia, serif;
+  letter-spacing: 0.08em;
+}
+
+.hero-date span {
+  display: block;
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 8px;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(18, 46, 42, 0.32);
+  text-underline-offset: 6px;
+}
+
+body:not(.is-on-trip) .hero {
+  height: 100svh;
+  min-height: 560px;
+  padding-top: 0;
+  background-color: var(--bg);
+}
+
+body:not(.is-on-trip) .hero-content {
+  position: absolute;
+  inset: calc(var(--header-h) + env(safe-area-inset-top, 0px) + clamp(12px, 5svh, 56px)) auto clamp(28px, 6svh, 64px) max(20px, 50vw - 620px);
+  width: auto;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--ink);
+}
+
+body:not(.is-on-trip) .hero-title {
+  margin: 0;
+  font-size: clamp(3.4rem, min(13.6svh, 11vw), 9rem);
+  line-height: 1.1;
+}
+
+body:not(.is-on-trip) .hero-date {
+  margin: 14px 0 0 0.4em;
+  line-height: 1.5;
+}
+
+body:not(.is-on-trip) .hero-actions {
+  margin-top: auto;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  body:not(.is-on-trip) .hero-title {
+    font-size: clamp(3.2rem, min(8.6svh, 18.5vw), 7rem);
+  }
+
+  body:not(.is-on-trip) .hero-date {
+    font-size: var(--text-sm);
+  }
+}
+
+@media (max-height: 480px) {
+  body:not(.is-on-trip) .hero {
+    min-height: 320px;
+  }
+
+  body:not(.is-on-trip) .hero-content {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 20px;
+    padding-top: 0;
+  }
+
+  body:not(.is-on-trip) .hero-title {
+    font-size: clamp(2.4rem, 14.500svh, 3.6rem);
+  }
+
+  .peak-stage {
+    min-height: 0;
+  }
+}
+
+/* 首屏是淺色的紙，頁首改用墨字；選單與安裝鈕會壓到黑岩，墊一塊紙 */
+@media (max-width: 1239px) {
+  body:not(.is-on-trip) .site-header:not(.is-scrolled) .nav-links {
+    padding-inline: 16px;
+    border-radius: 999px;
+    background-color: rgba(250, 246, 235, 0.94);
+  }
+}
+
+body:not(.is-on-trip) .site-header:not(.is-scrolled) {
+  color: var(--ink);
+}
+
+.nav-print {
+  border-color: transparent;
+  background-color: rgba(250, 246, 235, 0.94);
+  color: var(--ink);
+  opacity: 1;
+}
+
+.site-header.is-scrolled .nav-print {
+  border-color: var(--line);
+}
+
+.is-on-trip .hero-vista {
+  display: none;
+}
+
+.btn-primary {
+  background-color: var(--deep);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--accent);
+  }
+
+  .nav-print:hover,
+  .site-header.is-scrolled .nav-print:hover {
+    background-color: #FFFFFF;
+  }
+}
+
+.is-on-trip .btn-primary {
+  background-color: var(--gold-deep);
+}
+
+/* ---------- 滿版段落 ----------
+   預設是完成後的樣子（減少動態、省流量、列印都用這個）；living.js 加上 is-live 後才拉長，填滿整屏再隨捲動變化。 */
+.peak {
+  --p: 1;
+  position: relative;
+  margin: 0;
+}
+
+.peak.is-live {
+  height: 215svh;
+}
+
+.peak-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 460px;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background-color: #FAF5E9;
+}
+
+.is-on-trip .peak {
+  display: none;
+}
+
+.peak-word {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-family: "Noto Serif TC", "PingFang TC", Georgia, serif;
+  font-size: clamp(4.4rem, min(17cqh, 21cqw), 10.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: #1C211F;
+}
+
+.peak-ink img {
+  filter: grayscale(1) contrast(0.86) brightness(1.06);
+}
+
+.peak-color,
+.peak-photo {
+  --blot: calc(var(--p) * max(100cqw, 100cqh) * 3.1);
+  -webkit-mask: url("art/ink-blot.webp?v=20261223j") var(--from, 50% 50%) / var(--blot) auto no-repeat;
+  mask: url("art/ink-blot.webp?v=20261223j") var(--from, 50% 50%) / var(--blot) auto no-repeat;
+}
+
+.peak:not(.is-live) .peak-color,
+.peak:not(.is-live) .peak-photo,
+.peak.is-done .peak-color,
+.peak.is-done .peak-photo {
+  -webkit-mask: none;
+  mask: none;
+}
+
+/* 稻浪：畫面唯一的紅是落日，疊印在畫上，碰到山就沉到山後 */
+.peak-rice {
+  --from: 54% 74%;
+}
+
+.peak-rice .peak-word {
+  left: 30.5%;
+  top: 9%;
+}
+
+.peak-sky {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 50.6%;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+
+.peak-sun {
+  position: absolute;
+  width: 8.4%;
+  height: auto;
+  left: 48.4%;
+  top: 22%;
+  transform: translateY(calc(var(--p) * 235%));
+}
+
+/* 海灣 */
 .peak-paint,
 .peak-photo {
   position: absolute;
@@ -3797,106 +3965,157 @@ p, li {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.peak::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: var(--peak-shade);
-}
-
-.is-painted .peak-photo {
-  -webkit-mask: url("art/ink-blot.webp?v=20261223i") center / calc(var(--p) * 290%) auto no-repeat;
-  mask: url("art/ink-blot.webp?v=20261223i") center / calc(var(--p) * 290%) auto no-repeat;
-}
-
-.is-painted::before,
-.is-painted .peak-word {
-  opacity: calc((var(--p) - 0.3) * 2.4);
-}
-
-.peak-word {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  translate: 0 -54%;
-  writing-mode: vertical-rl;
-  white-space: nowrap;
-  font-family: "Noto Serif TC", "PingFang TC", Georgia, serif;
-  font-size: clamp(5rem, 13.5vw, 11rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  color: #FFFDF6;
-}
-
-.peak-rice .peak-word {
-  right: clamp(20px, 8vw, 120px);
-}
-
-.peak-rice {
-  --peak-shade: linear-gradient(270deg, rgba(13, 33, 30, 0.62), rgba(13, 33, 30, 0) 46%);
-}
-
-.peak-rice .peak-paint,
-.peak-rice .peak-photo {
-  object-position: 44% 60%;
+  object-position: 76% 60%;
 }
 
 .peak-bay {
-  --peak-shade: none;
+  --from: 60% 66%;
 }
 
 .peak-bay .peak-word {
   left: clamp(20px, 9vw, 140px);
+  top: 13%;
   color: var(--deep);
 }
 
-.peak-bay .peak-paint,
-.peak-bay .peak-photo {
-  object-position: 76% 60%;
+/* 夜色：同一張畫壓上暮色，燈從橋頭往湖心亮過去 */
+.peak-dusk {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, #2A3358 0%, #4B4467 40%, #6A5068 55%, #2B3558 74%, #1C2747 100%);
+  mix-blend-mode: multiply;
+  opacity: calc(var(--p) * 0.97);
 }
 
-.peak-night {
-  --peak-shade: linear-gradient(270deg, rgba(20, 16, 34, 0.55), rgba(20, 16, 34, 0) 50%);
+.peak-lights {
+  z-index: 2;
+  mix-blend-mode: screen;
+  --edge: calc((var(--p) - 0.34) * 230%);
+  -webkit-mask-image: linear-gradient(250deg, #000 var(--edge), transparent calc(var(--edge) + 14%));
+  mask-image: linear-gradient(250deg, #000 var(--edge), transparent calc(var(--edge) + 14%));
 }
 
 .peak-night .peak-word {
-  right: clamp(20px, 8vw, 120px);
+  left: 7.5%;
+  top: 9%;
+  color: color-mix(in srgb, #FFF6E2 calc((var(--p) - 0.46) * 900%), #1C211F);
 }
 
-.peak-night .peak-paint,
-.peak-night .peak-photo {
-  object-position: 22% 50%;
-}
-
-.peak-band {
-  position: absolute;
-  inset: auto 0 -1px;
-  z-index: 2;
-  height: clamp(76px, 9.4vw, 150px);
-}
-
-@media (max-width: 719px) {
-  .peak {
-    height: 74svh;
+@media (max-aspect-ratio: 4/5) {
+  .peak-rice .peak-word {
+    left: 25%;
+    top: 9%;
   }
 
-  /* 直式畫面船在中間，字放到上方的天空 */
+  .peak-sky {
+    height: 52.8%;
+  }
+
+  .peak-sun {
+    width: 20%;
+    left: 53%;
+    top: 26%;
+    transform: translateY(calc(var(--p) * 340%));
+  }
+
   .peak-bay .peak-word {
-    top: 7%;
-    translate: 0 0;
+    top: 11%;
+  }
+
+  .peak-night .peak-word {
+    left: 9%;
+    top: 74%;
+    font-size: clamp(4rem, min(10.5cqh, 19cqw), 8rem);
+  }
+}
+
+/* ---------- 頁尾夜海 ---------- */
+.site-footer {
+  padding-bottom: 0;
+}
+
+.footer-sea {
+  height: 100svh;
+  min-height: 560px;
+  margin-top: 8px;
+  --ay: 0.5;
+}
+
+.footer-sea .vista-sheet {
+  -webkit-mask-image: linear-gradient(transparent, #000 11%);
+  mask-image: linear-gradient(transparent, #000 11%);
+}
+
+.footer-sea .agency-seal {
+  position: absolute;
+  left: 50%;
+  bottom: calc(clamp(36px, 7svh, 72px) + env(safe-area-inset-bottom, 0px));
+  margin-left: -68px;
+}
+
+/* ---------- 每日封面長卷（試作） ----------
+   一天佔畫高的 2.8 倍寬；--d 是現在停在第幾天。 */
+.day-spread.is-scroll {
+  container-type: size;
+  background-color: #FAF5E9;
+}
+
+.day-spread.is-scroll > .scroll-strip {
+  inset: 0 auto auto 0;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  aspect-ratio: 8.4;
+  transform: translateX(clamp(100cqw - 840cqh, 50cqw - (var(--d) - 0.5) * 280cqh, 0px));
+  transition: transform 640ms cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.day-spread.is-scroll.is-fade > .scroll-strip {
+  animation: scroll-in 400ms ease-out;
+}
+
+@keyframes scroll-in {
+  from { opacity: 0; }
+}
+
+.is-on-trip .scroll-strip,
+.is-all .scroll-strip {
+  transition: none !important;
+}
+
+.day-spread.is-scroll::after,
+.day-spread.is-scroll .day-stamp {
+  display: none;
+}
+
+.day-spread.is-scroll .day-spread-overlay {
+  justify-content: flex-start;
+}
+
+.day-spread.is-scroll .day-big-num {
+  color: var(--gold-deep);
+}
+
+.day-spread.is-scroll .day-date-pill {
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+  color: var(--ink);
+}
+
+.day-spread.is-scroll .day-title {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-spread.is-scroll > .scroll-strip {
+    transition: none;
+    animation: none;
   }
 }
 
 /* ---------- 旅途中首屏 ---------- */
-.is-on-trip .meta-ribbon,
-.is-on-trip .hero-band {
-  display: none;
-}
-
 .is-on-trip .hero {
   min-height: 100svh;
 }
@@ -4035,8 +4254,32 @@ p, li {
 
 /* ---------- 列印樣式 ---------- */
 @media print {
-  .peak {
+  .peak,
+  .hero-vista,
+  .footer-sea .vista-sheet {
     display: none;
+  }
+
+  body:not(.is-on-trip) .hero,
+  .footer-sea {
+    height: auto;
+    min-height: 0;
+    container-type: normal;
+  }
+
+  body:not(.is-on-trip) .hero-content,
+  .footer-sea .agency-seal {
+    position: static;
+    margin: 0 auto;
+  }
+
+  body:not(.is-on-trip) .hero-title {
+    writing-mode: horizontal-tb;
+    font-size: 28pt;
+  }
+
+  .hero-actions {
+    display: none !important;
   }
 
   #itinerary,

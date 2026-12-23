@@ -271,6 +271,202 @@ def smooth(p, n=90):
     return np.array(out + [p[-2]])
 
 
+def flow(g, sx, sy, seed, octaves=5):
+    """拉長的墨紋：墨順著石壁往下流的濃淡。sx、sy 是紋路的寬與長。"""
+    r = np.random.default_rng(seed)
+    out, amp = np.zeros((g.H, g.W), np.float32), 1.0
+    for o in range(octaves):
+        h, w = int(g.H / (sy * g.k) * 2 ** o) + 3, int(g.W / (sx * g.k) * 2 ** o) + 3
+        out += np.asarray(Image.fromarray(r.random((h, w)).astype(np.float32)).resize((g.W, g.H), Image.BICUBIC)) * amp
+        amp *= .55
+    lo, hi = np.percentile(out[::4, ::4], (2, 98))
+    return np.clip((out - lo) / (hi - lo), 0, 1)
+
+
+def cliff(g, edge, mist, seed=1, dark=1.0, foot=70, close=None, folds=(), n=120, green=JADE, blue=INDIGO):
+    """潑墨巨岩：整片潑墨，讓水把墨往下推，留出水痕；再用幾筆長皴定結構。
+
+    edge 是受光那一側的輪廓（由上到下），close 是把形狀圍起來的其餘各點；mist 是化進水氣的高度。
+    folds＝[(路徑, 筆寬, 濃度)] 是山體的大轉折。畫整個螢幕高的岩石用這個，小山用 hill。"""
+    k = g.k
+    m = g.mask(list(edge) + list(close or []), 1.8)
+    fade = np.clip((mist - g.yy / k) / foot, 0, 1) ** 1.3
+    big, small = g.fbm(26 * k, 5), g.fbm(9 * k, 5)
+    a, b = flow(g, 26, 190, seed), flow(g, 5, 60, seed + 1)
+    v = .50 * a + .34 * big + .22 * small
+    lo, hi = np.percentile(v[m > .5], (4, 96))
+    v = np.clip((v - lo) / (hi - lo), 0, 1)
+    pool = v ** 1.7
+    cut = np.clip((flow(g, 9, 150, seed + 3, 4) - .62) * 4, 0, 1) * (.35 + .65 * small)
+    rim = np.clip(m * (1 - g.blur(m, 5 * k)) * 2, 0, 1)
+    f = m * fade
+    g.add(f * (.07 + 1.12 * pool + .24 * b * v + .5 * rim * (.4 + v)) * (1 - .82 * cut) * (.76 + .48 * g.grain) * dark, INK)
+    g.add(f * (1 - pool) * (.2 + .8 * big) * .52, green)
+    g.add(f * (.15 + .85 * small) * (1 - .6 * pool) * .5, blue)
+    g.add(f * np.clip(small - .74, 0, 1) * 1.3, OCHRE)
+    for d, w, kk in folds:                                     # 轉折：一邊濃、一邊化開
+        old = g.D.copy()
+        brush(g, d, w, INK, kk, .5, .6, f)
+        dl = g.D - old
+        g.D = old + np.stack([g.blur(dl[..., c], 2.4 * k) for c in range(3)], -1) * .75 + dl * .3
+    # 長披麻皴：用極細長的墨紋當筆毛，只在幾條帶狀的地方出現，像大筆乾擦下來
+    hair = np.clip((flow(g, .9, 46, seed + 5, 3) - .52) * 3.4, 0, 1)
+    band = np.clip((flow(g, 13, 120, seed + 6, 3) - .44) * 3, 0, 1)
+    g.add(f * hair * band * (.45 + .8 * v) * .85 * dark, INK)
+    p = np.array(edge)
+    for i in range(n // 12):                                   # 少數幾筆重的，從轉折處拉下來
+        a = p[g.r.integers(len(p) // 8, len(p) * 3 // 4)]
+        L = g.r.uniform(26, 70)
+        brush(g, f'M{a[0]+g.r.uniform(6,60):.1f} {a[1]:.1f}q{g.r.normal(-2,2):.1f} {L*.5:.1f} {g.r.normal(-2,3):.1f} {L:.1f}', (2.4, g.r.uniform(3, 6), .6), INK, .5, 1.0, .6, f)
+    return f
+
+
+def moss(g, x, y, r, n=90, c=LEAF):
+    """崖上一叢：先一片淡彩，再堆墨點，樹幹從石縫伸出來。"""
+    g.ink(f'M{x+r*.9} {y+r*.55}Q{x+r*.2} {y+r*.2} {x-r*.5} {y-r*.1}M{x+r*.3} {y+r*.25}q{-r*.1} {-r*.5} {-r*.3} {-r*.7}', 1.0 + r * .06, INK, .9)
+    wet(g, ell(x, y - r * .2, r * 1.15, r * .55), c, .4, 2.5)
+    q = [(x + g.r.normal(0, r * .8), y - r * .2 + g.r.normal(0, r * .34)) for _ in range(n)]
+    g.dabs(q, (1.6, 4.0), INK, .78, .5, ang=0)
+    g.dabs(q[::3], (1.5, 3.4), c, .8, .5, ang=0)
+
+
+def crag(pts, rough=.16, seed=1, depth=5):
+    """幾個轉折點 → 斷裂的岩壁輪廓：中點錯位，愈分愈細。圓順的 smooth 會變成鼻子和饅頭，岩石用這個。"""
+    r = np.random.default_rng(seed)
+    p = np.array(pts, float)
+    for _ in range(depth):
+        a, b = p[:-1], p[1:]
+        d = b - a
+        mid = (a + b) / 2 + np.stack([-d[:, 1], d[:, 0]], 1) * r.normal(0, rough, (len(d), 1))
+        q = np.empty((len(p) + len(mid), 2)); q[::2], q[1::2] = p, mid
+        p = q
+    return [tuple(v) for v in p]
+
+
+def rocks(g, rows, foot=.55, green=JADE, blue=INDIGO):
+    """成群的潑墨小岩（輿圖、遠景用）：後面的先畫，前面的把它遮住，山腳都化進霧裡。
+
+    rows＝[(中心, 山腳, 寬, 高, 濃度)]。大到半個螢幕的單一岩石改用 cliff。"""
+    k = g.k
+    a, b, small = flow(g, 9, 44, 31), flow(g, 1.5, 24, 32, 4), g.fbm(5 * k)
+    for n, (x, y, w, h, dark) in enumerate(sorted(rows, key=lambda q: q[1])):
+        t = ((-.5, 0), (-.45, .42), (-.33, .74), (-.14, .95), (.05, 1), (.22, .86), (.36, .58), (.45, .30), (.5, 0)) if n % 2 else ((-.5, 0), (-.40, .30), (-.30, .66), (-.12, .84), (.02, 1), (.18, .96), (.34, .70), (.44, .40), (.5, 0))
+        f = 1 if n % 3 else -1
+        sl = np.s_[max(0, int((y - h * 1.3) * k)):max(1, int((y + 3) * k)), max(0, int((x - w * .8) * k)):max(1, int((x + w * .8) * k))]
+        m = g.mask(crag([(x + f * u * w, y - v * h) for u, v in t], .09, n + 5, 4), .5)[sl]
+        fade = np.clip((y - g.yy[sl] / k) / (h * foot), 0, 1) ** 1.5
+        g.D[sl] *= (1 - .92 * m * np.clip(fade * 1.5, 0, 1))[..., None]
+        rim = np.clip(m - g.blur(m, 1.6 * k), 0, 1)
+        v = np.clip(.62 * a[sl] + .5 * small[sl] - .12, 0, 1)
+        g.add(m * fade * (.12 + 1.0 * v ** 1.6 + .55 * np.clip(b[sl] - .52, 0, 1) * 3 + .9 * rim) * dark, INK, sl)
+        g.add(m * fade * (1 - v) * .75 * dark, green, sl); g.add(m * fade * small[sl] * .45 * dark, blue, sl)
+
+
+def far_hill(g, top, base, foot, c=SHADE, k=.2, soft=1.0):
+    """化霧遠山：只有一片淡墨，邊緣濕、山腳全化掉。"""
+    top = [tuple(p) for p in top]
+    m = g.mask(top + [(top[-1][0], base), (top[0][0], base)], .5)
+    f = np.clip((base - g.yy / g.k) / foot, 0, 1) ** 1.2
+    g.add((g.blur(m, soft * g.k) * .75 + g.blur(m, 5 * g.k) * .25) * f * (.55 + .8 * g.big), c)
+
+
+def sail(g, x, y, s=1.0, c=(206, 52, 30), shade=True):
+    """沒骨小帆：三面帆各一筆，不勾邊；船身一筆濃墨。(x, y) 是水線正中。"""
+    with g.at(x, y, s):
+        for q, h, w in ((-19, 32, 14), (0, 50, 19), (20, 35, 14)):
+            d = f'M{q-w*.4} -4Q{q-w*.75} {-h*.6} {q+w*.1} {-h}Q{q+w*.85} {-h*.6} {q+w*.55} -5Z'
+            g.knock(d, .8); wet(g, d, c, 1.6, .5, var=.6, edge=.25)
+        brush(g, 'M-34-4Q0 8 34-6', (5, 9, 4), INK, 1.3, .3, .2)
+        if shade:
+            for q, w, k in ((16, 17, .5), (27, 10, .3)): brush(g, f'M{-w} {q}Q0 {q+2} {w} {q-1}', (1, 6, 1), c, k, .8, .9)
+
+
+def light(g, draw, c, k=1.0, soft=0.0):
+    """用毛筆畫光：draw 裡照平常下筆，畫出來的不是墨而是亮色。月光水痕、燈影、夜裡的霧都用這個。"""
+    old = g.D
+    g.D = np.zeros_like(old)
+    draw()
+    m = 1 - np.exp(-g.D[..., 0] * .8)
+    g.D = old
+    g.glow(m, c, k, soft)
+
+
+def paddies(g, horizon, bottom, vx, seed=1, clip=None, sway=.10, gold=.7):
+    """稻浪：不畫方格。先鋪一片濃淡不勻的金，再用長而乾的大筆順著風掃，愈遠愈細，最後留幾道田埂。
+
+    vx 是遠處收攏的位置；sway 是起伏；clip 用來讓開河道。"""
+    r = np.random.default_rng(seed)
+    k, H = g.k, bottom - horizon
+    clip = np.ones((g.H, g.W), np.float32) if clip is None else clip
+    t = np.clip((g.yy / k - horizon) / H, 0, 1)
+    m = clip * np.clip((g.yy / k - horizon) / 3, 0, 1)
+    lay = flow(g, 130, 20, seed, 4)                              # 橫向拉長的濃淡：一浪一浪
+    g.add(m * (.20 + .60 * lay) * (.45 + .55 * t), (238, 190, 84))
+    g.add(m * np.clip(flow(g, 170, 26, seed + 1, 3) - .60, 0, 1) * 1.5, LEAF)
+    g.add(m * np.clip(.42 - lay, 0, 1) * (.4 + .4 * t), OCHRE)
+    wave = lambda x, y: H * sway * ((y - horizon) / H) * math.sin(x / g.w * 5.2 + y * .035 + seed)
+    for i in range(330):                                         # 大筆：從遠到近，愈近愈長愈寬
+        z = r.random() ** .72
+        y = horizon + 2 + (H + 6) * z; L = g.w * r.uniform(.10, .34) * (.35 + .9 * z); x = r.uniform(-.2, 1.05) * g.w
+        q = [(x + L * u, y + wave(x + L * u, y) - L * .05 * math.sin(math.pi * u)) for u in np.linspace(0, 1, 9)]
+        c = ((240, 184, 66), (222, 164, 66), (150, 172, 92), (248, 214, 124), (172, 144, 72))[r.choice(5, p=(gold * .6, gold * .4, (1 - gold) * .4, (1 - gold) * .4, (1 - gold) * .2))]
+        brush(g, q, (.5 + z, 1.4 + 6.5 * z, .4), c, .50 - .16 * z, 1.0, .5, m)
+    s = ''
+    for i in range(2600):                                        # 稻稈：成叢出現，不平均灑
+        z = r.random() ** .6; x = r.uniform(0, g.w); y = horizon + H * z
+        if g.big[min(g.H - 1, int(y * k)), min(g.W - 1, int(x * k))] < .52: continue
+        h = 1 + 9 * z * z; y += wave(x, y); s += f'M{x:.1f} {y:.1f}q{.1*h:.1f}-{h*.6:.1f} {r.normal(.42,.16)*h:.1f}-{h:.1f}'
+    g.ink(s, .5, (120, 92, 34), .6, .6, (.9, .05), clip=m)
+    for i in range(7):                                           # 田埂：幾道就好
+        z = (i + .6) / 7; y = horizon + H * z ** 1.7
+        a, b = sorted(r.uniform(-.1, 1.1, 2)); b = max(b, a + .35)
+        brush(g, [(x, y + wave(x, y) + (x - vx) * .02 * (-1) ** i) for x in np.linspace(a, b, 24) * g.w], (.5, 1 + 2.2 * z, .4), (84, 82, 42), .62, 1.0, .5, m)
+
+
+def blades(g, y, h, n, clip=None, c=((226, 168, 52), LEAF, (190, 138, 48))):
+    """近景稻叢：從下緣往上撇的長葉，三五根一束，尖端垂下幾粒穀。留幾處空，不要排成籬笆。"""
+    x = -4.0
+    while x < g.w:
+        x += g.r.uniform(.4, 2.4) * g.w / n
+        for _ in range(g.r.integers(3, 8)):
+            L, a = h * g.r.uniform(.45, 1.1), g.r.normal(.32, .30)
+            x0 = x + g.r.normal(0, h * .10)
+            q = f'M{x0:.1f} {y}c{L*a*.10:.1f} {-L*.5:.1f} {L*a*.45:.1f} {-L*.98:.1f} {L*(a+.16):.1f} {-L*.80:.1f}'
+            g.ink(q, h * .030, c[g.r.integers(3)], .95, .5, (.9, .05), clip=clip); g.ink(q, h * .010, INK, .45, .8, (.9, .05), clip=clip)
+            if g.r.random() < .55:
+                p = np.array(flatten(q)[0][0]); p = p[int(len(p) * .55):]
+                g.dabs(p + g.r.normal(0, h * .012, p.shape) + [0, h * .012], (h * .020, h * .042), c[0], 1.1, .5, ang=60, spread=20); g.dabs(p[::3], (h * .012, h * .024), BROWN, .8, .5, ang=60, spread=20)
+
+
+def skiff(g, x, y, s=1.0):
+    """小舢舨遠看：船身一筆，坐著一個戴斗笠的人，一支槳。用在大畫裡當尺度，不搶主角。"""
+    with g.at(x, y, s):
+        brush(g, 'M-24 5Q0 9 24 4', (2, 6, 1), INK, .28, .9, .9)
+        g.knock('M-25-7Q-12 0 0 0T25-8L17 3Q0 6-16 3Z', .4); brush(g, 'M-25-6Q-10 1.500 2 1T26-7', (2, 6.5, 1.4), (62, 48, 40), 1.25, .3, .2)
+        brush(g, 'M3-3Q2-10 5-14', (7, 7, 4), (70, 88, 92), .95, .3, .4); brush(g, 'M6-11Q14-4 23 9', (.7, 1.2, .8), INK, 1, .2, .1)
+        h = 'M-4-12L4.500-19.500 13-11.500Q4.500-9.500-4-12Z'; g.knock(h, .2); wet(g, h, (222, 182, 108), 1.0, .2); line(g, 'M-4.500-11.800L4.500-19.800 13.500-11.300', .9); line(g, 'M-4-12Q4.500-9.300 13-11.500', .8)
+
+
+def canopy(g, limbs, leaves=(JADE, LEAF, (58, 88, 72)), r=17, n=60, hang=.35):
+    """老樹樹冠：先畫枝，葉團沿著枝梢一路堆過去，連成一片，外緣才散成單片葉。limbs＝[(路徑, 起筆寬)]"""
+    pts = []
+    for d, w in limbs:
+        p = np.array(flatten(d)[0][0]); brush(g, d, (w, w * .7, max(.8, w * .15)), (50, 44, 40), 1.0, .6, .3)
+        pts += [tuple(v) for v in p[np.linspace(len(p) * .36, len(p) - 1, max(4, int(len(p) / 5))).astype(int)]]
+    m = np.zeros((g.H, g.W), np.float32)
+    for x, y in pts: m = np.maximum(m, g.mask(ell(x + g.r.normal(0, r * .3), y - r * .25, r * g.r.uniform(.9, 1.5), r * g.r.uniform(.5, .8)), 3))
+    m = g.blur(m, r * .28 * g.k) * (.35 + .9 * g.mid)
+    wet(g, m, leaves[0], .62, 0, edge=0); wet(g, m * g.blur(g.big, 4), INDIGO, .55, 0, edge=0); wet(g, m * np.clip(g.big - .5, 0, 1) * 2, INK, .6, 0, edge=0)
+    for i, (x, y) in enumerate(pts):
+        q = lambda k, e: [(x + g.r.normal(0, r * e), y - r * .25 + g.r.normal(0, r * e * .5)) for _ in range(k)]
+        g.dabs(q(n, .75), (1.4, 3.8), leaves[i % 3], .75, .5, ang=70); g.dabs(q(n, .7), (1.2, 3.4), INK, .66, .5, ang=70); g.dabs(q(n // 5, 1.15), (1.4, 3), leaves[(i + 1) % 3], .7, .5, ang=70)
+    s = ''
+    for x, y in pts:
+        if g.r.random() < hang:
+            for _ in range(g.r.integers(1, 4)): L = g.r.uniform(.7, 2.0) * r; s += f'M{x+g.r.normal(0,r*.6):.1f} {y:.1f}q{g.r.normal(0,1.4):.1f} {L*.5:.1f} {g.r.normal(-1,2):.1f} {L:.1f}'
+    g.ink(s, .5, INK, .5, .7, (.9, .05))
+
+
 # ---- 建築：牆、拱、飛簷、樹 ----
 def wall(g, d, c=OCHRE, k=.6, course=5.0, joint=None, brick=.55, clip=None):
     """破墨牆：濕筆鋪底、雨漬往下掛，再用斷續的短筆帶出磚縫，不畫滿。回傳牆的遮罩。"""

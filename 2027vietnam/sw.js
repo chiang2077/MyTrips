@@ -1,9 +1,9 @@
 // 北越九日漫旅：離線瀏覽
 // 改版後跑一次 python tools/build_sw.py 2027vietnam；忘了跑，連網的手機仍會更新文字內容，只有換掉同檔名的圖片才一定要跑。
 const PREFIX = 'mytrips-2027vietnam-';
-const CACHE = PREFIX + '2f8d0ad8286e';
+const CACHE = PREFIX + '4992075efc90';
 // 照片另外存，只改文字時不必整批重新下載
-const PHOTO_CACHE = PREFIX + 'photo-0009136ccb82';
+const PHOTO_CACHE = PREFIX + 'photo-7740f29923bd';
 // 字體與圖表程式來自別的網站，抓過一次就留著
 const CDN_CACHE = PREFIX + 'cdn';
 const CDN = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)\//;
@@ -11,12 +11,10 @@ const FILES = [
   './',
   'app.js',
   'art.js',
-  'art/band-hanoi.webp',
-  'art/band-karst.webp',
-  'art/band-night.webp',
-  'art/band-rice.webp',
-  'art/hero-depth.webp',
-  'art/hero-ink.webp',
+  'art/hero-map-tall.webp',
+  'art/hero-map-wide.webp',
+  'art/hero-tall.webp',
+  'art/hero-wide.webp',
   'art/icon-boat.webp',
   'art/icon-cable.webp',
   'art/icon-cave.webp',
@@ -44,6 +42,10 @@ const FILES = [
   'art/icon-ticket.webp',
   'art/icon-vase.webp',
   'art/ink-blot.webp',
+  'art/lake-lights-tall.webp',
+  'art/lake-lights-wide.webp',
+  'art/lake-tall.webp',
+  'art/lake-wide.webp',
   'art/mini-annes.webp',
   'art/mini-bat-trang.webp',
   'art/mini-blackbird.webp',
@@ -71,9 +73,12 @@ const FILES = [
   'art/mini-vehanoi-spa.webp',
   'art/mini-women-museum.webp',
   'art/mini-xoi-yen.webp',
+  'art/night-tall.webp',
+  'art/night-wide.webp',
   'art/paint-cruise-ship.webp',
-  'art/paint-tam-coc.webp',
-  'art/paint-west-lake-hanoi.webp',
+  'art/rice-tall.webp',
+  'art/rice-wide.webp',
+  'art/route-map.webp',
   'art/scene-chezcao.webp',
   'art/scene-hyatt.webp',
   'art/scene-lasiesta.webp',
@@ -81,6 +86,7 @@ const FILES = [
   'art/scene-peaceful.webp',
   'art/scene-vinpearl.webp',
   'art/scene-wyndham.webp',
+  'art/scroll-1.webp',
   'art/shop-annes.webp',
   'art/shop-bat-trang.webp',
   'art/shop-blackbird.webp',
@@ -108,12 +114,12 @@ const FILES = [
   'art/shop-vehanoi-spa.webp',
   'art/shop-women-museum.webp',
   'art/shop-xoi-yen.webp',
+  'art/sun.webp',
   'assets/agency-seal.webp',
   'assets/favicon.svg',
   'assets/icon-180.png',
   'assets/icon-192.png',
   'assets/icon-512.png',
-  'assets/route-map-illustration.jpg',
   'data.js',
   'living.js',
   'manifest.webmanifest',
@@ -143,7 +149,6 @@ const PHOTOS = [
   'img/st-joseph-hanoi.webp',
   'img/sung-sot.webp',
   'img/tam-coc-river.webp',
-  'img/tam-coc.webp',
   'img/thai-vi.webp',
   'img/thang-long.webp',
   'img/thien-canh-son.webp',
