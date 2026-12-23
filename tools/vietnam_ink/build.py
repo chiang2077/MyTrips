@@ -18,6 +18,12 @@ def draw(job):
         g = Ink(64, 64, 10, sum(map(ord, name)), 2)
         ICONS[name](g)
         g.save(OUT / f'icon-{name}.webp', (224, 224), quality=82)
+    elif kind == 'shop':
+        from shops import paint_shop
+        paint_shop(name, OUT / f'shop-{name}.webp')
+    elif kind == 'peak':
+        from peaks import paint_peak
+        paint_peak(name, OUT / f'paint-{name}.webp')
     else:
         from scenes import SCENES, BANDS, melt
         if kind == 'scene':
@@ -36,7 +42,9 @@ def main():
     jobs = [('icon', n) for n in ICONS]
     try:
         from scenes import SCENES, BANDS
-        jobs += [('scene', n) for n in SCENES] + [('band', n) for n in BANDS]
+        from shops import SHOPS
+        from peaks import PEAKS
+        jobs += [('scene', n) for n in SCENES] + [('band', n) for n in BANDS] + [('shop', n) for n in SHOPS] + [('peak', n) for n in PEAKS]
     except ImportError:
         pass
     want = set(sys.argv[1:])

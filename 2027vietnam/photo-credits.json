@@ -277,5 +277,23 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "marou": {
+    "file": "img/marou.webp",
+    "source": "https://www.flickr.com/photos/pranavbhatt/46101404854/",
+    "title": "Maison Marou Chocolaterie, Hanoi, Vietnam",
+    "author": "Pranav Bhatt",
+    "license": "CC BY-NC-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "trang-tien": {
+    "file": "img/trang-tien.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Trang_Tien_Plaza.jpg",
+    "title": "File:Trang Tien Plaza.jpg",
+    "author": "blue_quartz",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
   }
 }
