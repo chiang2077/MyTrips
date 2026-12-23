@@ -3557,8 +3557,8 @@ p, li {
 
 /* ---------- 活的水墨（living.js） ---------- */
 .ink-photo {
-  -webkit-mask: url("art/ink-blot.webp?v=20261224c") center / 0% no-repeat;
-  mask: url("art/ink-blot.webp?v=20261224c") center / 0% no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261224g") center / 0% no-repeat;
+  mask: url("art/ink-blot.webp?v=20261224g") center / 0% no-repeat;
 }
 
 .ink-photo.is-bloom {
@@ -3605,8 +3605,8 @@ p, li {
 .is-washing::view-transition-new(root) {
   animation: ink-wash 900ms cubic-bezier(0.42, 0, 0.3, 1) both;
   mix-blend-mode: normal;
-  -webkit-mask: url("art/ink-blot.webp?v=20261224c") no-repeat;
-  mask: url("art/ink-blot.webp?v=20261224c") no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261224g") no-repeat;
+  mask: url("art/ink-blot.webp?v=20261224g") no-repeat;
 }
 
 @keyframes ink-wash {
@@ -3863,6 +3863,8 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
 }
 
 .peak-stage {
+  /* 大字的上緣：一定在固定選單下面 */
+  --clear: calc(var(--header-h) + env(safe-area-inset-top, 0px) + clamp(12px, 4svh, 40px));
   position: sticky;
   top: 0;
   height: 100svh;
@@ -3898,8 +3900,8 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
 .peak-color,
 .peak-photo {
   --blot: calc(var(--p) * max(100cqw, 100cqh) * 3.1);
-  -webkit-mask: url("art/ink-blot.webp?v=20261224c") var(--from, 50% 50%) / var(--blot) auto no-repeat;
-  mask: url("art/ink-blot.webp?v=20261224c") var(--from, 50% 50%) / var(--blot) auto no-repeat;
+  -webkit-mask: url("art/ink-blot.webp?v=20261224g") var(--from, 50% 50%) / var(--blot) auto no-repeat;
+  mask: url("art/ink-blot.webp?v=20261224g") var(--from, 50% 50%) / var(--blot) auto no-repeat;
 }
 
 .peak:not(.is-live) .peak-color,
@@ -3915,9 +3917,19 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
   --from: 54% 74%;
 }
 
+/* 畫會被視窗裁掉上緣，字與紅日不能跟著被裁：--cut 是裁掉多少，兩者都從選單下面排起，字高不超過地平線。
+   紅日從 --rise（地平線）升到 --rest。 */
+.peak-rice .vista-sheet {
+  --horizon: 0.506;
+  --cut: calc((var(--h) - 100cqh) * 0.6);
+  --rise: calc(var(--h) * 0.427);
+  --rest: max(var(--h) * 0.111, var(--cut) + var(--clear));
+}
+
 .peak-rice .peak-word {
   left: 30.5%;
-  top: 9%;
+  top: max(9%, var(--cut) + var(--clear));
+  font-size: clamp(2.4rem, min(17cqh, 21cqw, (var(--h) * var(--horizon) - var(--cut) - var(--clear) - 8px) / 2.12), 10.5rem);
 }
 
 .peak-sky {
@@ -3934,8 +3946,8 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
   width: 8.4%;
   height: auto;
   left: 48.4%;
-  top: 22%;
-  transform: translateY(calc((1 - var(--p)) * 235%));
+  top: var(--rest);
+  transform: translateY(calc((1 - var(--p)) * (var(--rise) - var(--rest))));
 }
 
 .peak-dawn {
@@ -3964,49 +3976,19 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
 
 .peak-bay .peak-word {
   left: clamp(20px, 9vw, 140px);
-  top: 13%;
+  top: max(13%, var(--clear));
   color: var(--deep);
 }
 
-/* 夜色：第 6 天行程收尾。還劍湖壓上暮色，燈從橋頭往湖心亮過去 */
-.day-night {
-  --p: 1;
-  position: relative;
-  margin: 28px 0 0;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  isolation: isolate;
-  container-type: size;
-  border-radius: var(--radius-md, 18px);
-}
-
-.peak-dusk {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(180deg, #2A3358 0%, #4B4467 40%, #6A5068 55%, #2B3558 74%, #1C2747 100%);
-  mix-blend-mode: multiply;
-  opacity: calc(var(--p) * 0.97);
-}
-
-.peak-lights {
-  z-index: 2;
-  mix-blend-mode: screen;
-  --edge: calc((var(--p) - 0.34) * 230%);
-  -webkit-mask-image: linear-gradient(250deg, #000 var(--edge), transparent calc(var(--edge) + 14%));
-  mask-image: linear-gradient(250deg, #000 var(--edge), transparent calc(var(--edge) + 14%));
-}
-
-.day-night .peak-word {
-  left: 7.5%;
-  top: 9%;
-  color: color-mix(in srgb, #FFF6E2 calc((var(--p) - 0.46) * 900%), #1C211F);
-}
-
 @media (max-aspect-ratio: 4/5) {
+  .peak-rice .vista-sheet {
+    --horizon: 0.528;
+    --rise: calc(var(--h) * 0.452);
+    --rest: max(var(--h) * 0.137, var(--cut) + var(--clear));
+  }
+
   .peak-rice .peak-word {
     left: 25%;
-    top: 9%;
   }
 
   .peak-sky {
@@ -4016,23 +3998,10 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
   .peak-sun {
     width: 20%;
     left: 53%;
-    top: 26%;
-    transform: translateY(calc((1 - var(--p)) * 340%));
   }
 
   .peak-bay .peak-word {
-    top: 11%;
-  }
-
-  .day-night {
-    aspect-ratio: 3 / 4;
-    --ay: 0.8;
-  }
-
-  .day-night .peak-word {
-    left: 9%;
-    top: 74%;
-    font-size: clamp(4rem, min(10.5cqh, 19cqw), 8rem);
+    top: max(11%, var(--clear));
   }
 }
 
@@ -4271,7 +4240,6 @@ body:not(.is-on-trip) .site-header:not(.is-scrolled) {
 /* ---------- 列印樣式 ---------- */
 @media print {
   .peak,
-  .day-night,
   .hero-vista,
   .footer-sea .vista-sheet {
     display: none;

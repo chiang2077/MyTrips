@@ -1,7 +1,7 @@
 # 交接狀態
 
 ## 現在
-- 2026-12-23 越南頁真實照片補齊、日出稻浪、夜色移進第 6 天、拿掉滑鼠墨痕與動線動畫：🟡 **已合併上線（PR #103，2026-12-24 使用者下令），待真實手機實看**；主導兼實作 Claude；feat/2027vietnam-photos-polish。任務書 tasks/vietnam-photos-polish.md。
+- 2026-12-23 越南頁真實照片補齊、日出稻浪、拿掉滑鼠墨痕與動線動畫：🟡 **已合併上線（PR #103；稻浪字與紅日被切、按日期跳到封面、拿掉夜色的修正為 PR #104，皆 2026-12-24 使用者下令），待真實手機實看**；主導兼實作 Claude；feat/2027vietnam-photos-polish。任務書 tasks/vietnam-photos-polish.md。
 - 2026-12-23 越南頁〈一點紅〉改版（首頁巨岩、三段滿版大畫、頁尾夜海、水墨路線地圖、新圖示；每日長卷試作三天）：🟡 **已合併上線（PR #102，2026-12-23 使用者下令），待真實手機實看；長卷不補齊九天（2026-12-23 使用者裁示封面維持真實照片）**；主導兼實作 Claude；feat/2027vietnam-ink-scroll。任務書 tasks/vietnam-ink-scroll.md。
 - 2026-12-23 越南頁河內 27 站全部改水墨、縮圖與大圖一店一對：🟡 **已合併上線（PR #101），待真實手機實看**；主導兼實作 Claude；feat/2027vietnam-ink-all。任務書 tasks/vietnam-ink-all.md。
 - 2026-12-23 越南頁河內 27 站每站自己的圖、水墨畫風重做：🟡 **已合併上線（PR #100），待真實手機實看、部分店家照片待補查**；主導兼實作 Claude；feat/2027vietnam-shop-ink。任務書 tasks/vietnam-shop-ink.md。

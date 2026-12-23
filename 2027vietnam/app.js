@@ -467,17 +467,17 @@
     nextBtn.hidden = tablist.scrollLeft >= maxScroll - 4;
   }
 
+  /* 換到某一天，一律停在那天的封面，剛好在選單與日期列下面 */
   function jumpToDay(dayNum, how) {
     state.activeDay = dayNum;
     state.expandAllDays = false;
     var toggleBtn = document.getElementById('toggle-all-days');
     if (toggleBtn) toggleBtn.textContent = '展開完整九日';
     renderItinerary();
-    var target = document.getElementById('itinerary');
-    if (target) target.scrollIntoView({ behavior: how || 'smooth' });
-    requestAnimationFrame(function () {
-      scrollActiveDayTabIntoView(how ? 'auto' : 'smooth');
-    });
+    var cover = document.querySelector('#itinerary-panels .day-spread');
+    var covered = document.getElementById('site-header').offsetHeight + document.getElementById('tabs-bar').offsetHeight + 12;
+    window.scrollTo({ top: cover.getBoundingClientRect().top + window.scrollY - covered, behavior: how || 'smooth' });
+    scrollActiveDayTabIntoView(how ? 'auto' : 'smooth');
   }
 
   /* ---------- 1. 四章節視覺卡與互動路線圖 ---------- */
@@ -1093,22 +1093,6 @@
 
   /* 每日封面的水墨長卷（試作，前三天）：網址加 ?scroll=1 才會出現。
      三天是同一張畫，換到隔壁那天時畫面橫移過去；跳著看就直接淡入。 */
-  /* 第 6 天走過還劍湖，行程末尾天色轉暗、燈逐盞亮起 */
-  var NIGHT = (function () {
-    var pic = function (cls, name, alt) {
-      return '<picture' + (cls ? ' class="' + cls + '"' : '') + '>' +
-        '<source media="(max-aspect-ratio: 4/5)" srcset="art/' + name + '-tall.webp?v=20261224c" width="900" height="1944">' +
-        '<img src="art/' + name + '-wide.webp?v=20261224c" alt="' + alt + '" width="2000" height="1250" loading="lazy" decoding="async">' +
-      '</picture>';
-    };
-    return '<figure class="day-night vista"><div class="vista-sheet">' +
-      pic('', 'lake', '水墨：入夜的還劍湖，朱紅棲旭橋與湖心龜塔') +
-      '<div class="peak-dusk"></div>' +
-      pic('peak-lights', 'lake-lights', '') +
-      '<p class="peak-word">夜色</p>' +
-    '</div></figure>';
-  })();
-
   var SCROLL_DAYS = /[?&]scroll=1/.test(location.search) ? 3 : 0;
   var scrollAt = 0;
 
@@ -1120,7 +1104,7 @@
     if (d.day > SCROLL_DAYS) return '<div class="day-spread"><img src="' + d.photo.src + '" alt="' + escapeHtml(d.photo.alt) + '" loading="lazy">';
     var from = !state.expandAllDays && Math.abs(scrollAt - d.day) === 1 ? scrollAt : d.day;
     return '<div class="day-spread is-scroll' + (from === d.day && scrollAt !== d.day ? ' is-fade' : '') + '">' +
-      '<img class="scroll-strip" src="art/scroll-1.webp?v=20261224c" alt="" style="--d:' + from + '" data-day-at="' + d.day + '">';
+      '<img class="scroll-strip" src="art/scroll-1.webp?v=20261224g" alt="" style="--d:' + from + '" data-day-at="' + d.day + '">';
   }
 
   function panScroll() {
@@ -1217,7 +1201,6 @@
           buildRouteStripHtml(d.routeNodes) +
           (noteObj.text ? '<p class="day-note' + (noteObj.warn ? ' is-warn' : '') + '">' + escapeHtml(noteObj.text) + '</p>' : '') +
           '<ol class="itinerary-flow">' + flowHtml + '</ol>' +
-          (d.day === 6 ? NIGHT : '') +
           pager +
         '</article>'
       );
@@ -1877,14 +1860,7 @@
       var dayTab = e.target.closest('.day-tab');
       if (dayTab) {
         var toDay = parseInt(dayTab.getAttribute('data-day'), 10);
-        turnDay(toDay, function () {
-          state.activeDay = toDay;
-          state.expandAllDays = false;
-          document.getElementById('toggle-all-days').textContent = '展開完整九日';
-          renderItinerary();
-          updateTabsScrollButtons();
-        });
-        requestAnimationFrame(function () { scrollActiveDayTabIntoView('auto'); });
+        turnDay(toDay, function () { jumpToDay(toDay, 'instant'); });
         return;
       }
 
@@ -2000,14 +1976,8 @@
       var next = state.activeDay + (e.key === 'ArrowRight' ? 1 : -1);
       if (next < 1) next = 9;
       if (next > 9) next = 1;
-      state.activeDay = next;
-      state.expandAllDays = false;
-      renderItinerary();
-      var target = document.getElementById('tab-day-' + next);
-      if (target) {
-        target.focus();
-        scrollActiveDayTabIntoView('smooth');
-      }
+      jumpToDay(next, 'instant');
+      document.getElementById('tab-day-' + next).focus({ preventScroll: true });
     });
 
     document.getElementById('toggle-all-days').addEventListener('click', function () {

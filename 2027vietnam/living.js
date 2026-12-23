@@ -1,13 +1,13 @@
 /* 北越九日漫旅｜活的水墨
    1. 首頁：即時水墨（WebGL）。墨從右上淌下染成巨岩；流霧、水光、遠近分層。
    2. 照片現身與換日：墨漬暈開。
-   3. 稻浪日出、海灣由畫變實景、第 6 天末尾的夜色逐盞亮燈，都跟著捲動走。
+   3. 稻浪日出、海灣由畫變實景，都跟著捲動走。
    4. 頁尾：滑到時蓋上「長肜旅行社」印章。
    瀏覽器不支援、使用者要求減少動態或節省流量時，全部退回靜態畫面，內容不受影響。 */
 window.VN_LIVING = (function () {
   'use strict';
 
-  var V = '?v=20261224c';
+  var V = '?v=20261224g';
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var thrifty = navigator.connection && navigator.connection.saveData;
   var hasIO = typeof IntersectionObserver !== 'undefined';
@@ -218,15 +218,14 @@ window.VN_LIVING = (function () {
   }
 
   /* ---------- 隨捲動變化的畫，往回捲會變回去 ----------
-     滿版段落先填滿整個螢幕、停一下才開始變；第 6 天末尾的夜色不加高，從露面到置中之間變完。 */
+     滿版段落先填滿整個螢幕、停一下才開始變。 */
   var near = [], queued = false, watcher = null;
   function step() {
     queued = false;
     near = near.filter(function (el) { return el.isConnected; });
     near.forEach(function (el) {
-      var r = el.getBoundingClientRect(), p;
-      if (el.classList.contains('peak')) p = (-r.top / Math.max(1, r.height - el.firstElementChild.offsetHeight) - .10) / .74;
-      else p = 1 - ((r.top + r.height / 2) / window.innerHeight - .5) / .38;
+      var r = el.getBoundingClientRect();
+      var p = (-r.top / Math.max(1, r.height - el.firstElementChild.offsetHeight) - .10) / .74;
       p = Math.min(1, Math.max(0, p));
       el.style.setProperty('--p', p.toFixed(3));
       el.classList.toggle('is-done', p >= 1);
@@ -246,7 +245,7 @@ window.VN_LIVING = (function () {
       window.addEventListener('scroll', queue, { passive: true });
       window.addEventListener('resize', queue, { passive: true });
     }
-    document.querySelectorAll('.peak:not(.is-live), .day-night:not(.is-live)').forEach(function (el) {
+    document.querySelectorAll('.peak:not(.is-live)').forEach(function (el) {
       el.classList.add('is-live');
       el.style.setProperty('--p', 0);
       watcher.observe(el);
