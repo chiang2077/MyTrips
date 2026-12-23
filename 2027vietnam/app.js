@@ -209,7 +209,7 @@
         var out = document.createDocumentFragment(), prev = '';
         words.forEach(function (w) {
           var glued = !prev || /^[\s，。、；：！？）」』】〉》・…—–～％%／/.,)]/.test(w) || /[（「『【〈《(\s]$/.test(prev) ||
-            (/[\d.,]$/.test(prev) && /^[\u4e00-\u9fff]/.test(w)) || (/[A-Za-z0-9’'&.\-]$/.test(prev) && /^[A-Za-z0-9’'&.\-]/.test(w));
+            (/[\d.,]$/.test(prev) && /^[\u4e00-\u9fff]/.test(w)) || /^[\u2060★]/.test(w) || /[\u2060]$/.test(prev) || (/[–—～]$/.test(prev) && /^\d/.test(w)) || (/[A-Za-z0-9’'&.\-]$/.test(prev) && /^[A-Za-z0-9’'&.\-]/.test(w));
           if (!glued) out.appendChild(document.createElement('wbr'));
           out.appendChild(document.createTextNode(w));
           prev = w;
@@ -1093,6 +1093,22 @@
 
   /* 每日封面的水墨長卷（試作，前三天）：網址加 ?scroll=1 才會出現。
      三天是同一張畫，換到隔壁那天時畫面橫移過去；跳著看就直接淡入。 */
+  /* 第 6 天走過還劍湖，行程末尾天色轉暗、燈逐盞亮起 */
+  var NIGHT = (function () {
+    var pic = function (cls, name, alt) {
+      return '<picture' + (cls ? ' class="' + cls + '"' : '') + '>' +
+        '<source media="(max-aspect-ratio: 4/5)" srcset="art/' + name + '-tall.webp?v=20261224c" width="900" height="1944">' +
+        '<img src="art/' + name + '-wide.webp?v=20261224c" alt="' + alt + '" width="2000" height="1250" loading="lazy" decoding="async">' +
+      '</picture>';
+    };
+    return '<figure class="day-night vista"><div class="vista-sheet">' +
+      pic('', 'lake', '水墨：入夜的還劍湖，朱紅棲旭橋與湖心龜塔') +
+      '<div class="peak-dusk"></div>' +
+      pic('peak-lights', 'lake-lights', '') +
+      '<p class="peak-word">夜色</p>' +
+    '</div></figure>';
+  })();
+
   var SCROLL_DAYS = /[?&]scroll=1/.test(location.search) ? 3 : 0;
   var scrollAt = 0;
 
@@ -1104,7 +1120,7 @@
     if (d.day > SCROLL_DAYS) return '<div class="day-spread"><img src="' + d.photo.src + '" alt="' + escapeHtml(d.photo.alt) + '" loading="lazy">';
     var from = !state.expandAllDays && Math.abs(scrollAt - d.day) === 1 ? scrollAt : d.day;
     return '<div class="day-spread is-scroll' + (from === d.day && scrollAt !== d.day ? ' is-fade' : '') + '">' +
-      '<img class="scroll-strip" src="art/scroll-1.webp?v=20261223j" alt="" style="--d:' + from + '" data-day-at="' + d.day + '">';
+      '<img class="scroll-strip" src="art/scroll-1.webp?v=20261224c" alt="" style="--d:' + from + '" data-day-at="' + d.day + '">';
   }
 
   function panScroll() {
@@ -1194,13 +1210,14 @@
                 '<span class="day-big-num">DAY ' + dayPad + '</span>' +
                 '<span class="day-date-pill tabular">' + m.md + '（' + m.weekday + '）</span>' +
               '</div>' +
-              '<h3 class="day-title">' + escapeHtml(d.title.replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2')) + '</h3>' +
+              '<h3 class="day-title">' + escapeHtml(d.title.replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2').replace(/(\d)★/g, '$1\u2060★')) + '</h3>' +
             '</div>' +
           '</div>' +
           buildDecisionBanners(d.day) +
           buildRouteStripHtml(d.routeNodes) +
           (noteObj.text ? '<p class="day-note' + (noteObj.warn ? ' is-warn' : '') + '">' + escapeHtml(noteObj.text) + '</p>' : '') +
           '<ol class="itinerary-flow">' + flowHtml + '</ol>' +
+          (d.day === 6 ? NIGHT : '') +
           pager +
         '</article>'
       );

@@ -1,7 +1,8 @@
 # 交接狀態
 
 ## 現在
-- 2026-12-23 越南頁〈一點紅〉改版（首頁巨岩、三段滿版大畫、頁尾夜海、水墨路線地圖、新圖示；每日長卷試作三天）：🟡 **已合併上線（PR #102，2026-12-23 使用者下令），待真實手機實看；長卷要不要補齊九天、每日行程補真實照片待裁示**；主導兼實作 Claude；feat/2027vietnam-ink-scroll。任務書 tasks/vietnam-ink-scroll.md。
+- 2026-12-23 越南頁真實照片補齊、日出稻浪、夜色移進第 6 天、拿掉滑鼠墨痕與動線動畫：🟡 **交審，待使用者看過後下令合併**；主導兼實作 Claude；feat/2027vietnam-photos-polish。任務書 tasks/vietnam-photos-polish.md。
+- 2026-12-23 越南頁〈一點紅〉改版（首頁巨岩、三段滿版大畫、頁尾夜海、水墨路線地圖、新圖示；每日長卷試作三天）：🟡 **已合併上線（PR #102，2026-12-23 使用者下令），待真實手機實看；長卷不補齊九天（2026-12-23 使用者裁示封面維持真實照片）**；主導兼實作 Claude；feat/2027vietnam-ink-scroll。任務書 tasks/vietnam-ink-scroll.md。
 - 2026-12-23 越南頁河內 27 站全部改水墨、縮圖與大圖一店一對：🟡 **已合併上線（PR #101），待真實手機實看**；主導兼實作 Claude；feat/2027vietnam-ink-all。任務書 tasks/vietnam-ink-all.md。
 - 2026-12-23 越南頁河內 27 站每站自己的圖、水墨畫風重做：🟡 **已合併上線（PR #100），待真實手機實看、部分店家照片待補查**；主導兼實作 Claude；feat/2027vietnam-shop-ink。任務書 tasks/vietnam-shop-ink.md。
 - 2026-12-23 越南頁設計總監視角改版（旅途中首頁、離線可看、三段滿版、九天底色、水墨旅宿插畫、七項小毛病）：🟡 **已合併上線（PR #99），待真實手機實看**；主導兼實作 Claude；feat/2027vietnam-director-pass。任務書 tasks/vietnam-director-pass.md。
