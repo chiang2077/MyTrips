@@ -1,6 +1,6 @@
 # 越南頁設計總監視角改版
 
-- status：🟡 已合併進 main 上線；待真實手機實看
+- status：🟡 已合併進 main 上線（PR #99）；待真實手機實看
 - assignee：Claude（公司機自行動手）
 - lead：Claude
 - branch：feat/2027vietnam-director-pass
