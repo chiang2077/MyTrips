@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261223e">
+  <link rel="stylesheet" href="styles.css?v=20261223f">
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 </head>
 <body>
@@ -60,7 +60,7 @@
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-content">
         <h1 class="hero-title">金黃稻浪、翡翠山海與千年河內</h1>
-        <p class="hero-subtitle">五月下旬盛黃稻田、岸邊 4–5 星連住、兩趟一日郵輪與千年河內。</p>
+        <p class="hero-date tabular">2027.05.22 週六 – 05.30 週日</p>
         <div class="hero-actions">
           <a href="#itinerary" class="btn-primary">
             <span>瀏覽九日行程</span>
@@ -91,12 +91,11 @@
         <div class="section-head reveal">
           <div>
             <h2 class="section-heading">四站慢旅動線</h2>
-            <p class="section-lead">抵達河內機場後直奔寧平；下龍灣採岸邊 4–5 星連住兩晚搭配兩趟一日郵輪，最後回到河內老城與百年五星從容收尾。</p>
           </div>
         </div>
 
-        <div class="route-grid reveal">
-          <div class="map-stage" aria-label="北越慢旅互動路線圖">
+        <div class="map-stage reveal" aria-label="北越慢旅互動路線圖">
+          <div class="map-sheet">
             <img
               src="assets/route-map-illustration.jpg"
               alt="北越法越水彩與細墨線手繪地圖，呈現西北山巒等高線、紅河三角洲、中南部暖金寧平稻谷與右側翡翠色下龍灣群島"
@@ -118,15 +117,18 @@
             </span>
             <div id="route-pins"></div>
           </div>
-
-          <div class="stop-detail" id="stop-detail-panel" aria-live="polite"></div>
         </div>
 
         <div class="chapter-grid reveal" id="chapter-cards" aria-label="四段旅程章節"></div>
       </div>
     </section>
 
-    <div class="art-band band-rice" data-band="rice" aria-hidden="true"></div>
+    <!-- 滿版：水墨畫隨捲動暈成實景 -->
+    <figure class="peak peak-rice" data-paint="tam-coc">
+      <img class="peak-photo" src="img/tam-coc.webp" alt="從高處俯瞰寧平三谷蜿蜒河道與稻田" loading="lazy" decoding="async">
+      <figcaption class="peak-word">稻浪</figcaption>
+      <div class="art-band peak-band" data-band="rice" aria-hidden="true"></div>
+    </figure>
 
     <!-- 2. 逐日行程（吸頂天數列＋雜誌跨頁＋決策導引卡＋Z 字圖文） -->
     <section class="section section-soft" id="itinerary">
@@ -152,7 +154,11 @@
       </div>
     </section>
 
-    <div class="art-band band-hanoi" data-band="hanoi" aria-hidden="true"></div>
+    <!-- 滿版：水墨畫隨捲動暈成實景 -->
+    <figure class="peak peak-bay" data-paint="cruise-ship">
+      <img class="peak-photo" src="img/cruise-ship.webp" alt="下龍灣平靜海面上的三桅帆船剪影" loading="lazy" decoding="async">
+      <figcaption class="peak-word">海灣</figcaption>
+    </figure>
 
     <!-- 3. 河內：一屏翻完的站點冊。左邊看一站、右邊是總目錄；手機左右滑 -->
     <section class="section" id="hanoi">
@@ -187,6 +193,13 @@
         </details>
       </div>
     </section>
+
+    <!-- 滿版：水墨畫隨捲動暈成實景 -->
+    <figure class="peak peak-night" data-paint="west-lake-hanoi">
+      <img class="peak-photo" src="img/west-lake-hanoi.webp" alt="河內西湖的暮色與湖畔寺塔剪影" loading="lazy" decoding="async">
+      <figcaption class="peak-word">夜色</figcaption>
+      <div class="art-band peak-band" data-band="hanoi" aria-hidden="true"></div>
+    </figure>
 
     <!-- 4. 透明預算、即時切換方案、匯率與行前清單 -->
     <section class="section section-soft" id="budget">
@@ -312,7 +325,7 @@
           </svg>
         </summary>
         <div class="footer-credits-body">
-          <p>照片已縮圖、壓縮，並依版面裁切顯示；首屏照片另由程式改繪成水墨版。<br>「相同方式分享」（BY-SA、BY-NC-SA）的照片，本站改作後的版本沿用原圖授權。</p>
+          <p>照片已縮圖、壓縮，並依版面裁切顯示；首屏、滿版與部分河內照片另由程式改繪成水墨版。<br>「相同方式分享」（BY-SA、BY-NC-SA）的照片，本站改作後的版本沿用原圖授權。</p>
           <ul>
             <li><a href="https://commons.wikimedia.org/wiki/File:H%E1%BA%A1_Long_Bay,_Vietnam_(Unsplash_-HtfdIHSbsE).jpg">Hạ Long Bay, Vietnam (Unsplash -HtfdIHSbsE).jpg</a>，Warren Wong wflwong，<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Bich_Dong_Pagoda,_Ninh_Binh,_Vietnam,_20240203_1126_5619.jpg">Bich Dong Pagoda, Ninh Binh, Vietnam, 20240203 1126 5619.jpg</a>，Jakub Hałun，<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
@@ -350,7 +363,7 @@
       </details>
 
       <div class="footer-agency">
-        <img src="assets/agency-seal.webp?v=20261223e" alt="長肜旅行社" class="agency-seal" id="agency-seal" width="640" height="640" loading="lazy">
+        <img src="assets/agency-seal.webp?v=20261223f" alt="長肜旅行社" class="agency-seal" id="agency-seal" width="640" height="640" loading="lazy">
       </div>
     </div>
   </footer>
@@ -553,6 +566,7 @@
         <div>
           <strong>北越九日</strong>
           <p>從手機桌面一鍵全螢幕開啟。</p>
+          <p class="offline-status" id="offline-status" role="status" hidden></p>
         </div>
       </div>
       <div class="install-steps">
@@ -616,9 +630,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=20261223e"></script>
-  <script src="art.js?v=20261223e"></script>
-  <script src="living.js?v=20261223e"></script>
-  <script src="app.js?v=20261223e"></script>
+  <script src="data.js?v=20261223f"></script>
+  <script src="art.js?v=20261223f"></script>
+  <script src="living.js?v=20261223f"></script>
+  <script src="app.js?v=20261223f"></script>
 </body>
 </html>

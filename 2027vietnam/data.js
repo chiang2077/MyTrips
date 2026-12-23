@@ -620,8 +620,8 @@ window.VIETNAM_DATA = (function () {
       y: 79,
       drive: '跨城專屬 SUV 2.5 至 3 小時',
       stayLabel: '平價稻田旅宿 2 晚',
-      photo: 'img/tam-coc.webp',
-      photoAlt: '從高處俯瞰寧平三谷蜿蜒河道與金黃稻田',
+      photo: 'img/bich-dong.webp',
+      photoAlt: '寧平碧洞古寺依山而建的木造殿宇',
       highlight: '抵河內機場後直奔寧平連住兩晚稻田假期；翌日早班手搖船（三谷稻浪或長安水洞二選一），午後造訪百年石木發豔大教堂與碧洞古寺。'
     },
     {
@@ -636,8 +636,8 @@ window.VIETNAM_DATA = (function () {
       y: 41,
       drive: '跨城專屬 SUV 3.5 小時赴白齋',
       stayLabel: '岸邊 4–5★ 飯店 2 晚',
-      photo: 'img/hero-halong.webp',
-      photoAlt: '晨曦薄霧灑落於下龍灣層疊喀斯特石灰岩島群',
+      photo: 'img/lan-ha-bay.webp',
+      photoAlt: '蘭哈灣碧綠海面與成排石灰岩島',
       highlight: 'Day 3 抵達先泡泳池純放空，Day 4 與 Day 5 分別搭兩艘不同海域的精品一日船（預設蘭哈灣＋拜子龍灣），每晚安穩睡岸邊大床且雙人省下萬元以上。'
     },
     {
@@ -683,7 +683,7 @@ window.VIETNAM_DATA = (function () {
       title: '抵達河內 → 直奔寧平稻田散步',
       stay: '__NB_STAY__',
       note: '',
-      photo: { src: 'img/tam-coc.webp', alt: '從高處俯瞰寧平三谷蜿蜒河道與金黃稻田', caption: '三谷稻田與河道' },
+      photo: { src: 'img/tam-coc-river.webp', alt: '寧平三谷河道兩側的喀斯特石山', caption: '三谷河道' },
       routeNodes: [
         { label: '內排機場 T2', sub: '10:30 抵・簡餐', leg: 'SUV 2.5h' },
         { label: '寧平稻田旅宿', sub: '15:00 入住', leg: 'Grab 5–10m' },
@@ -727,7 +727,7 @@ window.VIETNAM_DATA = (function () {
       title: '前往下龍灣・岸邊 4–5★ 放空與夕陽海灣',
       stay: '__HL_STAY__',
       note: 'Day 3 不趕船！先舒爽入住連住兩晚的岸邊飯店，把精神留給 Day 4–5 的兩趟一日郵輪。',
-      photo: { src: 'img/cruise-ship.webp', alt: '下龍灣喀斯特島群間航行的船隻與海灣山巒', caption: '前往下龍灣・從容開啟岸邊慢旅' },
+      photo: { src: 'img/titop.webp', alt: '從高處俯瞰下龍灣海面與停泊的遊船', caption: '下龍灣海面' },
       routeNodes: [
         { label: '寧平稻田旅宿', sub: '09:00 睡飽退房', leg: 'SUV 3.5h' },
         { label: '白齋海鮮午餐', sub: '12:30 鴻幸海鮮館', leg: '車程 10m' },

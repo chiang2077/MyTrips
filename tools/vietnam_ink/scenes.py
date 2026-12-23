@@ -6,11 +6,19 @@ CREAM = (240, 226, 196)
 
 
 def sky(g, x, y, r, c=(244, 196, 128)):
-    g.wash(box(-6, -6, 332, 120), c, .5, edge=0, var=.95, grad=(90, 1, .0), rough=2)
-    g.wash(g.blur(g.mask(ell(x, y, r * 2)), r * .9 * g.k), (246, 176, 96), .5, edge=0, var=.5)
+    """天空留白，只在太陽周圍暈一層淡色，和小圖示同一套畫法。"""
+    g.wash(g.blur(g.mask(ell(x, y, r * 2.2)), r * 1.5 * g.k), c, .34, edge=0, var=.8)
     sun(g, x, y, r)
     for bx, by in ((x - 34, y + 6), (x - 26, y + 1), (x - 42, y + 12)):
         g.ink(f'M{bx-3} {by}q1.800-2 3 .3 1.200-2.300 3.200-.4', .5, INK, .7)
+
+
+def melt(g):
+    """四邊化進紙裡：不留方框，像畫在宣紙中央。"""
+    e = np.minimum(np.minimum(g.xx, g.W - g.xx) / g.W, np.minimum(g.yy, g.H - g.yy) / g.H)
+    e = e + (g.mid - .5) * .07 + (g.big - .5) * .07
+    t = np.clip(e / .13, 0, 1)
+    g.D *= (t * t * (3 - 2 * t))[..., None]
 
 
 def wall(g, x, y, w, h, c=CREAM, k=.8, lw=.8):
@@ -240,7 +248,7 @@ def _lamp_row(g, pts):
 
 
 def lasiesta(g):
-    g.wash(box(-6, -6, 332, 130), (244, 196, 128), .45, edge=0, var=.95, grad=(90, 1.1, .1), rough=2); sun(g, 38, 34, 10)
+    sky(g, 38, 34, 10)
     karst(g, 226, 90, 90, 40, .3)
     for x, y, w, c, k in ((12, 76, 50, JADE, .65), (62, 44, 56, GAMBOGE, .8), (200, 58, 54, ROUGE, .5), (254, 82, 54, AZURE, .45), (118, 24, 82, CREAM, .85)): wall(g, x, y, w, 166 - y, c, k)
     roof(g, 'M6 78l31-19 31 19Z', VERMILION, (6, 68, 59, 78)); roof(g, 'M248 84l33-20 33 20Z', VERMILION, (248, 314, 64, 84)); roof(g, 'M112 24l13-15h68l13 15Z', INDIGO, (112, 206, 9, 24)); roof(g, 'M58 44h64l-4-6H62Z', OCHRE); roof(g, 'M196 58h62l-4-6h-54Z', OCHRE)

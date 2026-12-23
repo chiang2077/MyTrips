@@ -19,11 +19,12 @@ def draw(job):
         ICONS[name](g)
         g.save(OUT / f'icon-{name}.webp', (224, 224), quality=82)
     else:
-        from scenes import SCENES, BANDS
+        from scenes import SCENES, BANDS, melt
         if kind == 'scene':
             g = Ink(320, 180, 5, sum(map(ord, name)))
             SCENES[name](g)
-            g.save(OUT / f'scene-{name}.webp', (960, 540), (250, 243, 226), 80)
+            melt(g)
+            g.save(OUT / f'scene-{name}.webp', (960, 540), (255, 251, 242), 80)
         else:
             BANDS[name](OUT / f'band-{name}.webp')
     return name
