@@ -12,6 +12,7 @@ CREAM_ = (238, 220, 178)
 SHADE = (112, 120, 122)
 DEEP = (40, 58, 62)
 TURMERIC = (232, 176, 52)
+SNOW_SHADE = (120, 146, 168)   # 雪的背光面
 
 
 # ---- 筆法 ----
@@ -465,6 +466,67 @@ def canopy(g, limbs, leaves=(JADE, LEAF, (58, 88, 72)), r=17, n=60, hang=.35):
         if g.r.random() < hang:
             for _ in range(g.r.integers(1, 4)): L = g.r.uniform(.7, 2.0) * r; s += f'M{x+g.r.normal(0,r*.6):.1f} {y:.1f}q{g.r.normal(0,1.4):.1f} {L*.5:.1f} {g.r.normal(-1,2):.1f} {L:.1f}'
     g.ink(s, .5, INK, .5, .7, (.9, .05))
+
+
+def snow_hill(g, pts, base, near=1.0, seed=1, foot=60, n=46):
+    """雪山：借地為雪。先把天色壓一層淡墨，山體洗回紙白，只在石縫與陰面下筆，山腳化進霧裡。
+
+    pts 是山脊的轉折點（由左到右，兩端要低到 base 附近，否則側邊會像被直切一刀）；foot 是化霧的高度。"""
+    r, k = np.random.default_rng(seed), g.k
+    yy = g.yy / k
+    top = crag(pts, .10, seed, 5)
+    xs, ys = np.array(top).T
+    m = g.mask(top + [(xs[-1], base), (xs[0], base)], .5)
+    fade = np.clip((base - yy) / foot, 0, 1) ** 1.1
+    g.D *= (1 - m * np.clip(fade * 1.6, 0, 1) * .97)[..., None]
+    ridge = np.interp(np.arange(g.W) / k, xs, ys)[None]
+    dep = np.clip((yy - ridge) / np.maximum(8, base - ridge), 0, 1)
+    v, h, s = flow(g, 16, 70, seed + 4), flow(g, 1.5, 30, seed + 5, 3), g.fbm(11 * k, 4)
+    f = m * fade * near
+    rock = np.clip((v * .65 + s * .5 - .60) * 3.2, 0, 1) * np.clip(dep * 3.4, 0, 1)      # 露出雪面的石壁
+    g.add(f * rock * (.33 + .85 * h), INK); g.add(f * rock * .35, INDIGO)
+    g.add(f * np.clip(s - .35, 0, 1) * dep * .34, SNOW_SHADE)
+    peaks = pts[1:-1]
+    for x, y in peaks:                                          # 皴：從山脊兩側往下掃，乾筆
+        for _ in range(int(n / len(peaks))):
+            a, L = r.choice((-1, 1)), r.uniform(8, 30)
+            x0 = x + a * r.uniform(0, 16); y0 = float(np.interp(x0, xs, ys)) + r.uniform(1, 16)
+            brush(g, f'M{x0:.1f} {y0:.1f}q{a*L*.16:.1f} {L*.5:.1f} {a*L*.42:.1f} {L:.1f}', (.6, r.uniform(1.2, 3.4), .4), INK, .5 * near, 1.0, .4, m * fade)
+    brush(g, top, (1.0, 1.9, .8), INK, .85 * near, .75, .25)
+    w = xs[-1] - xs[0]
+    g.dabs([(x, float(np.interp(x, xs, ys)) - .6) for x in r.uniform(xs[0] + w * .03, xs[-1] - w * .03, int(w / 8))], (1.2, 3.0), INK, .75 * near, .45, ang=90, spread=20)
+
+
+def snow_pine(g, x, y, h, w, tiers=11, c=(44, 96, 78)):
+    """雪壓松：一層一層由下往上畫，松針往下垂，枝上再洗出一條雪。(x, y) 是樹腳，w 是最下層半寬。
+
+    回傳每根枝梢的 (x, y, 第幾層)，要掛燈籠、鈴鐺就用這些位置。"""
+    r = g.r
+    brush(g, f'M{x} {y}Q{x-h*.017} {y-h*.5} {x+h*.006} {y-h*.96}', (h * .045, h * .028, h * .007), (70, 54, 46), 1.1, .7, .3)
+    tips, z = [], h / 176
+    for i in range(tiers):
+        t = i / max(1, tiers - 1)
+        cy = y - h * (.13 + .80 * t) + r.normal(0, 1.2 * z)
+        W = w * (1 - t) ** .9 * (1 if i % 2 else .86) + 5 * z
+        for q in ((-1, 1) if i % 2 else (1, -1)):
+            L = W * r.uniform(.86, 1.08); dy = L * .26
+            br = np.array(flatten(f'M{x} {cy}Q{x+q*L*.5} {cy-z+dy*.2} {x+q*L} {cy+dy}')[0][0])
+            dark = green = ''
+            for u in np.linspace(.04, 1, int(10 + L / z * 1.5)):
+                px, py = br[int(u * (len(br) - 1))]
+                l = (4.5 * z + L * .20) * r.uniform(.7, 1.15) * (1.15 - .45 * u)
+                for _ in range(4):
+                    a = math.radians(90 - q * r.uniform(-8, 58))
+                    e = f'M{px+r.normal(0,.8*z):.2f} {py+r.uniform(-.5,1.5)*z:.2f}q{l*.4*math.cos(a):.2f} {l*.6*math.sin(a):.2f} {l*math.cos(a):.2f} {l*math.sin(a):.2f}'
+                    if r.random() < .6: dark += e
+                    else: green += e
+            g.ink(green, 1.1 * z, c, .95, .4, (.9, .1)); g.ink(dark, .85 * z, INK, .85, .5, (.9, .1))
+            th, n = 2.2 * z + L * .075, len(br) - 1             # 枝上的雪：上緣起伏、下緣貼著枝
+            up = [(a, b - th * math.sin(math.pi * min(1, .12 + .88 * j / n)) * (1 + .25 * math.sin(j * 1.9 + i))) for j, (a, b) in enumerate(br)]
+            d = up + [(a, b + (1.2 + .8 * math.sin(j * 2.3)) * z) for j, (a, b) in list(enumerate(br))[::-1]]
+            g.knock(d, .5 * z); g.wash(d, SNOW_SHADE, .26, edge=.2, rough=.5 * z); line(g, up, .62 * z, INK, .75, .7)
+            tips.append((br[-1][0] - q * 1.5 * z, br[-1][1] + 1.5 * z, i))
+    return tips
 
 
 # ---- 建築：牆、拱、飛簷、樹 ----
