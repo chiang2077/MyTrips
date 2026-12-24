@@ -45,6 +45,11 @@ def _light(g):
     light(g, lambda: [brush(g, f'M{48-w/2} {y}h{w}', (.8, 2.2, .5), INK, 1, .6, .3) for y, w in ((22, 14), (30, 24), (38, 20), (46, 34), (55, 28))], (246, 224, 170), .85)
 
 
+def _snow_hill(g):
+    g.add(np.clip(1.1 - g.yy / g.H, 0, 1) * (.3 + .5 * g.big) * .7, (58, 72, 88))       # 先壓天色，雪才會白
+    snow_hill(g, [(-6, 60), (14, 34), (26, 40), (46, 10), (60, 28), (74, 24), (104, 60)], 66, 1.0, 11, 26, 24)
+
+
 CELLS = [
     ('brush 大筆飛白', lambda g: [brush(g, f'M8 {y}Q40 {y-10} 88 {y+2}', w, INK, 1, d) for y, w, d in ((20, 10, .3), (36, 13, .7), (52, 7, 1.0))]),
     ('brush 墨分五色', _tone), ('wet 濕筆渲染', _wet), ('drop 破墨', _drop),
@@ -60,6 +65,7 @@ CELLS = [
     ('paddies 稻浪', lambda g: paddies(g, 16, 66, 48, 2)), ('blades 稻叢', lambda g: blades(g, 66, 44, 4)),
     ('sail 紅帆／skiff 舢舨', lambda g: [sail(g, 28, 52, .8), skiff(g, 74, 54, .7)]), ('canopy 垂樹', lambda g: canopy(g, (('M92 66C86 40 70 24 30 18', 8), ('M74 30C60 34 48 36 34 40', 4)), r=9, n=40)),
     ('light 用毛筆畫光', _light),
+    ('snow_hill 雪山', _snow_hill), ('snow_pine 雪壓松', lambda g: snow_pine(g, 48, 66, 62, 24, 8)),
 ]
 
 
