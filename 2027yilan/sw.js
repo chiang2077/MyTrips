@@ -1,7 +1,7 @@
 // 2027 北海岸 × 宜蘭三日慢旅：離線瀏覽
 // 改版後跑一次 py -3 tools/build_sw.py 2027yilan
 const PREFIX = 'mytrips-2027yilan-';
-const CACHE = PREFIX + '15d2386ee8c9';
+const CACHE = PREFIX + '9db7c949bc49';
 const PHOTO_CACHE = PREFIX + 'photo-da07176355de';
 const CDN_CACHE = PREFIX + 'cdn';
 const CDN = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com)\//;
@@ -13,6 +13,8 @@ const FILES = [
   'assets/icon-180.png',
   'assets/icon-192.png',
   'assets/icon-512.png',
+  'assets/share-card.png',
+  'assets/share-card.webp',
   'data.js',
   'manifest.webmanifest',
   'styles.css'

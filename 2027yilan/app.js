@@ -14,8 +14,7 @@
     yuanshao: 'yilan',
     spotFilter: 'all',
     wishes: ['白日夢 Tea & Café', '里海咖啡'],
-    note: '',
-    checks: {}
+    note: ''
   };
 
   function loadState() {
@@ -31,7 +30,6 @@
       if (saved.yuanshao && DATA.YUANSHAO[saved.yuanshao]) state.yuanshao = saved.yuanshao;
       if (Array.isArray(saved.wishes)) state.wishes = saved.wishes;
       if (typeof saved.note === 'string') state.note = saved.note;
-      if (saved.checks && typeof saved.checks === 'object') state.checks = saved.checks;
     } catch (e) {
       // ignore storage errors
     }
@@ -92,7 +90,7 @@
     });
     var barLabel = document.getElementById('active-plan-label');
     if (barLabel) {
-      barLabel.innerHTML = '目前檢視：<strong>' + esc(plan.badge + '｜' + plan.title) + '</strong>';
+      barLabel.innerHTML = '目前檢視：<strong>' + esc(plan.badge + '　' + plan.title) + '</strong>';
     }
   }
 
@@ -195,15 +193,16 @@
         '<article class="day-card">' +
           '<div class="day-hero">' +
             '<img src="' + esc(d.photo) + '" alt="' + esc(d.photoAlt) + '" loading="lazy">' +
-            '<div class="day-hero-meta">' +
-              '<div>' +
-                '<span class="day-num tabular">DAY 0' + d.day + '｜' + esc(d.date + ' ' + d.weekday + '・' + d.dateNote) + '</span>' +
-                '<h3>' + esc(d.title) + '</h3>' +
-              '</div>' +
-              '<span class="day-cap">' + esc(d.photoCaption) + '</span>' +
-            '</div>' +
+            '<span class="day-cap">' + esc(d.photoCaption) + '</span>' +
           '</div>' +
           '<div class="day-body">' +
+            '<header class="day-header">' +
+              '<div class="day-kicker">' +
+                '<span class="day-num tabular">DAY 0' + d.day + '</span>' +
+                '<span class="day-date-pill tabular">' + esc(d.date + ' ' + d.weekday + '　' + d.dateNote) + '</span>' +
+              '</div>' +
+              '<h3>' + esc(d.title) + '</h3>' +
+            '</header>' +
             '<p class="day-lead">' + esc(d.lead) + '</p>' +
             stayStrip +
             '<ol class="stops">' + stopsHtml + '</ol>' +
@@ -379,28 +378,6 @@
     }
   }
 
-  function renderChecklist() {
-    var listEl = document.getElementById('ck-list');
-    var progEl = document.getElementById('ck-progress');
-    if (!listEl) return;
-    var doneCount = 0;
-    listEl.innerHTML = DATA.CHECKLIST.map(function (item) {
-      var done = Boolean(state.checks[item.id]);
-      if (done) doneCount += 1;
-      return (
-        '<li class="ck-item' + (done ? ' is-done' : '') + '">' +
-          '<label>' +
-            '<input type="checkbox" data-ck="' + esc(item.id) + '"' + (done ? ' checked' : '') + '>' +
-            '<span><em class="ck-group">' + esc(item.group) + '</em>' + esc(item.text) + '</span>' +
-          '</label>' +
-        '</li>'
-      );
-    }).join('');
-    if (progEl) {
-      progEl.textContent = doneCount + ' / ' + DATA.CHECKLIST.length + ' 已完成';
-    }
-  }
-
   /* ---------- Leaflet Map ---------- */
   var map = null;
   var routeLayer = null;
@@ -466,7 +443,6 @@
     renderStays();
     renderSpots();
     renderBudgetAndDecision();
-    renderChecklist();
     initOrUpdateMap();
   }
 
@@ -539,14 +515,6 @@
         renderSpots();
         renderBudgetAndDecision();
       }
-    });
-
-    document.addEventListener('change', function (e) {
-      var ck = e.target.closest('[data-ck]');
-      if (!ck) return;
-      state.checks[ck.getAttribute('data-ck')] = ck.checked;
-      saveState();
-      renderChecklist();
     });
 
     var noteEl = document.getElementById('wife-note');
