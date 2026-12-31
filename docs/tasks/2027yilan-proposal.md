@@ -60,5 +60,9 @@
 - Playwright 功能與截圖檢核：`wished_init=0`、`spots=6->11`、方案 A 動態切換 `data-plan="A"` 與 `2/10–11`／`2/11–12` 房價連結、猿燒羅東店即時連動 Day 2 與地圖、LINE 分享連結格式正確、全頁 `broken=0`、手機無橫向溢出。
 - 未測：真實手機、Safari 與 LINE 實際開啟分享連結。
 
+## 實機回報修正（2027-01-01，分支 `fix/2027yilan-map-tiles`）
+- 真實手機實測發現 CARTO（`basemaps.cartocdn.com`）在 GitHub Pages 網域回傳 `API KEY REQUIRED` 浮水印圖磚。
+- 改回免金鑰的標準 OpenStreetMap 圖磚（`https://tile.openstreetmap.org/{z}/{x}/{y}.png`，與 `2027ishigaki`／`2027okinawa` 一致），搭配柔和暖調濾鏡（`saturate(0.65) contrast(0.95) brightness(1.02) sepia(0.08)`）維持雜誌色調，並更新快取版號與 `sw.js`。
+
 
 
