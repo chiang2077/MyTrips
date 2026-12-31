@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-plan="B">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,43 +8,44 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="北海岸 × 宜蘭三日慢旅｜給老婆的 2 選 1 提案">
   <meta property="og:description" content="2027/02/10–02/12 台北自駕三天兩夜：看海、喝咖啡、泡溫泉、吃宜蘭猿燒，兩個版本一眼比較 2 選 1。">
-  <meta property="og:image" content="https://chiang2077.github.io/MyTrips/2027yilan/assets/share-card.png?v=20261231b">
+  <meta property="og:image" content="https://chiang2077.github.io/MyTrips/2027yilan/assets/share-card.png?v=20261231c">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="北海岸 × 宜蘭三日慢旅｜給老婆的 2 選 1 提案">
   <meta name="twitter:description" content="2027/02/10–02/12 台北自駕三天兩夜：方案 A 與方案 B 二選一比較。">
-  <meta name="twitter:image" content="https://chiang2077.github.io/MyTrips/2027yilan/assets/share-card.png?v=20261231b">
+  <meta name="twitter:image" content="https://chiang2077.github.io/MyTrips/2027yilan/assets/share-card.png?v=20261231c">
   <meta name="theme-color" content="#FAF8F4">
   <meta name="color-scheme" content="light">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="北海岸宜蘭">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231b">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=20261231b">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png?v=20261231b">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231c">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=20261231c">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png?v=20261231c">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=20261231b">
+  <link rel="stylesheet" href="styles.css?v=20261231c">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script defer src="data.js?v=20261231b"></script>
-  <script defer src="app.js?v=20261231b"></script>
+  <script defer src="data.js?v=20261231c"></script>
+  <script defer src="app.js?v=20261231c"></script>
 </head>
 <body>
 
   <header class="site-header">
     <div class="nav-inner">
       <a href="#top" class="brand-mark" aria-label="北海岸與宜蘭三日慢旅首頁">
-        <img src="assets/icon-180.png?v=20261231b" alt="" class="brand-icon" width="28" height="28" aria-hidden="true">
+        <img src="assets/icon-180.png?v=20261231c" alt="" class="brand-icon" width="28" height="28" aria-hidden="true">
         <span>北海岸 × 宜蘭</span>
       </a>
       <nav class="nav-links" aria-label="頁面段落">
         <a href="#compare">二選一比較</a>
         <a href="#map">路線地圖</a>
         <a href="#itinerary">三天行程</a>
+        <a href="#yuanshao">宜蘭猿燒</a>
         <a href="#stay">住宿挑選</a>
         <a href="#spots">咖啡與午餐</a>
         <a href="#decide">送出選擇</a>
@@ -57,7 +58,7 @@
   </header>
 
   <main id="top">
-    <!-- 首屏封面：保留海面與龜山島通透亮度，僅在底部文字處柔和承托 -->
+    <!-- 首屏封面：減法排版，完整露出龜山島與晨霧海平線 -->
     <section class="hero" aria-labelledby="hero-title">
       <img
         src="img/hero.webp"
@@ -69,14 +70,9 @@
         decoding="async"
       >
       <div class="container hero-inner">
-        <p class="hero-kicker tabular">2027.02.10 週三 — 02.12 週五　台北自駕三天兩夜</p>
+        <p class="hero-kicker tabular">2027.02.10 – 02.12　台北自駕三天兩夜</p>
         <h1 id="hero-title" class="hero-title">北海岸 × 宜蘭<br>開工慢旅二選一</h1>
-        <p class="hero-sub">看海、喝咖啡、泡溫泉、吃猿燒與現流海鮮。幫妳把這趟開工後的三天兩夜排成兩個版本，順著往下讀就能挑出最舒服的一種，最後一鍵傳給我。</p>
-        <ul class="hero-facts">
-          <li><strong>住宿目標</strong> 每晚 5,000 元內・有景觀／溫泉</li>
-          <li><strong>2/11 晚餐</strong> 指定宜蘭「猿燒」</li>
-          <li><strong>2/12 收尾</strong> 自然醒、宜蘭午餐、下午慢慢回台北</li>
-        </ul>
+        <p class="hero-sub">看海、喝咖啡、泡溫泉、吃猿燒。順著往下讀就能挑出最舒服的版本，最後一鍵傳給我。</p>
         <div class="hero-actions">
           <a href="#compare" class="btn-primary">先看兩個方案差在哪</a>
           <a href="#decide" class="btn-ghost">直接看預算與回覆</a>
@@ -84,28 +80,42 @@
       </div>
     </section>
 
+    <!-- 行前 3 個共識極簡資訊帶 -->
+    <div class="consensus-strip" aria-label="行前共識">
+      <div class="container">
+        <ul class="consensus-list">
+          <li><strong>住宿目標</strong><span>每晚 5,000 元內，有景觀或溫泉</span></li>
+          <li><strong>2/11 晚餐</strong><span>指定宜蘭「猿燒」</span></li>
+          <li><strong>2/12 收尾</strong><span>自然醒、宜蘭午餐、下午慢慢回台北</span></li>
+        </ul>
+      </div>
+    </div>
+
     <!-- 1. 二選一核心比較 -->
     <section class="section" id="compare" aria-labelledby="compare-heading">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-step">第一步　先看兩個方案最大的差別</p>
+            <p class="section-step">先看兩個方案最大的差別</p>
             <h2 id="compare-heading" class="section-heading">要多住一晚北海岸，還是直接進宜蘭連住兩晚？</h2>
-            <p class="section-desc">這三天日期剛好閃過春節人潮，兩套走法都能喝到北海岸海景咖啡、吃到 2/11 晚上的宜蘭猿燒，唯一要決定的是<strong>第一晚住在哪裡</strong>。看完下方兩張卡，點選想細看的那一邊，整頁行程、地圖和預算會馬上跟著切換。</p>
+            <p class="section-desc">這三天剛好閃過春節人潮，兩套走法都能喝到北海岸海景咖啡、吃到 2/11 晚上的宜蘭猿燒，唯一要決定的是<strong>第一晚住在哪裡</strong>。點選想細看的那一邊，整頁路線、行程與預算會立刻跟著切換。</p>
           </div>
         </div>
 
         <div class="date-strip">
           <div class="date-pill">
-            <strong>2/10（週三）春節收假日</strong>
+            <span class="date-num tabular">02.10</span>
+            <strong>週三・春節收假日</strong>
             <p>大家忙著北上收假，我們往北海岸與宜蘭南下正好反方向；多數飯店收假夜也已回落平日價。</p>
           </div>
           <div class="date-pill">
-            <strong>2/11（週四）開工第一天</strong>
+            <span class="date-num tabular">02.11</span>
+            <strong>週四・開工第一天</strong>
             <p>全年最安靜的純平日，雪隧和海岸都不塞車，猿燒兩間分店星期四皆正常營業。</p>
           </div>
           <div class="date-pill">
-            <strong>2/12（週五）自然醒返程</strong>
+            <span class="date-num tabular">02.12</span>
+            <strong>週五・自然醒返程</strong>
             <p>睡飽退房吃一頓宜蘭午餐，下午三點前進雪隧，避開下班與週末前車潮慢慢回台北。</p>
           </div>
         </div>
@@ -114,25 +124,14 @@
       </div>
     </section>
 
-    <!-- 吸頂目前方案切換列 -->
-    <div class="active-bar no-print" aria-label="目前檢視方案">
-      <div class="container active-bar-inner">
-        <div class="active-bar-text" id="active-plan-label">目前檢視：<strong>方案 B　2/10 直進宜蘭連住 2 晚</strong></div>
-        <div class="active-bar-btns" role="group" aria-label="切換行程方案">
-          <button type="button" class="bar-pill" data-switch-plan="A" aria-pressed="false">切看方案 A（萬里＋宜蘭）</button>
-          <button type="button" class="bar-pill" data-switch-plan="B" aria-pressed="true">切看方案 B（宜蘭連住 2 晚）</button>
-        </div>
-      </div>
-    </div>
-
     <!-- 2. 互動路線地圖 -->
     <section class="section section-soft" id="map" aria-labelledby="map-heading">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-step">第二步　先對一下地理方向與車程</p>
+            <p class="section-step">對一下方向與行車節奏</p>
             <h2 id="map-heading" class="section-heading">自駕路線地圖</h2>
-            <p class="section-desc">台北出發往北繞過石門、金山、萬里，再沿台 2 線海岸線一路向南進礁溪與宜蘭市。切換方案 A 或 B 時，地圖上的路線和停靠點會即時更新，點圓點就能看每站重點。</p>
+            <p class="section-desc">台北出發往北繞過石門、金山、萬里，再沿台 2 線海岸線一路向南進礁溪與宜蘭。切換方案或猿燒分店時，地圖路線與停靠點會即時更新。</p>
           </div>
         </div>
 
@@ -146,20 +145,20 @@
               <span class="legend-dot"><i style="background:#B87D2B"></i>住宿區</span>
               <span class="legend-dot"><i style="background:#B5432E"></i>2/11 猿燒晚餐</span>
             </div>
-            <span>地圖資料 &copy; OpenStreetMap contributors</span>
+            <span>&copy; OpenStreetMap &copy; CARTO</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 三天逐日行程 -->
+    <!-- 3. 三天逐日行程（桌機左 Sticky 導覽＋右開放時間軸） -->
     <section class="section" id="itinerary" aria-labelledby="itinerary-heading">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-step">第三步　順著時間讀完三天兩夜的步調</p>
+            <p class="section-step">順著時間讀完三天兩夜的步調</p>
             <h2 id="itinerary-heading" class="section-heading">三天兩夜逐日行程</h2>
-            <p class="section-desc">每天都刻意留白，不趕早也不塞滿景點。如果 2 月剛好遇到東北季風陰雨，每一天也都寫好了改進咖啡廳或泡湯的彈性做法。</p>
+            <p class="section-desc">每天都刻意留白，不趕早也不塞滿景點。如果 2 月剛好遇到東北季風陰雨，也都準備好改進室內咖啡廳或提早泡湯的彈性做法。</p>
           </div>
         </div>
 
@@ -172,9 +171,9 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-step">第四步　確認 2/11 晚上想吃哪一間猿燒</p>
+            <p class="section-step">確認 2/11 晚上想吃哪一間猿燒</p>
             <h2 id="yuanshao-heading" class="section-heading">宜蘭猿燒兩間分店怎麼選</h2>
-            <p class="section-desc">星期四兩間都有營業。想吃經典毛毛蟲壽司、離礁溪最近好叫車小酌，選<strong>宜蘭店</strong>；想吃產地直送的圖鑑級綜合生魚片，就選<strong>羅東店</strong>（記得前一天預訂生魚片）。</p>
+            <p class="section-desc">星期四兩間都有營業。想吃經典毛毛蟲壽司、離礁溪最近好叫車小酌，選<strong>宜蘭店</strong>；想吃產地直送的圖鑑級綜合生魚片，就選<strong>羅東店</strong>（點選後上方 Day 2 晚餐與地圖會同步更新）。</p>
           </div>
         </div>
 
@@ -187,14 +186,14 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-step">第五步　挑這兩晚最想住的景觀或溫泉飯店</p>
+            <p class="section-step">挑這兩晚最想住的景觀或溫泉飯店</p>
             <h2 id="stay-heading" class="section-heading">雙人房 5,000 元內住宿挑選</h2>
-            <p class="section-desc">以下只列出符合「交通順路、環境舒適、有海景或房內湯池」的候選名單。點選「選這間住宿」，上方每日住宿與下方總預算都會立刻幫妳重新算好。</p>
+            <p class="section-desc">以下只列出「交通順路、環境舒適、有海景或房內湯池」的候選名單。點選「選這間住宿」，上方每日住宿與下方總預算都會立刻同步重算。</p>
           </div>
         </div>
 
         <div class="stay-notice">
-          <strong>房價查核方式：</strong>下方顯示的是依各飯店官網平旺日表整理的 <strong>2/10–2/11 平日雙人房參考區間</strong>。因 2/10 逢春節收假夜、各訂房網價格每日浮動，每間飯店都附上已預填 2027/2/10–12 的<strong>「查 2/10–12 即時房價」</strong>與<strong>官網</strong>連結，點一下就能看到當下精確價格。
+          下方為依各飯店官網平旺日表整理的 <strong>2/10–2/11 平日雙人房參考區間</strong>；因 2/10 逢春節收假夜，點每張卡的<strong>「查即時房價 ↗」</strong>即可依當前方案對應的入住日期核對當下精確牌價。
         </div>
 
         <div id="stay-slots"></div>
@@ -206,9 +205,9 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-step">第六步　隨手勾選想停下來的咖啡店與午餐</p>
+            <p class="section-step">隨手勾選想停下來的咖啡店與午餐</p>
             <h2 id="spots-heading" class="section-heading">看海咖啡廳與宜蘭午餐口袋名單</h2>
-            <p class="section-desc">全部挑「室內也能看海、開車好停」的舒服小店。看到心動的按「☆ 想去」，會自動收進最底下的選擇摘要，不用另外截圖記名字。</p>
+            <p class="section-desc">全部挑「室內也能看海、開車好停」的舒服小店。看到心動的按「☆ 想去」，會自動收進底下的選擇摘要，不用另外截圖記店名。</p>
           </div>
         </div>
 
@@ -228,9 +227,9 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-step section-step-light">最後一步　把妳的 2 選 1 傳給我</p>
+            <p class="section-step section-step-light">把妳的 2 選 1 傳給我</p>
             <h2 id="decide-heading" class="section-heading">預算試算與最終選擇</h2>
-            <p class="section-desc">確認好方案、飯店、猿燒分店和想去的咖啡廳後，按一下「複製我的選擇」貼到 LINE，剩下的訂房與訂位交給我來處理。</p>
+            <p class="section-desc">選好方案、飯店、猿燒分店和想去的咖啡店後，按一鍵用 LINE 傳給我，剩下的訂房與訂位交給我處理。</p>
           </div>
         </div>
 
@@ -242,16 +241,17 @@
               <span>雙人總計參考</span>
               <span class="tabular" id="budget-total-val">計算中</span>
             </div>
-            <p class="budget-note">※ 住宿金額隨上方所選飯店即時試算；實際結帳以點進「查即時房價／官網」當日牌價為準。</p>
+            <p class="budget-note">※ 住宿金額隨上方所選飯店即時試算，實際結帳以當日官網或訂房網牌價為準。</p>
           </div>
 
           <div class="decision-card">
-            <h3>老婆的選擇摘要</h3>
+            <h3>傳給老公的訊息預覽</h3>
             <div class="summary-box" id="decision-summary" aria-live="polite"></div>
             <label for="wife-note" class="note-label">想補充的話（選填）</label>
             <textarea id="wife-note" class="note-input" placeholder="例如：我想住有房內大湯池的、2/10 想去我們在海邊…"></textarea>
             <div class="decision-actions no-print">
-              <button type="button" class="btn-primary" id="btn-copy-decision">複製我的選擇（貼給老公）</button>
+              <a href="#" class="btn-primary" id="btn-line-share" target="_blank" rel="noopener">直接用 LINE 傳給老公</a>
+              <button type="button" class="btn-ghost" id="btn-copy-decision">複製文字</button>
               <a href="#compare" class="btn-ghost">再比一次 A / B</a>
             </div>
           </div>
@@ -261,34 +261,36 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <strong>北海岸 × 宜蘭三日慢旅　2027.02.10 – 02.12</strong>
-        <span>方案與房價為 2026 年底核對之平日參考估算，訂房前請點各卡片「查 2/10–12 即時房價」或官網確認最終價格。</span>
-      </div>
-
-      <details class="footer-credits" id="footer-credits">
-        <summary class="footer-credits-summary">
-          <span>照片來源與授權</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="m6 9 6 6 6-6"/>
-          </svg>
-        </summary>
-        <div class="footer-credits-body">
-          <p>照片已縮圖、壓縮，並依版面裁切顯示。<br>「相同方式分享」（BY-SA、BY-NC-SA）的照片，本站改作後的版本沿用原圖授權。<br>交通部觀光署的照片：此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。政府資料開放授權條款：<a href="https://data.gov.tw/license">https://data.gov.tw/license</a></p>
-          <ul>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Wongwt_%E8%80%81%E6%A2%85%E7%9F%B3%E6%A7%BD_(17041453978).jpg">Wongwt 老梅石槽 (17041453978).jpg</a>，Wei-Te Wong from Taipei City, Taiwan, Republic of China，<a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:%E7%87%AD%E5%8F%B0%E9%9B%99%E5%B6%BC_-_panoramio_(1).jpg">燭台雙嶼 - panoramio (1).jpg</a>，Huang Yuan，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Keelung_coast_amk.jpg">Keelung coast amk.jpg</a>，AngMoKio，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Military_radar_station_on_top_of_a_hill_seen_from_the_trail_in_Bitou_Cape_Park.jpg">Military radar station on top of a hill seen from the trail in Bitou Cape Park.jpg</a>，xiangyang17，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:%E4%B8%89%E8%B2%82%E8%A7%92%E7%87%88%E5%A1%94FUJI7869.JPG">三貂角燈塔FUJI7869.JPG</a>，Taiwankengo，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:%E5%AE%9C%E8%98%AD_%E8%98%AD%E9%99%BD%E5%8D%9A%E7%89%A9%E9%A4%A8_I-lan_LanYang_Museum_Taiwan.jpg">宜蘭 蘭陽博物館 I-lan LanYang Museum Taiwan.jpg</a>，Jerry Lai，<a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
-            <li><a href="https://data.gov.tw/dataset/7777">礁溪溫泉公園（宜蘭縣礁溪鄉） 礁溪溫泉公園</a>，交通部觀光署 2026 景點 - 觀光資訊資料庫，<a href="https://data.gov.tw/license">政府資料開放授權條款第1版</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:1_su_ao_nanfang_aerial_2022.jpg">1 su ao nanfang aerial 2022.jpg</a>，Chensiyuan，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:202506_%E9%BE%9C%E5%B1%B1%E5%B3%B6%E8%88%87%E6%B5%B7%E5%B9%B3%E9%9D%A2%E4%B8%8A%E7%9A%84%E5%A4%8F%E6%97%A5%E6%97%A9%E6%99%A8%E4%B9%8B%E9%9C%A7_01.jpg">202506 龜山島與海平面上的夏日早晨之霧 01.jpg</a>，Junyu-K，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
-          </ul>
+    <div class="container footer-layout">
+      <div>
+        <div class="footer-inner">
+          <strong>北海岸 × 宜蘭三日慢旅　2027.02.10 – 02.12</strong>
+          <span>方案與房價為 2026 年底核對之平日參考估算，訂房前請以各飯店最新牌價為準。</span>
         </div>
-      </details>
+
+        <details class="footer-credits" id="footer-credits">
+          <summary class="footer-credits-summary">
+            <span>照片來源與授權</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </summary>
+          <div class="footer-credits-body">
+            <p>照片已縮圖、壓縮，並依版面裁切顯示。<br>「相同方式分享」（BY-SA、BY-NC-SA）的照片，本站改作後的版本沿用原圖授權。<br>交通部觀光署的照片：此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。政府資料開放授權條款：<a href="https://data.gov.tw/license">https://data.gov.tw/license</a></p>
+            <ul>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Wongwt_%E8%80%81%E6%A2%85%E7%9F%B3%E6%A7%BD_(17041453978).jpg">Wongwt 老梅石槽 (17041453978).jpg</a>，Wei-Te Wong from Taipei City, Taiwan, Republic of China，<a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:%E7%87%AD%E5%8F%B0%E9%9B%99%E5%B6%BC_-_panoramio_(1).jpg">燭台雙嶼 - panoramio (1).jpg</a>，Huang Yuan，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Keelung_coast_amk.jpg">Keelung coast amk.jpg</a>，AngMoKio，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Military_radar_station_on_top_of_a_hill_seen_from_the_trail_in_Bitou_Cape_Park.jpg">Military radar station on top of a hill seen from the trail in Bitou Cape Park.jpg</a>，xiangyang17，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:%E4%B8%89%E8%B2%82%E8%A7%92%E7%87%88%E5%A1%94FUJI7869.JPG">三貂角燈塔FUJI7869.JPG</a>，Taiwankengo，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:%E5%AE%9C%E8%98%AD_%E8%98%AD%E9%99%BD%E5%8D%9A%E7%89%A9%E9%A4%A8_I-lan_LanYang_Museum_Taiwan.jpg">宜蘭 蘭陽博物館 I-lan LanYang Museum Taiwan.jpg</a>，Jerry Lai，<a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
+              <li><a href="https://data.gov.tw/dataset/7777">礁溪溫泉公園（宜蘭縣礁溪鄉） 礁溪溫泉公園</a>，交通部觀光署 2026 景點 - 觀光資訊資料庫，<a href="https://data.gov.tw/license">政府資料開放授權條款第1版</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:1_su_ao_nanfang_aerial_2022.jpg">1 su ao nanfang aerial 2022.jpg</a>，Chensiyuan，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:202506_%E9%BE%9C%E5%B1%B1%E5%B3%B6%E8%88%87%E6%B5%B7%E5%B9%B3%E9%9D%A2%E4%B8%8A%E7%9A%84%E5%A4%8F%E6%97%A5%E6%97%A9%E6%99%A8%E4%B9%8B%E9%9C%A7_01.jpg">202506 龜山島與海平面上的夏日早晨之霧 01.jpg</a>，Junyu-K，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
       <div class="footer-seal-wrap">
         <img src="assets/agency-seal.webp" alt="長肜旅行社" class="agency-seal" id="agency-seal" width="640" height="640" loading="lazy">
@@ -296,8 +298,8 @@
     </div>
   </footer>
 
-  <div class="fab-dock no-print" aria-label="快捷按鈕">
-    <a href="#decide" class="fab-btn">看我的選擇</a>
+  <div class="fab-dock no-print" id="fab-dock" aria-label="快捷按鈕">
+    <a href="#decide" class="fab-btn" id="fab-decide">看我的選擇</a>
     <button type="button" class="fab-btn fab-btn-icon" id="fab-top" aria-label="回到頂端">↑</button>
   </div>
 
