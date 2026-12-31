@@ -482,10 +482,9 @@
 
     if (!map) {
       map = window.L.map(el, { scrollWheelZoom: false }).setView([25.02, 121.74], 10);
-      window.L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 18,
-        subdomains: 'abcd',
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
       routeLayer = window.L.layerGroup().addTo(map);
       markerLayer = window.L.layerGroup().addTo(map);
