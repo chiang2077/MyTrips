@@ -643,6 +643,7 @@ window.YILAN_DATA = (function () {
     YUANSHAO: YUANSHAO,
     PLANS: PLANS,
     SPOTS: SPOTS,
-    MAP_POINTS: MAP_POINTS
+    MAP_POINTS: MAP_POINTS,
+    hotelsSearch: hotelsSearch
   };
 })();
