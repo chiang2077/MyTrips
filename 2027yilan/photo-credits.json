@@ -1,0 +1,83 @@
+{
+  "shimen": {
+    "file": "img/shimen.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Wongwt_%E8%80%81%E6%A2%85%E7%9F%B3%E6%A7%BD_(17041453978).jpg",
+    "title": "File:Wongwt 老梅石槽 (17041453978).jpg",
+    "author": "Wei-Te Wong from Taipei City, Taiwan, Republic of China",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "jinshan": {
+    "file": "img/jinshan.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:%E7%87%AD%E5%8F%B0%E9%9B%99%E5%B6%BC_-_panoramio_(1).jpg",
+    "title": "File:燭台雙嶼 - panoramio (1).jpg",
+    "author": "Huang Yuan",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "wanli": {
+    "file": "img/wanli.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Keelung_coast_amk.jpg",
+    "title": "File:Keelung coast amk.jpg",
+    "author": "AngMoKio",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "bitou": {
+    "file": "img/bitou.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Military_radar_station_on_top_of_a_hill_seen_from_the_trail_in_Bitou_Cape_Park.jpg",
+    "title": "File:Military radar station on top of a hill seen from the trail in Bitou Cape Park.jpg",
+    "author": "xiangyang17",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "sandiaojiao": {
+    "file": "img/sandiaojiao.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E8%B2%82%E8%A7%92%E7%87%88%E5%A1%94FUJI7869.JPG",
+    "title": "File:三貂角燈塔FUJI7869.JPG",
+    "author": "Taiwankengo",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "lanyang": {
+    "file": "img/lanyang.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%AE%9C%E8%98%AD_%E8%98%AD%E9%99%BD%E5%8D%9A%E7%89%A9%E9%A4%A8_I-lan_LanYang_Museum_Taiwan.jpg",
+    "title": "File:宜蘭 蘭陽博物館 I-lan LanYang Museum Taiwan.jpg",
+    "author": "Jerry Lai",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "jiaoxi": {
+    "file": "img/jiaoxi.webp",
+    "source": "https://data.gov.tw/dataset/7777",
+    "title": "礁溪溫泉公園（宜蘭縣礁溪鄉） 礁溪溫泉公園",
+    "author": "交通部觀光署 2026 景點 - 觀光資訊資料庫",
+    "license": "政府資料開放授權條款第1版",
+    "license_url": "https://data.gov.tw/license",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "nanfangao": {
+    "file": "img/nanfangao.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:1_su_ao_nanfang_aerial_2022.jpg",
+    "title": "File:1 su ao nanfang aerial 2022.jpg",
+    "author": "Chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  },
+  "hero": {
+    "file": "img/hero.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:202506_%E9%BE%9C%E5%B1%B1%E5%B3%B6%E8%88%87%E6%B5%B7%E5%B9%B3%E9%9D%A2%E4%B8%8A%E7%9A%84%E5%A4%8F%E6%97%A5%E6%97%A9%E6%99%A8%E4%B9%8B%E9%9C%A7_01.jpg",
+    "title": "File:202506 龜山島與海平面上的夏日早晨之霧 01.jpg",
+    "author": "Junyu-K",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "縮圖、壓縮；頁面依版面比例裁切顯示。"
+  }
+}
