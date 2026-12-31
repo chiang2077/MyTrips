@@ -638,21 +638,11 @@ window.YILAN_DATA = (function () {
     { id: 'nanfangao', name: '南方澳內埤海灣（情人灣）', lat: 24.5818, lng: 121.8691, plans: ['B'], kind: 'sea', desc: '方案 B Day 2 往南看海選配，壯闊弧形沙灘與港口海鮮。' }
   ];
 
-  var CHECKLIST = [
-    { id: 'ck-plan', group: '先拍板', text: '老婆選出方案 A（1晚北海岸＋1晚宜蘭）或方案 B（宜蘭連住 2 晚）' },
-    { id: 'ck-hotel', group: '先拍板', text: '核對 2/10（初五收假夜）飯店即時房價，完成兩晚訂房' },
-    { id: 'ck-yuanshao', group: '提早訂位', text: '致電確認「猿燒」2/11（週四）春節後營業並訂位（羅東店記得順便訂綜合生魚片）' },
-    { id: 'ck-cafe', group: '提早訂位', text: '預約高人氣店家：三芝「我們在海邊」、頭城「滿山望海」、礁溪「里海咖啡」' },
-    { id: 'ck-gear', group: '行前打包', text: '2 月海邊風大微涼：帶防風外套、折疊傘、泳衣（泡戶外風呂／SPA 用）' },
-    { id: 'ck-eco', group: '行前打包', text: '依環保旅宿規定自備牙刷牙膏（尤其品文旅礁溪）與手機車充線' }
-  ];
-
   return {
     STAYS: STAYS,
     YUANSHAO: YUANSHAO,
     PLANS: PLANS,
     SPOTS: SPOTS,
-    MAP_POINTS: MAP_POINTS,
-    CHECKLIST: CHECKLIST
+    MAP_POINTS: MAP_POINTS
   };
 })();
