@@ -1,4 +1,4 @@
-// 2027 北海岸 × 宜蘭三日慢旅｜正式版 alpha（兩晚各 5 選 1 高評價住宿＋動態 OSM 地圖＋訂房清單）
+// 2027 北海岸 × 宜蘭｜三日山海溫泉互動腳本
 (function () {
   'use strict';
 
@@ -68,7 +68,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
       el.classList.remove('is-show');
-    }, 2600);
+    }, 2400);
   }
 
   function getSelectedPair() {
@@ -86,11 +86,11 @@
     var maxSum = pair[0].priceMax + pair[1].priceMax;
     el.innerHTML =
       '<div class="selected-banner-grid">' +
-        '<div><span>2/10（三）北海岸</span><strong>' + esc(pair[0].name) + '</strong></div>' +
-        '<div><span>2/11（四）宜蘭</span><strong>' + esc(pair[1].name) + '</strong></div>' +
+        '<div><span>02.10 第一晚・北海岸</span><strong>' + esc(pair[0].name) + '</strong></div>' +
+        '<div><span>02.11 第二晚・宜蘭</span><strong>' + esc(pair[1].name) + '</strong></div>' +
         '<div><span>兩晚參考房費</span><strong class="tabular">' + fmt(minSum) + '–' + fmt(maxSum) + ' 元</strong></div>' +
       '</div>' +
-      '<a href="#booking" class="btn-accent">去訂房清單 →</a>';
+      '<a href="#booking" class="btn-accent">預約與預算</a>';
   }
 
   function renderStays() {
@@ -100,14 +100,14 @@
     var slots = [
       {
         key: 'n1',
-        title: '第 1 晚｜2/10（週三）北海岸 5 選 1',
+        title: '第一晚・02.10（週三）北海岸五選',
         shortDate: '2/10–11',
         list: DATA.NORTH_STAYS,
         currentId: state.n1
       },
       {
         key: 'n2',
-        title: '第 2 晚｜2/11（週四）宜蘭 5 選 1（近猿燒宜蘭店）',
+        title: '第二晚・02.11（週四）宜蘭五選',
         shortDate: '2/11–12',
         list: DATA.YILAN_STAYS,
         currentId: state.n2
@@ -139,14 +139,16 @@
               '<li><strong>景觀：</strong>' + esc(h.view) + '</li>' +
               '<li><strong>泡湯：</strong>' + esc(h.onsen) + '</li>' +
             '</ul>' +
-            '<p class="stay-caveat">小提醒：' + esc(h.caveat) + '</p>' +
+            '<p class="stay-caveat">備註：' + esc(h.caveat) + '</p>' +
             '<div class="stay-links">' +
               '<button type="button" class="' + (selected ? 'btn-accent' : 'btn-subtle') + ' btn-select-stay" data-select-stay="' + esc(h.id) + '" data-slot="' + slot.key + '">' +
-                (selected ? '✓ 已選定這晚' : '選這間住宿') +
+                (selected ? '✓ 目前選擇' : '選擇此旅宿') +
               '</button>' +
-              '<a href="' + esc(h.hotelsUrl) + '" target="_blank" rel="noopener" class="btn-link">查 ' + slot.shortDate + ' 房價 ↗</a>' +
-              (hasDistinctOfficial ? '<a href="' + esc(h.officialUrl) + '" target="_blank" rel="noopener" class="btn-link">官網房型照 ↗</a>' : '') +
-              '<a href="' + esc(h.mapsUrl) + '" target="_blank" rel="noopener" class="btn-link">地圖 ↗</a>' +
+              '<div class="stay-ext-links">' +
+                '<a href="' + esc(h.hotelsUrl) + '" target="_blank" rel="noopener" class="btn-link">查 ' + slot.shortDate + ' 房價 ↗</a>' +
+                (hasDistinctOfficial ? '<a href="' + esc(h.officialUrl) + '" target="_blank" rel="noopener" class="btn-link">官網房型 ↗</a>' : '') +
+                '<a href="' + esc(h.mapsUrl) + '" target="_blank" rel="noopener" class="btn-link">地圖 ↗</a>' +
+              '</div>' +
             '</div>' +
           '</article>'
         );
@@ -172,8 +174,8 @@
         var stay = d.staySlot === 'n1' ? pair[0] : pair[1];
         stayStrip =
           '<div class="day-stay-strip">' +
-            '<div>今晚住宿：<strong>' + esc(stay.name) + '</strong><br><span>' + esc(stay.area) + '・' + esc(stay.priceLabel) + '</span></div>' +
-            '<a href="#stay">更換這晚飯店 →</a>' +
+            '<div>下榻旅宿：<strong>' + esc(stay.name) + '</strong><br><span>' + esc(stay.area) + '　' + esc(stay.priceLabel) + '</span></div>' +
+            '<a href="#stay">更換旅宿</a>' +
           '</div>';
       }
 
@@ -182,12 +184,12 @@
           ? '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.mapQuery) + '" target="_blank" rel="noopener">開啟地圖 ↗</a>'
           : '';
         var telBtn = s.phone
-          ? '<a href="tel:' + esc(s.phone.replace(/-/g, '')) + '">撥打訂位 ' + esc(s.phone) + '</a>'
+          ? '<a href="tel:' + esc(s.phone.replace(/-/g, '')) + '">訂位電話 ' + esc(s.phone) + '</a>'
           : '';
         var photoHtml = s.photo
           ? '<figure class="stop-photo"><img src="' + esc(s.photo) + '" alt="' + esc(s.photoCaption || s.name) + '" loading="lazy"><figcaption>' + esc(s.photoCaption || '') + '</figcaption></figure>'
           : '';
-        var isSealTag = s.tag && /定案|猿燒|訂位|必預約/.test(s.tag);
+        var isSealTag = s.tag && /預約/.test(s.tag);
         return (
           '<li class="stop">' +
             '<span class="stop-time tabular">' + esc(s.time) + '</span>' +
@@ -199,12 +201,12 @@
               '<p>' + esc(s.desc) + '</p>' +
               ((s.transit || mapBtn || telBtn)
                 ? '<div class="stop-meta">' +
-                    (s.transit ? '<span class="stop-transit">車程｜' + esc(s.transit) + '</span>' : '') +
+                    (s.transit ? '<span class="stop-transit">' + esc(s.transit) + '</span>' : '') +
                     telBtn +
                     mapBtn +
                   '</div>'
                 : '') +
-              (s.rainTip ? '<p class="stop-rain">雨天備案：' + esc(s.rainTip) + '</p>' : '') +
+              (s.rainTip ? '<p class="stop-rain">雨天建議：' + esc(s.rainTip) + '</p>' : '') +
               photoHtml +
             '</div>' +
           '</li>'
@@ -257,14 +259,14 @@
       return (
         '<article class="spot-card' + (wished ? ' is-wished' : '') + '">' +
           '<div class="spot-top">' +
-            '<span class="spot-area">' + esc(s.catLabel + '・' + s.area) + '</span>' +
+            '<span class="spot-area">' + esc(s.catLabel + '　' + s.area) + '</span>' +
             '<button type="button" class="wish-btn" data-wish="' + esc(s.name) + '" aria-pressed="' + (wished ? 'true' : 'false') + '">' +
-              (wished ? '★ 已標記' : '☆ 想去') +
+              (wished ? '★ 已收藏' : '☆ 收藏') +
             '</button>' +
           '</div>' +
           '<h4>' + esc(s.name) + '</h4>' +
           '<p>' + esc(s.desc) + '</p>' +
-          (s.note ? '<p class="spot-note">備註：' + esc(s.note) + '</p>' : '') +
+          (s.note ? '<p class="spot-note">' + esc(s.note) + '</p>' : '') +
           '<div class="spot-foot">' +
             '<span>停車：' + esc(s.parking) + '</span>' +
             '<a href="' + esc(s.mapsUrl) + '" target="_blank" rel="noopener">地圖 ↗</a>' +
@@ -282,7 +284,7 @@
     }
     if (moreWrap) {
       if (state.spotFilter === 'all' && !state.showAllSpots && list.length > 6) {
-        moreWrap.innerHTML = '<button type="button" class="btn-subtle" id="btn-show-all-spots">展開其餘 ' + (list.length - 6) + ' 間名單（共 ' + list.length + ' 間）</button>';
+        moreWrap.innerHTML = '<button type="button" class="btn-subtle" id="btn-show-all-spots">檢視其餘 ' + (list.length - 6) + ' 處精選（共 ' + list.length + ' 處）</button>';
       } else {
         moreWrap.innerHTML = '';
       }
@@ -294,14 +296,14 @@
     var stayMin = pair[0].priceMin + pair[1].priceMin;
     var stayMax = pair[0].priceMax + pair[1].priceMax;
     var lines = [
-      '2/10–2/12 北海岸 × 宜蘭三日慢旅（正式版 alpha）',
-      '2/10（三）北海岸：' + pair[0].name + '（' + pair[0].priceLabel + '）',
-      '2/11（四）宜蘭：' + pair[1].name + '（' + pair[1].priceLabel + '）',
+      '北海岸 × 宜蘭三日山海溫泉（2027.02.10 – 02.12）',
+      '02.10 第一晚：' + pair[0].name + '（' + pair[0].priceLabel + '）',
+      '02.11 第二晚：' + pair[1].name + '（' + pair[1].priceLabel + '）',
       '兩晚參考房費：約 ' + fmt(stayMin) + '–' + fmt(stayMax) + ' 元',
-      '2/11 晚餐：' + DATA.YUANSHAO.name + '（' + DATA.YUANSHAO.phone + '）'
+      '02.11 晚餐：' + DATA.YUANSHAO.name + '（' + DATA.YUANSHAO.phone + '）'
     ];
     if (state.wishes.length) {
-      lines.push('想去的咖啡／午餐：' + state.wishes.join('、'));
+      lines.push('收藏店家：' + state.wishes.join('、'));
     }
     if (state.note.trim()) {
       lines.push('備註：' + state.note.trim());
@@ -321,26 +323,26 @@
     var tasks = [
       {
         id: 'book-n1',
-        label: '訂 2/10（三）第 1 晚：' + pair[0].name,
+        label: '02.10 第一晚：' + pair[0].name,
         linkLabel: '查 2/10–11 房價 ↗',
         href: pair[0].hotelsUrl
       },
       {
         id: 'book-n2',
-        label: '訂 2/11（四）第 2 晚：' + pair[1].name,
+        label: '02.11 第二晚：' + pair[1].name,
         linkLabel: '查 2/11–12 房價 ↗',
         href: pair[1].hotelsUrl
       },
       {
         id: 'book-yuanshao',
-        label: '電話訂位 2/11 18:00 猿燒日本料理（宜蘭店）',
+        label: '02.11 18:00 猿燒日本料理（宜蘭店）',
         linkLabel: '撥打 ' + DATA.YUANSHAO.phone,
         href: 'tel:' + DATA.YUANSHAO.phone.replace(/-/g, '')
       },
       {
         id: 'book-lunch',
-        label: '預約 2/12 午餐「里海咖啡」與人氣海景咖啡',
-        linkLabel: '看咖啡與午餐',
+        label: '02.12 午餐「里海咖啡」與預約制海景咖啡',
+        linkLabel: '看店家名單',
         href: '#spots'
       }
     ];
@@ -370,8 +372,8 @@
     var totalEl = document.getElementById('budget-total-val');
     if (rowsEl) {
       rowsEl.innerHTML =
-        '<li><div>住宿 2 晚<span class="budget-label-sub">' + esc(pair[0].name + ' ＋ ' + pair[1].name) + '</span></div><strong class="tabular">' + fmt(stayMin) + '–' + fmt(stayMax) + ' 元</strong></li>' +
-        '<li><div>餐飲與咖啡<span class="budget-label-sub">猿燒宜蘭店、現流海鮮、海景咖啡、2/12 午餐</span></div><strong class="tabular">' + fmt(foodMin) + '–' + fmt(foodMax) + ' 元</strong></li>' +
+        '<li><div>住宿兩晚<span class="budget-label-sub">' + esc(pair[0].name + ' ＋ ' + pair[1].name) + '</span></div><strong class="tabular">' + fmt(stayMin) + '–' + fmt(stayMax) + ' 元</strong></li>' +
+        '<li><div>餐飲與咖啡<span class="budget-label-sub">猿燒宜蘭店、現流海鮮、海景咖啡、里海午餐</span></div><strong class="tabular">' + fmt(foodMin) + '–' + fmt(foodMax) + ' 元</strong></li>' +
         '<li><div>自駕交通<span class="budget-label-sub">油資、國道通行費與停車</span></div><strong class="tabular">' + fmt(fuelMin) + '–' + fmt(fuelMax) + ' 元</strong></li>';
     }
     if (totalEl) {
@@ -385,7 +387,7 @@
     if (lineBtn) lineBtn.href = 'https://line.me/R/share?text=' + encodeURIComponent(text);
   }
 
-  /* ---------- Leaflet Map（免金鑰 OpenStreetMap ＋ 柔和暖色濾鏡 ＋ 動態連線所選兩晚住宿） ---------- */
+  /* ---------- Leaflet Map（免金鑰 OpenStreetMap ＋ 柔和暖色濾鏡） ---------- */
   var map = null;
   var routeLayer = null;
   var markerLayer = null;
@@ -419,27 +421,26 @@
     var s1 = pair[0];
     var s2 = pair[1];
 
-    /* 依第 1 晚位置動態排好順路動線 */
     var coords = s1.lng > 121.75
       ? [
-          [25.0478, 121.5170], // 台北
-          [25.2913, 121.5476], // 石門咖啡
-          [25.2286, 121.6481], // 金山
-          [s1.lat, s1.lng],    // 第 1 晚（九份／金瓜石）
-          [25.1282, 121.9234], // 鼻頭角
-          [25.0072, 122.0022], // 三貂角
-          [24.8726, 121.8409], // 頭城外澳
-          [s2.lat, s2.lng],    // 第 2 晚宜蘭
+          [25.0478, 121.5170],
+          [25.2913, 121.5476],
+          [25.2286, 121.6481],
+          [s1.lat, s1.lng],
+          [25.1282, 121.9234],
+          [25.0072, 122.0022],
+          [24.8726, 121.8409],
+          [s2.lat, s2.lng],
           [DATA.YUANSHAO.lat, DATA.YUANSHAO.lng]
         ]
       : [
-          [25.0478, 121.5170], // 台北
-          [25.2913, 121.5476], // 石門咖啡
-          [s1.lat, s1.lng],    // 第 1 晚（三芝／金山／萬里）
-          [25.1282, 121.9234], // 鼻頭角
-          [25.0072, 122.0022], // 三貂角
-          [24.8726, 121.8409], // 頭城外澳
-          [s2.lat, s2.lng],    // 第 2 晚宜蘭
+          [25.0478, 121.5170],
+          [25.2913, 121.5476],
+          [s1.lat, s1.lng],
+          [25.1282, 121.9234],
+          [25.0072, 122.0022],
+          [24.8726, 121.8409],
+          [s2.lat, s2.lng],
           [DATA.YUANSHAO.lat, DATA.YUANSHAO.lng]
         ];
 
@@ -451,18 +452,18 @@
 
     var points = DATA.STATIC_POINTS.concat([
       {
-        name: '2/10 第 1 晚｜' + s1.name,
+        name: '02.10 第一晚：' + s1.name,
         lat: s1.lat,
         lng: s1.lng,
         kind: 'stay',
-        desc: s1.area + '・' + s1.priceLabel
+        desc: s1.area + '　' + s1.priceLabel
       },
       {
-        name: '2/11 第 2 晚｜' + s2.name,
+        name: '02.11 第二晚：' + s2.name,
         lat: s2.lat,
         lng: s2.lng,
         kind: 'stay',
-        desc: s2.area + '・' + s2.priceLabel
+        desc: s2.area + '　' + s2.priceLabel
       }
     ]);
 
@@ -495,19 +496,13 @@
 
   function setupFabVisibility() {
     var dock = document.getElementById('fab-dock');
-    var bookBtn = document.getElementById('fab-booking');
     var hero = document.querySelector('.hero');
-    var booking = document.getElementById('booking');
     if (!dock) return;
 
     function update() {
       var y = window.scrollY || 0;
       var heroBottom = hero ? hero.offsetHeight * 0.65 : 320;
       dock.classList.toggle('is-hidden', y < heroBottom);
-      if (bookBtn && booking) {
-        var rect = booking.getBoundingClientRect();
-        bookBtn.hidden = rect.top < window.innerHeight * 0.75;
-      }
     }
 
     update();
@@ -525,7 +520,7 @@
         saveState();
         renderAll();
         var list = slot === 'n1' ? DATA.NORTH_STAYS : DATA.YILAN_STAYS;
-        showToast('已選定：' + findStay(list, sid).name);
+        showToast('已選擇：' + findStay(list, sid).name);
         return;
       }
 
@@ -549,10 +544,10 @@
         var idx = state.wishes.indexOf(name);
         if (idx === -1) {
           state.wishes.push(name);
-          showToast('已標記想去：' + name);
+          showToast('已收藏：' + name);
         } else {
           state.wishes.splice(idx, 1);
-          showToast('已取消標記：' + name);
+          showToast('已取消收藏：' + name);
         }
         saveState();
         renderSpots();
@@ -584,7 +579,7 @@
         var text = buildBookingSummary();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
-            showToast('已複製訂房摘要！');
+            showToast('已複製行程摘要');
           }).catch(function () {
             fallbackCopy(text);
           });
@@ -611,7 +606,7 @@
     ta.select();
     try {
       document.execCommand('copy');
-      showToast('已複製訂房摘要！');
+      showToast('已複製行程摘要');
     } catch (e) {
       showToast('請長按上方摘要文字手動複製');
     }
