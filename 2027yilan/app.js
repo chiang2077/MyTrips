@@ -1,4 +1,4 @@
-// 2027 北海岸 × 宜蘭｜三日山海溫泉互動腳本
+// 2027 北海岸 × 宜蘭｜四日山海溫泉互動腳本（2027.02.10 – 02.13）
 (function () {
   'use strict';
 
@@ -11,10 +11,33 @@
     n1: 'adagio',
     n2: 'justsleep',
     spotFilter: 'all',
-    showAllSpots: false,
     wishes: [],
     checks: {},
     note: ''
+  };
+
+  var activeStaySlot = null;
+  var lastModalTrigger = null;
+
+  var SLOT_META = {
+    n1: {
+      key: 'n1',
+      nightLabel: '第一晚',
+      slotHeading: '第一晚　02.10（週三）北海岸',
+      modalTitle: '選擇第一晚北海岸旅宿（五選一）',
+      modalSub: '2027.02.10（週三）入住一晚，點選後同步更新地圖、行程與預算。',
+      shortDate: '2/10–11',
+      nights: 1
+    },
+    n2: {
+      key: 'n2',
+      nightLabel: '第二、三晚連住',
+      slotHeading: '第二、三晚連住　02.11 – 02.13（週四、五）宜蘭',
+      modalTitle: '選擇宜蘭連住兩晚旅宿（五選一）',
+      modalSub: '2027.02.11–13 連住兩晚不換房（02.12 週五晚實際金額依官網旺日價公告）。',
+      shortDate: '2/11–13',
+      nights: 2
+    }
   };
 
   function findStay(list, id) {
@@ -60,7 +83,7 @@
   }
 
   function restoreFocus(selector) {
-    var el = document.querySelector(selector);
+    var el = typeof selector === 'string' ? document.querySelector(selector) : selector;
     if (el && typeof el.focus === 'function') {
       try {
         el.focus({ preventScroll: true });
@@ -89,91 +112,128 @@
     ];
   }
 
+  function getThreeNightStayRange(pair) {
+    return {
+      min: pair[0].priceMin + pair[1].priceMin * 2,
+      max: pair[0].priceMax + pair[1].priceMax * 2
+    };
+  }
+
   function renderSelectedBanner() {
     var el = document.getElementById('selected-banner');
     if (!el) return;
     var pair = getSelectedPair();
-    var minSum = pair[0].priceMin + pair[1].priceMin;
-    var maxSum = pair[0].priceMax + pair[1].priceMax;
+    var sum = getThreeNightStayRange(pair);
     el.innerHTML =
       '<div class="selected-banner-grid">' +
         '<div class="banner-cell"><span>02.10 第一晚（北海岸）</span><strong>' + esc(pair[0].name) + '</strong></div>' +
-        '<div class="banner-cell"><span>02.11 第二晚（宜蘭）</span><strong>' + esc(pair[1].name) + '</strong></div>' +
-        '<div class="banner-cell"><span>兩晚房費推估值</span><strong class="tabular">' + fmt(minSum) + '–' + fmt(maxSum) + ' 元</strong></div>' +
+        '<div class="banner-cell"><span>02.11–13 連住兩晚（宜蘭）</span><strong>' + esc(pair[1].name) + '</strong></div>' +
+        '<div class="banner-cell"><span>三晚房費推估值</span><strong class="tabular">' + fmt(sum.min) + '–' + fmt(sum.max) + ' 元</strong></div>' +
       '</div>' +
       '<a href="#booking" class="btn-subtle">查看預算與預約</a>';
+  }
+
+  function buildStayCardHtml(h, meta, mode) {
+    var isCurrent = state[meta.key] === h.id;
+    var hasDistinctOfficial = h.officialUrl && h.officialUrl !== h.hotelsUrl;
+    var priceDisplay = meta.nights === 2
+      ? fmt(h.priceMin * 2) + '–' + fmt(h.priceMax * 2) + ' 元／兩晚'
+      : h.priceLabel;
+    var priceSub = meta.nights === 2
+      ? '單晚參考 ' + h.priceLabel + '（週五晚依旺日價）'
+      : h.priceNote;
+
+    var actionBtnHtml = mode === 'summary'
+      ? '<button type="button" class="btn-accent btn-select-stay" data-open-stay-modal="' + meta.key + '">更換旅宿（五選一）</button>'
+      : '<button type="button" class="' + (isCurrent ? 'btn-accent' : 'btn-subtle') + ' btn-select-stay" data-select-stay="' + esc(h.id) + '" data-slot="' + meta.key + '" aria-pressed="' + (isCurrent ? 'true' : 'false') + '">' +
+          (isCurrent ? '目前已選此旅宿' : '選為' + meta.nightLabel + '旅宿') +
+        '</button>';
+
+    return (
+      '<article class="stay-card' + (isCurrent ? ' is-selected' : '') + '">' +
+        '<div class="stay-main">' +
+          '<div class="stay-meta">' +
+            '<span class="stay-area">' + esc(h.area) + '</span>' +
+            '<span class="stay-rating tabular">Google ' + esc(h.rating) + ' 分</span>' +
+            (isCurrent ? '<span class="stay-selected-pill">已選為' + esc(meta.nightLabel) + '</span>' : '') +
+          '</div>' +
+          '<h4 class="stay-name">' + esc(h.name) + '</h4>' +
+          '<p class="stay-highlight">' + esc(h.highlight) + '</p>' +
+          '<dl class="stay-specs">' +
+            '<div class="stay-spec-row"><dt>景觀</dt><dd>' + esc(h.view) + '</dd></div>' +
+            '<div class="stay-spec-row"><dt>泡湯</dt><dd>' + esc(h.onsen) + '</dd></div>' +
+            '<div class="stay-spec-row"><dt>留意</dt><dd>' + esc(h.caveat) + '</dd></div>' +
+          '</dl>' +
+        '</div>' +
+        '<div class="stay-aside">' +
+          '<div class="stay-price">' +
+            '<strong class="stay-price-val tabular">' + esc(priceDisplay) + '</strong>' +
+            '<span class="stay-price-note">' + esc(priceSub) + '</span>' +
+          '</div>' +
+          '<div class="stay-actions">' +
+            actionBtnHtml +
+            '<div class="stay-ext-links">' +
+              '<a href="' + esc(h.hotelsUrl) + '" target="_blank" rel="noopener" class="text-link">查 ' + meta.shortDate + ' 房價</a>' +
+              (hasDistinctOfficial ? '<a href="' + esc(h.officialUrl) + '" target="_blank" rel="noopener" class="text-link">官網房型</a>' : '') +
+              '<a href="' + esc(h.mapsUrl) + '" target="_blank" rel="noopener" class="text-link">開啟地圖</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</article>'
+    );
   }
 
   function renderStays() {
     var wrap = document.getElementById('stay-slots');
     if (!wrap) return;
-
-    var slots = [
-      {
-        key: 'n1',
-        nightLabel: '第一晚',
-        title: '第一晚　02.10（週三）北海岸五選',
-        shortDate: '2/10–11',
-        list: DATA.NORTH_STAYS,
-        currentId: state.n1
-      },
-      {
-        key: 'n2',
-        nightLabel: '第二晚',
-        title: '第二晚　02.11（週四）宜蘭溫泉五選',
-        shortDate: '2/11–12',
-        list: DATA.YILAN_STAYS,
-        currentId: state.n2
-      }
+    var pair = getSelectedPair();
+    var items = [
+      { meta: SLOT_META.n1, stay: pair[0] },
+      { meta: SLOT_META.n2, stay: pair[1] }
     ];
 
-    wrap.innerHTML = slots.map(function (slot) {
-      var cards = slot.list.map(function (h) {
-        var selected = slot.currentId === h.id;
-        var hasDistinctOfficial = h.officialUrl && h.officialUrl !== h.hotelsUrl;
-        return (
-          '<article class="stay-card' + (selected ? ' is-selected' : '') + '">' +
-            '<div class="stay-main">' +
-              '<div class="stay-meta">' +
-                '<span class="stay-area">' + esc(h.area) + '</span>' +
-                '<span class="stay-rating tabular">Google ' + esc(h.rating) + ' 分</span>' +
-                (selected ? '<span class="stay-selected-pill">已選為' + slot.nightLabel + '</span>' : '') +
-              '</div>' +
-              '<h4 class="stay-name">' + esc(h.name) + '</h4>' +
-              '<p class="stay-highlight">' + esc(h.highlight) + '</p>' +
-              '<dl class="stay-specs">' +
-                '<div class="stay-spec-row"><dt>景觀</dt><dd>' + esc(h.view) + '</dd></div>' +
-                '<div class="stay-spec-row"><dt>泡湯</dt><dd>' + esc(h.onsen) + '</dd></div>' +
-                '<div class="stay-spec-row"><dt>留意</dt><dd>' + esc(h.caveat) + '</dd></div>' +
-              '</dl>' +
-            '</div>' +
-            '<div class="stay-aside">' +
-              '<div class="stay-price">' +
-                '<strong class="stay-price-val tabular">' + esc(h.priceLabel) + '</strong>' +
-                '<span class="stay-price-note">' + esc(h.priceNote) + '</span>' +
-              '</div>' +
-              '<div class="stay-actions">' +
-                '<button type="button" class="' + (selected ? 'btn-accent' : 'btn-subtle') + ' btn-select-stay" data-select-stay="' + esc(h.id) + '" data-slot="' + slot.key + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
-                  (selected ? '已選為' + slot.nightLabel : '選為' + slot.nightLabel + '旅宿') +
-                '</button>' +
-                '<div class="stay-ext-links">' +
-                  '<a href="' + esc(h.hotelsUrl) + '" target="_blank" rel="noopener" class="text-link">查 ' + slot.shortDate + ' 房價</a>' +
-                  (hasDistinctOfficial ? '<a href="' + esc(h.officialUrl) + '" target="_blank" rel="noopener" class="text-link">官網房型</a>' : '') +
-                  '<a href="' + esc(h.mapsUrl) + '" target="_blank" rel="noopener" class="text-link">開啟地圖</a>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join('');
-
+    wrap.innerHTML = items.map(function (item) {
       return (
         '<div class="stay-slot-block">' +
-          '<h3 class="stay-slot-title">' + esc(slot.title) + '</h3>' +
-          '<div class="stay-list">' + cards + '</div>' +
+          '<div class="stay-slot-head">' +
+            '<h3 class="stay-slot-title">' + esc(item.meta.slotHeading) + '</h3>' +
+            '<span class="stay-slot-count">共 5 間候選</span>' +
+          '</div>' +
+          '<div class="stay-list">' + buildStayCardHtml(item.stay, item.meta, 'summary') + '</div>' +
         '</div>'
       );
     }).join('');
+  }
+
+  function renderStayDialog(slotKey) {
+    var meta = SLOT_META[slotKey];
+    if (!meta) return;
+    var titleEl = document.getElementById('stay-dialog-title');
+    var subEl = document.getElementById('stay-dialog-sub');
+    var listEl = document.getElementById('stay-dialog-list');
+    if (titleEl) titleEl.textContent = meta.modalTitle;
+    if (subEl) subEl.textContent = meta.modalSub;
+    if (listEl) {
+      var list = slotKey === 'n1' ? DATA.NORTH_STAYS : DATA.YILAN_STAYS;
+      listEl.innerHTML = list.map(function (h) {
+        return buildStayCardHtml(h, meta, 'modal');
+      }).join('');
+    }
+  }
+
+  function openStayDialog(slotKey, triggerEl) {
+    var dialog = document.getElementById('stay-dialog');
+    if (!dialog) return;
+    activeStaySlot = slotKey;
+    lastModalTrigger = triggerEl || document.activeElement;
+    renderStayDialog(slotKey);
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+    var body = dialog.querySelector('.dialog-body');
+    if (body) body.scrollTop = 0;
   }
 
   function renderItinerary() {
@@ -187,10 +247,10 @@
         var stay = d.staySlot === 'n1' ? pair[0] : pair[1];
         stayStrip =
           '<div class="day-stay-strip">' +
-            '<span class="day-stay-label">當晚下榻旅宿</span>' +
+            '<span class="day-stay-label">' + esc(d.stayLabel || '當晚下榻旅宿') + '</span>' +
             '<strong>' + esc(stay.name) + '</strong>' +
             '<span class="day-stay-meta">' + esc(stay.area) + '　' + esc(stay.priceLabel) + '</span>' +
-            '<a href="#stay" class="text-link">更換此晚旅宿</a>' +
+            '<button type="button" class="text-link btn-as-link no-print" data-open-stay-modal="' + d.staySlot + '">更換此段旅宿（五選一）</button>' +
           '</div>';
       }
 
@@ -253,71 +313,93 @@
     }).join('');
   }
 
-  function renderSpots() {
-    var wrap = document.getElementById('spots-grid');
-    if (!wrap) return;
+  function buildSpotCardHtml(s) {
+    var wished = state.wishes.indexOf(s.name) !== -1;
+    return (
+      '<article class="spot-card' + (wished ? ' is-wished' : '') + '">' +
+        '<div class="spot-top">' +
+          '<span class="spot-area">' + esc(s.catLabel + '　' + s.area) + '</span>' +
+          '<button type="button" class="wish-btn" data-wish="' + esc(s.name) + '" aria-pressed="' + (wished ? 'true' : 'false') + '">' +
+            (wished ? '已收藏' : '加入收藏') +
+          '</button>' +
+        '</div>' +
+        '<h4>' + esc(s.name) + '</h4>' +
+        '<div class="spot-body">' +
+          '<p class="spot-desc">' + esc(s.desc) + '</p>' +
+          (s.note ? '<p class="spot-note">' + esc(s.note) + '</p>' : '') +
+        '</div>' +
+        '<div class="spot-foot">' +
+          '<span>停車：' + esc(s.parking) + '</span>' +
+          '<a href="' + esc(s.mapsUrl) + '" target="_blank" rel="noopener" class="text-link">開啟地圖</a>' +
+        '</div>' +
+      '</article>'
+    );
+  }
 
-    document.querySelectorAll('[data-spot-filter]').forEach(function (btn) {
+  function renderSpotsPreview() {
+    var previewWrap = document.getElementById('spots-preview-grid');
+    if (previewWrap) {
+      var featured = DATA.SPOTS.filter(function (s) { return s.featured; });
+      previewWrap.innerHTML = featured.map(buildSpotCardHtml).join('');
+    }
+
+    var bar = document.getElementById('spots-modal-bar');
+    if (bar) {
+      var wishSummary = state.wishes.length
+        ? '目前已收藏 ' + state.wishes.length + ' 處：' + state.wishes.join('、')
+        : '尚無收藏店家，可開啟清單依分類挑選。';
+      bar.innerHTML =
+        '<p class="spots-wish-status">' + esc(wishSummary) + '</p>' +
+        '<button type="button" class="btn-accent" data-open-spots-modal>查看全部 ' + DATA.SPOTS.length + ' 處店家</button>';
+    }
+  }
+
+  function renderSpotsDialog() {
+    var dialog = document.getElementById('spots-dialog');
+    if (!dialog) return;
+
+    dialog.querySelectorAll('[data-spot-filter]').forEach(function (btn) {
       var cat = btn.getAttribute('data-spot-filter');
       btn.setAttribute('aria-pressed', cat === state.spotFilter ? 'true' : 'false');
     });
 
+    var grid = document.getElementById('spots-dialog-grid');
+    if (!grid) return;
+
     var list = DATA.SPOTS.filter(function (s) {
       return state.spotFilter === 'all' || s.cat === state.spotFilter;
     });
+    grid.innerHTML = list.map(buildSpotCardHtml).join('');
+  }
 
-    var limit = (state.spotFilter === 'all' && !state.showAllSpots) ? 6 : list.length;
-    var visibleList = list.slice(0, limit);
-
-    wrap.innerHTML = visibleList.map(function (s, idx) {
-      var wished = state.wishes.indexOf(s.name) !== -1;
-      return (
-        '<article class="spot-card' + (wished ? ' is-wished' : '') + '" data-spot-idx="' + idx + '">' +
-          '<div class="spot-top">' +
-            '<span class="spot-area">' + esc(s.catLabel + '　' + s.area) + '</span>' +
-            '<button type="button" class="wish-btn" data-wish="' + esc(s.name) + '" aria-pressed="' + (wished ? 'true' : 'false') + '">' +
-              (wished ? '已收藏' : '加入收藏') +
-            '</button>' +
-          '</div>' +
-          '<h4 tabindex="-1">' + esc(s.name) + '</h4>' +
-          '<div class="spot-body">' +
-            '<p class="spot-desc">' + esc(s.desc) + '</p>' +
-            (s.note ? '<p class="spot-note">' + esc(s.note) + '</p>' : '') +
-          '</div>' +
-          '<div class="spot-foot">' +
-            '<span>停車：' + esc(s.parking) + '</span>' +
-            '<a href="' + esc(s.mapsUrl) + '" target="_blank" rel="noopener" class="text-link">開啟地圖</a>' +
-          '</div>' +
-        '</article>'
-      );
-    }).join('');
-
-    var moreWrap = document.getElementById('spots-more-wrap');
-    if (!moreWrap && wrap.parentNode) {
-      moreWrap = document.createElement('div');
-      moreWrap.id = 'spots-more-wrap';
-      moreWrap.className = 'spots-more-wrap no-print';
-      wrap.parentNode.insertBefore(moreWrap, wrap.nextSibling);
+  function openSpotsDialog(triggerEl) {
+    var dialog = document.getElementById('spots-dialog');
+    if (!dialog) return;
+    lastModalTrigger = triggerEl || document.activeElement;
+    renderSpotsDialog();
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
     }
-    if (moreWrap) {
-      if (state.spotFilter === 'all' && !state.showAllSpots && list.length > 6) {
-        moreWrap.innerHTML = '<button type="button" class="btn-subtle" id="btn-show-all-spots">顯示其餘 ' + (list.length - 6) + ' 處店家（共 ' + list.length + ' 處）</button>';
-      } else {
-        moreWrap.innerHTML = '';
-      }
-    }
+    var body = dialog.querySelector('.dialog-body');
+    if (body) body.scrollTop = 0;
+  }
+
+  function renderSpots() {
+    renderSpotsPreview();
+    renderSpotsDialog();
   }
 
   function buildBookingSummary() {
     var pair = getSelectedPair();
-    var stayMin = pair[0].priceMin + pair[1].priceMin;
-    var stayMax = pair[0].priceMax + pair[1].priceMax;
+    var sum = getThreeNightStayRange(pair);
     var lines = [
-      '北海岸 × 宜蘭三日山海溫泉（2027.02.10 – 02.12）',
-      '02.10 第一晚：' + pair[0].name + '（' + pair[0].priceLabel + '）',
-      '02.11 第二晚：' + pair[1].name + '（' + pair[1].priceLabel + '）',
-      '兩晚房費推估值：約 ' + fmt(stayMin) + '–' + fmt(stayMax) + ' 元',
-      '02.11 晚餐：' + DATA.YUANSHAO.name + '（' + DATA.YUANSHAO.phone + '）'
+      '北海岸 × 宜蘭四日山海溫泉（2027.02.10 – 02.13）',
+      '02.10 第一晚（北海岸）：' + pair[0].name + '（' + pair[0].priceLabel + '）',
+      '02.11–13 第二、三晚連住（宜蘭）：' + pair[1].name + '（' + pair[1].priceLabel + ' × 2 晚）',
+      '三晚房費推估值：約 ' + fmt(sum.min) + '–' + fmt(sum.max) + ' 元（週五晚依官網旺日價）',
+      '02.11 或 02.12 晚餐：' + DATA.YUANSHAO.name + '（' + DATA.YUANSHAO.phone + '）'
     ];
     if (state.wishes.length) {
       lines.push('收藏店家：' + state.wishes.join('、'));
@@ -330,12 +412,11 @@
 
   function renderBookingChecklistAndBudget() {
     var pair = getSelectedPair();
-    var stayMin = pair[0].priceMin + pair[1].priceMin;
-    var stayMax = pair[0].priceMax + pair[1].priceMax;
-    var foodMin = 5000;
-    var foodMax = 7500;
-    var fuelMin = 700;
-    var fuelMax = 1000;
+    var sum = getThreeNightStayRange(pair);
+    var foodMin = 6500;
+    var foodMax = 9500;
+    var fuelMin = 900;
+    var fuelMax = 1300;
 
     // 勾選鍵值綁定旅宿 id，切換旅宿時不會把「已訂房」誤帶到新旅宿
     var tasks = [
@@ -346,22 +427,22 @@
         href: pair[0].hotelsUrl
       },
       {
-        id: 'book-n2:' + pair[1].id,
-        label: '02.11 第二晚：' + pair[1].name,
-        linkLabel: '查 2/11–12 房價',
+        id: 'book-n2-2n:' + pair[1].id,
+        label: '02.11–13 連住兩晚：' + pair[1].name,
+        linkLabel: '查 2/11–13 房價',
         href: pair[1].hotelsUrl
       },
       {
-        id: 'book-yuanshao',
-        label: '02.11 18:00 猿燒日本料理（宜蘭店）',
+        id: 'book-yuanshao-luodong',
+        label: '02.11 或 02.12 晚餐：猿燒季節料理（羅東店）',
         linkLabel: '撥打 ' + DATA.YUANSHAO.phone,
         href: 'tel:' + DATA.YUANSHAO.phone.replace(/-/g, '')
       },
       {
         id: 'book-lunch',
-        label: '02.12 午餐「里海咖啡」與預約制海景咖啡',
-        linkLabel: '查看店家名單',
-        href: '#spots'
+        label: '02.13 午餐「里海咖啡」與預約制海景咖啡',
+        linkLabel: '開啟店家清單',
+        openSpots: true
       }
     ];
 
@@ -372,14 +453,20 @@
       ckList.innerHTML = tasks.map(function (t) {
         var done = Boolean(state.checks[t.id]);
         if (done) doneCount += 1;
-        var isExt = /^https?:/.test(t.href);
+        var actionHtml;
+        if (t.openSpots) {
+          actionHtml = '<button type="button" class="ck-link btn-as-link" data-open-spots-modal>' + esc(t.linkLabel) + '</button>';
+        } else {
+          var isExt = /^https?:/.test(t.href);
+          actionHtml = '<a href="' + esc(t.href) + '"' + (isExt ? ' target="_blank" rel="noopener"' : '') + ' class="ck-link">' + esc(t.linkLabel) + '</a>';
+        }
         return (
           '<li class="ck-item' + (done ? ' is-done' : '') + '">' +
             '<label>' +
               '<input type="checkbox" data-ck="' + esc(t.id) + '"' + (done ? ' checked' : '') + '>' +
               '<span>' + esc(t.label) + '</span>' +
             '</label>' +
-            '<a href="' + esc(t.href) + '"' + (isExt ? ' target="_blank" rel="noopener"' : '') + ' class="ck-link">' + esc(t.linkLabel) + '</a>' +
+            actionHtml +
           '</li>'
         );
       }).join('');
@@ -390,12 +477,12 @@
     var totalEl = document.getElementById('budget-total-val');
     if (rowsEl) {
       rowsEl.innerHTML =
-        '<li><div>住宿兩晚<span class="budget-label-sub">' + esc(pair[0].name + ' ＋ ' + pair[1].name) + '</span></div><strong class="tabular">' + fmt(stayMin) + '–' + fmt(stayMax) + ' 元</strong></li>' +
-        '<li><div>餐飲與咖啡<span class="budget-label-sub">猿燒宜蘭店、現流海鮮、海景咖啡、里海午餐</span></div><strong class="tabular">' + fmt(foodMin) + '–' + fmt(foodMax) + ' 元</strong></li>' +
-        '<li><div>自駕交通<span class="budget-label-sub">油資、國道通行費與停車</span></div><strong class="tabular">' + fmt(fuelMin) + '–' + fmt(fuelMax) + ' 元</strong></li>';
+        '<li><div>住宿三晚<span class="budget-label-sub">' + esc(pair[0].name + ' 1 晚 ＋ ' + pair[1].name + ' 連住 2 晚') + '</span></div><strong class="tabular">' + fmt(sum.min) + '–' + fmt(sum.max) + ' 元</strong></li>' +
+        '<li><div>餐飲與咖啡<span class="budget-label-sub">猿燒羅東店、龜吼與南方澳海鮮、海景咖啡、里海午餐</span></div><strong class="tabular">' + fmt(foodMin) + '–' + fmt(foodMax) + ' 元</strong></li>' +
+        '<li><div>自駕交通<span class="budget-label-sub">油資、國道通行費與停車（含蘇澳、羅東）</span></div><strong class="tabular">' + fmt(fuelMin) + '–' + fmt(fuelMax) + ' 元</strong></li>';
     }
     if (totalEl) {
-      totalEl.textContent = fmt(stayMin + foodMin + fuelMin) + ' – ' + fmt(stayMax + foodMax + fuelMax) + ' 元';
+      totalEl.textContent = fmt(sum.min + foodMin + fuelMin) + ' – ' + fmt(sum.max + foodMax + fuelMax) + ' 元';
     }
   }
 
@@ -435,7 +522,7 @@
 
     if (!map) {
       el.innerHTML = '';
-      map = window.L.map(el, { scrollWheelZoom: false }).setView([25.02, 121.74], 10);
+      map = window.L.map(el, { scrollWheelZoom: false }).setView([24.94, 121.74], 9);
       if (map.attributionControl) {
         map.attributionControl.setPrefix(false);
       }
@@ -468,6 +555,7 @@
         [25.0072, 122.0022],
         [24.8726, 121.8409],
         [s2.lat, s2.lng],
+        [24.5818, 121.8702],
         [DATA.YUANSHAO.lat, DATA.YUANSHAO.lng]
       ]);
 
@@ -477,7 +565,7 @@
       opacity: 0.9
     }).addTo(routeLayer);
 
-    // 第三天由宜蘭／礁溪經雪山隧道返回台北（虛線標示返程）
+    // 第四天由宜蘭／礁溪經雪山隧道返回台北（虛線標示返程）
     window.L.polyline([
       [s2.lat, s2.lng],
       [24.94, 121.69],
@@ -498,7 +586,7 @@
         desc: s1.area + '　' + s1.priceLabel
       },
       {
-        name: '02.11 第二晚：' + s2.name,
+        name: '02.11–13 連住兩晚：' + s2.name,
         lat: s2.lat,
         lng: s2.lng,
         kind: 'stay',
@@ -521,7 +609,7 @@
       );
     });
 
-    map.fitBounds(mainLine.getBounds().pad(0.18));
+    map.fitBounds(mainLine.getBounds().pad(0.16));
   }
 
   function renderAll() {
@@ -533,8 +621,55 @@
     initOrUpdateMap();
   }
 
+  function closeDialog(dialog) {
+    if (!dialog) return;
+    if (typeof dialog.close === 'function' && dialog.open) {
+      dialog.close();
+    } else {
+      dialog.removeAttribute('open');
+      restoreFocus(lastModalTrigger);
+    }
+  }
+
+  function bindDialogShell(dialog) {
+    if (!dialog) return;
+    // 點擊原生 ::backdrop 區域時關閉
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) {
+        closeDialog(dialog);
+      }
+    });
+    dialog.addEventListener('close', function () {
+      if (lastModalTrigger && document.contains(lastModalTrigger)) {
+        restoreFocus(lastModalTrigger);
+      }
+      lastModalTrigger = null;
+    });
+  }
+
   function bindEvents() {
+    bindDialogShell(document.getElementById('stay-dialog'));
+    bindDialogShell(document.getElementById('spots-dialog'));
+
     document.addEventListener('click', function (e) {
+      var closeBtn = e.target.closest('[data-close-dialog]');
+      if (closeBtn) {
+        closeDialog(closeBtn.closest('dialog'));
+        return;
+      }
+
+      var openStayBtn = e.target.closest('[data-open-stay-modal]');
+      if (openStayBtn) {
+        openStayDialog(openStayBtn.getAttribute('data-open-stay-modal'), openStayBtn);
+        return;
+      }
+
+      var openSpotsBtn = e.target.closest('[data-open-spots-modal]');
+      if (openSpotsBtn) {
+        openSpotsDialog(openSpotsBtn);
+        return;
+      }
+
       var stayBtn = e.target.closest('[data-select-stay]');
       if (stayBtn) {
         var sid = stayBtn.getAttribute('data-select-stay');
@@ -542,7 +677,8 @@
         state[slot] = sid;
         saveState();
         renderAll();
-        restoreFocus('[data-select-stay="' + sid + '"][data-slot="' + slot + '"]');
+        var stayDialog = document.getElementById('stay-dialog');
+        closeDialog(stayDialog);
         var list = slot === 'n1' ? DATA.NORTH_STAYS : DATA.YILAN_STAYS;
         showToast('已選擇：' + findStay(list, sid).name);
         return;
@@ -551,21 +687,14 @@
       var filterBtn = e.target.closest('[data-spot-filter]');
       if (filterBtn) {
         state.spotFilter = filterBtn.getAttribute('data-spot-filter');
-        state.showAllSpots = false;
-        renderSpots();
-        return;
-      }
-
-      if (e.target.closest('#btn-show-all-spots')) {
-        state.showAllSpots = true;
-        renderSpots();
-        restoreFocus('[data-spot-idx="6"] h4');
+        renderSpotsDialog();
         return;
       }
 
       var wishBtn = e.target.closest('[data-wish]');
       if (wishBtn) {
         var name = wishBtn.getAttribute('data-wish');
+        var inModal = Boolean(wishBtn.closest('dialog'));
         var idx = state.wishes.indexOf(name);
         if (idx === -1) {
           state.wishes.push(name);
@@ -577,7 +706,8 @@
         saveState();
         renderSpots();
         updateSummaryText();
-        restoreFocus('[data-wish="' + name.replace(/"/g, '\\"') + '"]');
+        var scopeSel = inModal ? '#spots-dialog ' : '#spots-preview-grid ';
+        restoreFocus(scopeSel + '[data-wish="' + name.replace(/"/g, '\\"') + '"]');
       }
     });
 

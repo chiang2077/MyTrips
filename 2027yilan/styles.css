@@ -1,4 +1,4 @@
-/* 2027 北海岸 × 宜蘭｜三日山海溫泉
+/* 2027 北海岸 × 宜蘭｜四日山海溫泉
    完整遵循 web-style「看的頁面（.look）」規範與跨 AI 審查修正：
    - 嚴格五級字階：L1 頁名 / L2 區塊標題 / L3 店名與價格 / L4 正文 17px / L5 次要說明 15px
    - 嚴格間距集：只取 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96px
@@ -327,7 +327,8 @@ a {
   font-weight: 600;
   text-decoration: none;
   border: 1px solid transparent;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
   transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
 }
 
@@ -455,7 +456,7 @@ a {
   color: var(--ink-muted);
 }
 
-/* ---------- 三日行程精華帶 ---------- */
+/* ---------- 四日行程精華帶 ---------- */
 .consensus-strip {
   background: var(--deep);
   color: var(--ink-light);
@@ -471,8 +472,14 @@ a {
 @media (min-width: 840px) {
   .consensus-list {
     padding-block: 32px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .consensus-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -596,18 +603,39 @@ a {
   color: var(--deep);
 }
 
-/* ---------- 1b. 精選旅宿清單（一間一列大字橫式卡） ---------- */
+/* ---------- 1b. 精選旅宿清單（主頁精簡呈現已選，五選一於懸浮視窗切換） ---------- */
 .stay-slot-block + .stay-slot-block {
-  margin-top: 48px;
+  margin-top: 32px;
+}
+
+.stay-slot-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
 }
 
 .stay-slot-title {
   font-family: var(--font-display);
   font-size: var(--text-title);
   color: var(--deep);
-  margin-bottom: 24px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
+}
+
+.stay-slot-count {
+  font-size: var(--text-sub);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.btn-as-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
 }
 
 .stay-list {
@@ -1556,6 +1584,153 @@ a {
     100% {
       transform: none;
     }
+  }
+}
+
+/* ---------- 懸浮選單視窗（原生 <dialog>） ---------- */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.spots-modal-bar {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.spots-wish-status {
+  font-size: var(--text-sub);
+  color: var(--ink-muted);
+  max-width: 40em;
+}
+
+.picker-dialog {
+  width: min(960px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(86dvh, 840px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgba(18, 49, 58, 0.24);
+  overflow: hidden;
+}
+
+.picker-dialog-wide {
+  width: min(1120px, calc(100vw - 32px));
+}
+
+.picker-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.picker-dialog::backdrop {
+  background: rgba(18, 49, 58, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+@media (max-width: 599px) {
+  .picker-dialog,
+  .picker-dialog-wide {
+    width: calc(100vw - 16px);
+    max-height: 88dvh;
+  }
+}
+
+.dialog-head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.dialog-title-wrap {
+  display: grid;
+  gap: 4px;
+}
+
+.dialog-title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  color: var(--deep);
+}
+
+.dialog-sub {
+  font-size: var(--text-sub);
+  color: var(--ink-muted);
+}
+
+.dialog-close {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-sub);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .dialog-close:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+.dialog-toolbar {
+  flex: none;
+  padding: 16px 24px 0;
+  background: var(--bg);
+}
+
+.dialog-toolbar .filter-pills {
+  margin-bottom: 0;
+}
+
+.dialog-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px;
+}
+
+@media (max-width: 599px) {
+  .dialog-head,
+  .dialog-body {
+    padding: 16px;
+  }
+  .dialog-toolbar {
+    padding: 12px 16px 0;
+  }
+}
+
+.spots-grid-modal {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 840px) {
+  .spots-grid-modal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
