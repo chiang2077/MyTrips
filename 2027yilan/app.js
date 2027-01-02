@@ -632,7 +632,17 @@
 
   function registerSW() {
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      var hadController = !!navigator.serviceWorker.controller;
+      var reloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (hadController && !reloading) {
+          reloading = true;
+          location.reload();
+        }
+      });
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        if (reg && reg.update) reg.update();
+      }).catch(function () {});
     }
   }
 
