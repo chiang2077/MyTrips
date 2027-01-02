@@ -1,8 +1,8 @@
 # 2027 北海岸 × 宜蘭三日遊：給老婆的 2 選 1 提案網頁
 
-- status：🟡 已合併正式版 alpha（PR #112）；iPhone 排版與旅行社文案重寫待審查（分支 `fix/2027yilan-layout-copy`）
+- status：🟡 已合併上線（PR #112～#115，全站已對齊 `web-style` 並完成 Claude 唯讀審查收斂），待真實 iPhone／iPad Safari 實看與隔日訂房定案
 - assignee：agy
-- branch：fix/2027yilan-layout-copy
+- branch：main（已合併 `fix/2027yilan-sw-network-first`）
 - 探路：不用，因為 `MyTrips` 已有 `2027vietnam`、`2027ishigaki` 成熟靜態架構、`trip-photos` 實景抓圖與 `長肜旅行社` 頁尾印章規格；本頁在此基礎上設計為「2 選 1 決策型」行程提案頁。
 
 ## 目標
