@@ -669,7 +669,7 @@ window.VIETNAM_DATA = (function () {
       stayLabel: '索菲特傳奇大都會 2 晚',
       photo: 'img/hanoi-metropole.webp',
       photoAlt: '河內百年傳奇索菲特大都會法式殖民白樓外觀',
-      highlight: '深度逛完一館博物館後入住百年白樓，體驗住客專屬防空洞導覽、西湖與絲綢街真實工藝選物及草本越式洗頭，午後班機從容返台。'
+      highlight: '深度逛完一館博物館後入住百年白樓，體驗住客專屬防空洞導覽、西湖與絲綢街真實工藝選物及草本越式洗頭，傍晚班機從容返台。'
     }
   ];
 
@@ -684,15 +684,15 @@ window.VIETNAM_DATA = (function () {
       note: '',
       photo: { src: 'img/tam-coc-river.webp', alt: '寧平三谷河道兩側的喀斯特石山', caption: '三谷河道' },
       routeNodes: [
-        { label: '內排機場 T2', sub: '10:30 抵・簡餐', leg: 'SUV 2.5h' },
-        { label: '寧平稻田旅宿', sub: '15:00 入住', leg: 'Grab 5–10m' },
+        { label: '內排機場 T2', sub: '09:30 抵・簡餐', leg: 'SUV 2.5h' },
+        { label: '寧平稻田旅宿', sub: '14:00 入住小歇', leg: 'Grab 5–10m' },
         { label: '太微廟步道', sub: '16:15 散步', leg: '步行 15m' },
         { label: '三谷街上晚餐', sub: '18:15 家常越菜', leg: '' }
       ],
       items: [
-        { time: '08:10–10:30', kind: 'indoor', art: 'plane', title: '星宇航空 JX715 直飛河內內排 T2', desc: '飛行約 3 小時 20 分，越南時間比台灣慢 1 小時。通關後領取行李並啟用 eSIM。', cost: '機票內含', address: 'Noi Bai International Airport T2' },
-        { time: '10:30–12:15', kind: 'dining', art: 'pho', title: '內排機場簡單午餐・整裝出發', desc: '於 T2 航廈享用熱騰騰越式河粉、法國麵包或咖啡簡餐，墊好胃再搭車最舒服。', cost: '餐飲自理', address: 'Noi Bai International Airport T2' },
-        { time: '12:15–15:00', kind: 'indoor', art: 'suv', isNbStay: true, photo: { src: 'img/tam-coc.webp', alt: '從高處俯瞰三谷：石灰岩山谷間的稻田與吳同河', caption: '寧平三谷的山谷稻田' }, title: '專屬 7 人座 SUV 前往寧平並辦理入住', desc: '車程約 130 km（2.5 至 3 小時），直達所選寧平住宿放行李小歇。', cost: '整車約 US$ 85 至 95', address: '__NB_ADDR__' },
+        { time: '07:30–09:30', kind: 'indoor', art: 'plane', title: '越南航空 VN579 直飛河內內排 T2', desc: '飛行約 3 小時，越南時間比台灣慢 1 小時。清晨出發，建議 05:30 前到桃園機場報到。通關後領取行李並啟用 eSIM。', cost: '機票內含', address: 'Noi Bai International Airport T2' },
+        { time: '09:30–11:15', kind: 'dining', art: 'pho', title: '內排機場簡單早午餐・整裝出發', desc: '於 T2 航廈享用熱騰騰越式河粉、法國麵包或咖啡簡餐，墊好胃再搭車最舒服。', cost: '餐飲自理', address: 'Noi Bai International Airport T2' },
+        { time: '11:15–14:00', kind: 'indoor', art: 'suv', isNbStay: true, photo: { src: 'img/tam-coc.webp', alt: '從高處俯瞰三谷：石灰岩山谷間的稻田與吳同河', caption: '寧平三谷的山谷稻田' }, title: '專屬 7 人座 SUV 前往寧平並辦理入住', desc: '車程約 130 km（2.5 至 3 小時），直達所選寧平住宿。入住後先在房裡休息約 2 小時，避開午後日曬。', cost: '整車約 US$ 85 至 95', address: '__NB_ADDR__' },
         { time: '16:15–17:30', kind: 'outdoor', art: 'rice', photo: { src: 'img/thai-vi.webp', alt: '寧平太微廟石造殿宇與鐘樓，後方是喀斯特山', caption: '太微廟・陳朝古廟' }, title: '午後輕鬆散步：太微廟田畔步道', desc: '搭短程 Grab 到三谷田邊，沿平坦安靜的鄉間小路漫步約 20 至 30 分鐘，兩側盡是蓮花池、喀斯特石峰與金黃稻田，順訪陳朝太微廟（Thái Vi Temple）。', cost: '免費參觀', address: 'Thai Vi Temple, Tam Coc, Ninh Binh' },
         { time: '18:15', kind: 'dining', art: 'pho', editorial: true, title: '晚餐推薦：三谷小館（Tam Coc Délices）', desc: '三谷街區的家常越南小館，可點烤肉米線、香茅辣椒羊肉與蔬菜春捲。約 21:30 打烊。', cost: '餐飲自理', address: 'Tam Coc Délices Restaurants, Ninh Hai, Nam Hoa Lu, Ninh Binh' }
       ]
@@ -846,14 +846,16 @@ window.VIETNAM_DATA = (function () {
       note: '易碎古越陶瓷、天然漆器與手工黑巧克力建議包裹妥當並隨身手提登機。',
       photo: { src: 'img/noi-bai-airport.webp', alt: '河內內排國際機場第二航廈登機門與現代玻璃帷幕外觀', caption: '河內內排國際機場從容返台' },
       routeNodes: [
-        { label: 'Metropole 早餐', sub: '09:00 睡到自然醒', leg: 'Grab 45m' },
-        { label: '內排國際機場 T2', sub: '12:45 寬裕報到', leg: '飛行 2h40m' },
-        { label: '桃園國際機場', sub: '19:20 溫暖返抵', leg: '' }
+        { label: 'Metropole 早餐', sub: '09:00 睡到自然醒', leg: '步行 5m' },
+        { label: '歌劇院周邊散步', sub: '12:00 退房寄行李', leg: 'Grab 45m' },
+        { label: '內排國際機場 T2', sub: '14:30 寬裕報到', leg: '飛行 2h50m' },
+        { label: '桃園國際機場', sub: '21:10 溫暖返抵', leg: '' }
       ],
       items: [
         { time: '09:00–11:30', kind: 'dining', art: 'suitcase', title: 'Metropole 睡到自然醒早餐與細心打包', desc: '告別早班機倉促，在傳奇白樓庭園慢享最後一頓豐盛早餐並從容整理行李。', cost: '住宿含早', address: 'Sofitel Legend Metropole Hanoi, 15 P. Ngo Quyen, Hoan Kiem, Hanoi' },
-        { time: '11:45–12:45', kind: 'indoor', art: 'suv', title: '搭 Grab 計程車赴內排國際機場 T2', desc: '車程僅約 45 分鐘，保留近 3 小時寬裕辦理登機與退稅。', cost: 'Grab 計程車約 350k 至 450k VND', address: 'Noi Bai International Airport T2' },
-        { time: '15:40–19:20', kind: 'indoor', art: 'plane', title: '星宇航空 JX716 溫暖返抵桃園', desc: '飛行約 2 小時 40 分，傍晚抵台回家時間剛剛好。', cost: '機票內含', address: '台灣桃園國際機場' }
+        { time: '12:00–13:30', kind: 'culture', art: 'gift', title: '退房寄放行李・歌劇院周邊最後散步', desc: '行李寄放飯店，到步行約 5 分鐘的 Trang Tien Plaza 吹冷氣、補買伴手禮，或在附近吃點輕食。想更悠閒就留在飯店庭園喝咖啡。', cost: '採買與餐飲自理', address: 'Trang Tien Plaza, 24 P. Hai Ba Trung, Hoan Kiem, Hanoi' },
+        { time: '13:45–14:30', kind: 'indoor', art: 'suv', title: '搭 Grab 計程車赴內排國際機場 T2', desc: '車程僅約 45 分鐘，保留近 3 小時寬裕辦理登機與退稅。', cost: 'Grab 計程車約 350k 至 450k VND', address: 'Noi Bai International Airport T2' },
+        { time: '17:20–21:10', kind: 'indoor', art: 'plane', title: '越南航空 VN578 溫暖返抵桃園', desc: '飛行約 2 小時 50 分，晚間抵台，建議先安排好回家的交通。', cost: '機票內含', address: '台灣桃園國際機場' }
       ]
     }
   ];
@@ -908,7 +910,7 @@ window.VIETNAM_DATA = (function () {
       startRel: -90,
       endRel: -60,
       items: [
-        { id: 'c1', text: '預訂星宇航空 JX715／JX716（首選週六去、隔週週日回，享早去午回節奏）' },
+        { id: 'c1', text: '預訂越南航空 VN579／VN578（週六 07:30 去、隔週週日 17:20 回），付款前到越航官網核對最新起降時間' },
         { id: 'c2', text: '預訂寧平稻田旅宿（2 晚）、下龍灣岸邊 4–5★ 飯店（2 晚）與河內 La Siesta／Metropole（各 2 晚）' },
         { id: 'c3', text: '向官方業務或認證代理預訂兩趟一日郵輪純登船名額（預設 Jade Sails 蘭哈灣＋La Muse 拜子龍灣，不含河內接駁）' },
         { id: 'c4', text: '訂船時再次核對登船碼頭（團洲國際碼頭 vs 下龍國際郵輪港）與報到集合時間' }
