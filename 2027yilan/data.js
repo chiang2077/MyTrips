@@ -42,7 +42,7 @@ window.YILAN_DATA = (function () {
       priceMin: 3500,
       priceMax: 5000,
       priceLabel: '3,500–5,000 元／晚',
-      priceNote: '平日雙人房・含 24 小時茶點吧',
+      priceNote: '平日雙人房，含 24 小時茶點吧',
       chips: ['海景窗浴缸', '24h 免費茶點', '鬧中取靜'],
       highlight: '座落基山街尾端的高質感設計旅宿，大片觀景窗直望基隆嶼與太平洋夜色，入夜後老街靜謐如畫。',
       view: '俯瞰九份山海與基隆嶼海景',
@@ -56,13 +56,13 @@ window.YILAN_DATA = (function () {
     },
     {
       id: 'twilight',
-      area: '金山・中角灣',
+      area: '金山 中角灣',
       name: '金山暮光民宿',
       rating: '4.6–4.8',
       priceMin: 4800,
       priceMax: 5200,
       priceLabel: '4,800–5,200 元／晚',
-      priceNote: '平日雙人房・自助入住',
+      priceNote: '平日雙人房，自助入住',
       chips: ['180° 落地海景', '全館僅 5 房', '臨北海岸咖啡'],
       highlight: '純白極簡的濱海旅宿，推門即是整面太平洋海平線，全自助無打擾空間，適合徹底放空聽浪。',
       view: '180 度正對太平洋與中角灣海岸',
@@ -76,7 +76,7 @@ window.YILAN_DATA = (function () {
     },
     {
       id: 'seaside',
-      area: '三芝・淺水灣',
+      area: '三芝 淺水灣',
       name: '三芝旅途中海邊民宿',
       rating: '4.6',
       priceMin: 2500,
@@ -96,13 +96,13 @@ window.YILAN_DATA = (function () {
     },
     {
       id: 'dapu',
-      area: '萬里・金山',
+      area: '萬里 金山',
       name: '大埔硫磺溫泉商旅',
       rating: '4.5',
       priceMin: 2600,
       priceMax: 3200,
       priceLabel: '2,600–3,200 元／晚',
-      priceNote: '平日雙人房・含 24 小時輕食吧',
+      priceNote: '平日雙人房，含 24 小時輕食吧',
       chips: ['房內白磺溫泉', '近龜吼漁港', '好停車'],
       highlight: '位於金山萬里交界，每房皆備獨立白磺溫泉池，客房寬敞潔淨，距龜吼漁港僅五分鐘車程。',
       view: '街景客房（無海景）',
@@ -119,7 +119,7 @@ window.YILAN_DATA = (function () {
   var YILAN_STAYS = [
     {
       id: 'yamagata',
-      area: '礁溪・車站旁',
+      area: '礁溪 車站旁',
       name: '山形閣',
       rating: '4.7–4.8',
       priceMin: 4800,
@@ -139,7 +139,7 @@ window.YILAN_DATA = (function () {
     },
     {
       id: 'gamalan',
-      area: '礁溪・鬧區',
+      area: '礁溪 鬧區',
       name: '葛瑪蘭之星飯店',
       rating: '4.6–4.7',
       priceMin: 4100,
@@ -159,7 +159,7 @@ window.YILAN_DATA = (function () {
     },
     {
       id: 'orient',
-      area: '礁溪・溫泉公園旁',
+      area: '礁溪 溫泉公園旁',
       name: '風華渡假酒店 礁溪館',
       rating: '4.6',
       priceMin: 4600,
@@ -179,7 +179,7 @@ window.YILAN_DATA = (function () {
     },
     {
       id: 'justsleep',
-      area: '礁溪・溫泉商圈',
+      area: '礁溪 溫泉商圈',
       name: '捷絲旅宜蘭礁溪館',
       rating: '4.5–4.6',
       priceMin: 3200,
@@ -199,7 +199,7 @@ window.YILAN_DATA = (function () {
     },
     {
       id: 'oahotel',
-      area: '頭城・烏石港',
+      area: '頭城 烏石港',
       name: '烏石港 OA Hotel',
       rating: '4.6',
       priceMin: 3400,
@@ -258,7 +258,7 @@ window.YILAN_DATA = (function () {
         },
         {
           time: '15:30',
-          name: '獅頭山眺望燭台雙嶼・旅宿入住',
+          name: '獅頭山眺望燭台雙嶼與旅宿入住',
           desc: '晴時散步金山獅頭山步道遠眺海上雙礁，隨後前往第一晚山海旅宿辦理入住、卸下行李。',
           mapQuery: '金山獅頭山公園 燭台雙嶼',
           photo: 'img/jinshan.webp',
@@ -277,7 +277,7 @@ window.YILAN_DATA = (function () {
       day: 2,
       date: '02.11',
       weekday: '週四',
-      title: '台 2 線東北角海岸・礁溪溫泉與猿燒',
+      title: '台 2 線東北角海岸、礁溪溫泉與猿燒',
       lead: '開工平日的濱海公路格外清朗。沿台 2 線經鼻頭角、三貂角一路南下蘭陽，午後抵頭城望龜山島喝茶，入夜饗宴猿燒日本料理並沉浸美人湯。',
       photo: 'img/bitou.webp',
       photoCaption: '瑞芳鼻頭角海岸稜線',
@@ -286,14 +286,14 @@ window.YILAN_DATA = (function () {
       stops: [
         {
           time: '10:30',
-          name: '從容退房・沿台 2 線啟程',
+          name: '從容退房，沿台 2 線啟程',
           desc: '享完晨間早餐後南行，可順停萬里「山海芳園」看礁岩早浪，或由水湳洞直入東北角海岸。',
           mapQuery: '山海芳園景觀咖啡廳',
           transit: '萬里／瑞芳 → 鼻頭角約 15–35 分'
         },
         {
           time: '12:30',
-          name: '鼻頭角・三貂角燈塔・頭城海景午茶',
+          name: '鼻頭角、三貂角燈塔與頭城海景午茶',
           desc: '行經東北角壯闊海岬與白色燈塔，午後於頭城「九號咖啡石城館」或「滿山望海」配龜山島海色小憩。',
           transit: '鼻頭角 → 頭城約 55 分',
           mapQuery: '三貂角燈塔',
@@ -303,9 +303,12 @@ window.YILAN_DATA = (function () {
         },
         {
           time: '15:30',
-          name: '宜蘭溫泉飯店入住・初嚐美人湯',
-          desc: '辦理入住稍作歇息，先在房內湯池或露天風呂洗去旅途微涼海風。',
-          transit: '頭城 → 礁溪約 15 分'
+          name: '蘭陽水岸順遊與礁溪溫泉飯店入住',
+          desc: '途經頭城烏石港與蘭陽博物館水岸稍作散步，隨後抵達溫泉飯店辦理入住，先在房內湯池或露天風呂洗去旅途微涼海風。',
+          transit: '頭城 → 礁溪約 15 分',
+          mapQuery: '蘭陽博物館',
+          photo: 'img/lanyang.webp',
+          photoCaption: '頭城蘭陽博物館水岸風光'
         },
         {
           time: '18:00',
@@ -321,7 +324,7 @@ window.YILAN_DATA = (function () {
       day: 3,
       date: '02.12',
       weekday: '週五',
-      title: '晨湯自然醒・蘭陽鮮魚餐桌賦歸',
+      title: '晨湯自然醒與蘭陽鮮魚餐桌賦歸',
       lead: '沒有鬧鐘的早晨，再泡一次熱湯、慢用早餐。退房後以礁溪口碑現流鮮魚定食為旅程收尾，午後輕鬆經雪山隧道返回台北。',
       photo: 'img/jiaoxi.webp',
       photoCaption: '礁溪溫泉鄉晨景',
@@ -339,13 +342,11 @@ window.YILAN_DATA = (function () {
           name: '午餐：礁溪里海咖啡鮮魚定食',
           desc: '嚴選宜蘭海域當季現流魚獲，提供現烤鮮魚、生魚片與季節漁夫鍋；亦可視心情改選光鮮生活美食館或富美海鮮火鍋。',
           mapQuery: '里海咖啡 宜蘭礁溪',
-          photo: 'img/lanyang.webp',
-          photoCaption: '頭城蘭陽博物館水岸風光',
           tag: '預約午餐'
         },
         {
           time: '13:45',
-          name: '伴手禮採買・經國道五號返台北',
+          name: '伴手禮採買，經國道五號返台北',
           desc: '順路帶上奶凍捲與三星蔥點心，趁週五下午離峰時段過雪隧返回市區。',
           transit: '礁溪 → 台北約 55–65 分'
         }
@@ -357,27 +358,27 @@ window.YILAN_DATA = (function () {
     {
       cat: 'cafe-north',
       catLabel: '北海岸咖啡',
-      area: '三芝・淺水灣',
+      area: '三芝 淺水灣',
       name: '我們在海邊',
       desc: '大片落地窗正對淺水灣，復古木質室內空間靜謐舒適，招牌重乳酪蛋糕與手沖咖啡備受喜愛。',
       parking: '淺水灣公有停車場步行 5 分',
-      note: '採預約制・接待 12 歲以上貴賓',
+      note: '採預約制，接待 12 歲以上貴賓',
       mapsUrl: mapsSearch('我們在海邊 三芝')
     },
     {
       cat: 'cafe-north',
       catLabel: '北海岸咖啡',
-      area: '石門・老梅',
+      area: '石門 老梅',
       name: '白日夢 Tea & Café',
       desc: '由老梅國小舊校舍改建，位處高地視野遼闊，課桌椅與大片海景交織出懷舊氛圍。',
       parking: '校舍腹地寬敞好停',
-      note: '免預約・室內觀海視野佳',
+      note: '免預約，室內觀海視野佳',
       mapsUrl: mapsSearch('白日夢 Tea & Café 石門')
     },
     {
       cat: 'cafe-north',
       catLabel: '北海岸咖啡',
-      area: '石門・草里',
+      area: '石門 草里',
       name: '拾浪咖啡',
       desc: '純白兩層獨棟海景咖啡館，一二樓皆設面海吧台窗位，採光通透舒朗。',
       parking: '門口車位或草里漁港步行 6 分',
@@ -387,7 +388,7 @@ window.YILAN_DATA = (function () {
     {
       cat: 'cafe-north',
       catLabel: '北海岸咖啡',
-      area: '金山・中角灣',
+      area: '金山 中角灣',
       name: '靠北過日子',
       desc: '中角灣旁醒目湛藍老屋，結合戶外選物與海景餐飲，推薦熱鐵鍋鬆餅與特調飲品。',
       parking: '中角灣公有停車場步行即達',
@@ -397,7 +398,7 @@ window.YILAN_DATA = (function () {
     {
       cat: 'cafe-north',
       catLabel: '北海岸咖啡',
-      area: '萬里・國聖埔',
+      area: '萬里 國聖埔',
       name: '山海芳園',
       desc: '舊軍營改造的秘境海岸咖啡，隔著寬幅玻璃欣賞浪花拍岸與海蝕礁岩。',
       parking: '附免費專屬停車場',
@@ -407,17 +408,17 @@ window.YILAN_DATA = (function () {
     {
       cat: 'cafe-yilan',
       catLabel: '宜蘭海景咖啡',
-      area: '頭城・外澳',
+      area: '頭城 外澳',
       name: '滿山望海',
       desc: '純白度假風二層海景咖啡館，落地窗與露台將龜山島與太平洋海色完整收藏。',
       parking: '外澳周邊停車空間',
-      note: '人氣高・建議事先線上預約',
+      note: '人氣高，建議事先線上預約',
       mapsUrl: mapsSearch('滿山望海 頭城')
     },
     {
       cat: 'cafe-yilan',
       catLabel: '宜蘭海景咖啡',
-      area: '頭城・石城',
+      area: '頭城 石城',
       name: '九號咖啡石城館',
       desc: '倚靠太平洋與鐵道秘境的懸崖咖啡館，二樓海景視野開闊迷人。',
       parking: '石城服務區停車場步行即達',
@@ -427,27 +428,27 @@ window.YILAN_DATA = (function () {
     {
       cat: 'lunch',
       catLabel: '宜蘭午餐',
-      area: '礁溪・玉龍路',
+      area: '礁溪 玉龍路',
       name: '里海咖啡',
       desc: '宜蘭高口碑現流鮮魚定食名店，供應當日漁獲烤魚、生魚片與季節漁夫鍋。',
       parking: '門口寬敞免費停車場',
-      note: '建議提前預約・近國道五號',
+      note: '建議提前預約，近國道五號',
       mapsUrl: mapsSearch('里海咖啡 礁溪')
     },
     {
       cat: 'lunch',
       catLabel: '宜蘭午餐',
-      area: '礁溪・交流道旁',
+      area: '礁溪 交流道旁',
       name: '光鮮生活美食館',
       desc: '以個人精緻海鮮套餐呈現宜蘭無菜單風味，環境舒適清幽。',
       parking: '門口大型免費停車場',
-      note: '近交流道・返程順路',
+      note: '近交流道，返程順路',
       mapsUrl: mapsSearch('光鮮生活美食館 礁溪')
     },
     {
       cat: 'lunch',
       catLabel: '宜蘭午餐',
-      area: '頭城・烏石港',
+      area: '頭城 烏石港',
       name: 'OA Pizza（OA Hotel 2 樓）',
       desc: '海景第一排手工現烤披薩，融合在地海鮮與義式輕食，伴隨龜山島海景用餐。',
       parking: '附設大型免費停車場',

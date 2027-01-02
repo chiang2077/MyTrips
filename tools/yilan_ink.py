@@ -279,7 +279,11 @@ def main():
         im_sq.resize((px, px), Image.LANCZOS).quantize(200, dither=Image.Dither.NONE).save(
             out / f'icon-{px}.png', optimize=True
         )
-    print('Generated icon-180.png, icon-192.png, icon-512.png')
+    # 另存獨立檔名供 iOS apple-touch-icon 使用，避開 Safari 對舊檔名的系統層快取
+    im_sq.resize((180, 180), Image.LANCZOS).quantize(200, dither=Image.Dither.NONE).save(
+        out / 'apple-touch-icon.png', optimize=True
+    )
+    print('Generated apple-touch-icon.png, icon-180.png, icon-192.png, icon-512.png')
 
     # 2. 橫幅社群分享縮圖（1200×630）
     g_og = Ink(300, 158, 5, 19)

@@ -1,8 +1,8 @@
 # 2027 北海岸 × 宜蘭三日遊：給老婆的 2 選 1 提案網頁
 
-- status：🟡 已合併正式版 alpha（PR #112）；iPhone 排版與旅行社文案重寫待審查（分支 `fix/2027yilan-layout-copy`）
+- status：🟡 已合併上線（PR #112～#115，全站已對齊 `web-style` 並完成 Claude 唯讀審查收斂），待真實 iPhone／iPad Safari 實看與隔日訂房定案
 - assignee：agy
-- branch：fix/2027yilan-layout-copy
+- branch：main（已合併 `fix/2027yilan-sw-network-first`）
 - 探路：不用，因為 `MyTrips` 已有 `2027vietnam`、`2027ishigaki` 成熟靜態架構、`trip-photos` 實景抓圖與 `長肜旅行社` 頁尾印章規格；本頁在此基礎上設計為「2 選 1 決策型」行程提案頁。
 
 ## 目標
@@ -77,3 +77,12 @@
 
 
 
+## 全站 `web-style` 規範對齊大改版與離線快取修正（2027-01-02，分支 `fix/2027yilan-sw-network-first`）
+
+- 探路：不用，因為已有明確的 `collab/skills/web-style` 規範（`SKILL.md`、`details.md`、`base.css`）與使用者 iPad 實機截圖判準，直接將全站 7 大區塊平行對齊。
+- 改版重點：
+  1. **五級字階對齊「看的頁面（.look）」**：正文統一升至 `17px`（行距 1.7、不縮字距），次要說明與連結升至 `15px`（版權授權 `14px`），徹底消除滿頁 `13px` 細字。
+  2. **斷點統一為 `600 / 840 / 1200`**：`< 840px`（手機與 iPad 直式）全站維持寬敞單欄，解決 iPad 直式過早雙欄擠壓折行問題。
+  3. **旅宿十選改為「一間一列大字橫式卡」**：移除灰底價格內框（卡包卡）、重複小標籤與 `01–05` 編號；寬螢幕左文（店名、17px 介紹、`景觀／泡湯／留意` 對齊定義表）右價（固定兩行價格＋48px 主動作鈕＋單行外連），解決折行高低不齊與第五間落單。
+  4. **全站平行清理與對齊**：餐廳卡以 CSS `subgrid` 鎖齊四層水平線；逐日行程照片圖說移至圖外下方；預約清單改為底線列表配 `24px` 勾選框與 `16px` 輸入框；移除眉標小點、右下浮動 `↑` 鈕、全站 `·／・` 串字與約 700 行廢棄舊樣式。
+  5. **離線快取與主畫面圖示**：`sw.js` 改為網頁與樣式網路優先＋安裝 `cache: 'reload'`；`app.js` 註冊加 `updateViaCache: 'none'`、`reg.update()` 與新版自動重整；另存獨立 `assets/apple-touch-icon.png` 避開 iOS Safari 舊檔名快取。
