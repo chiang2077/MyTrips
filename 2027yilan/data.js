@@ -303,9 +303,12 @@ window.YILAN_DATA = (function () {
         },
         {
           time: '15:30',
-          name: '宜蘭溫泉飯店入住，初嚐美人湯',
-          desc: '辦理入住稍作歇息，先在房內湯池或露天風呂洗去旅途微涼海風。',
-          transit: '頭城 → 礁溪約 15 分'
+          name: '蘭陽水岸順遊與礁溪溫泉飯店入住',
+          desc: '途經頭城烏石港與蘭陽博物館水岸稍作散步，隨後抵達溫泉飯店辦理入住，先在房內湯池或露天風呂洗去旅途微涼海風。',
+          transit: '頭城 → 礁溪約 15 分',
+          mapQuery: '蘭陽博物館',
+          photo: 'img/lanyang.webp',
+          photoCaption: '頭城蘭陽博物館水岸風光'
         },
         {
           time: '18:00',
@@ -339,8 +342,6 @@ window.YILAN_DATA = (function () {
           name: '午餐：礁溪里海咖啡鮮魚定食',
           desc: '嚴選宜蘭海域當季現流魚獲，提供現烤鮮魚、生魚片與季節漁夫鍋；亦可視心情改選光鮮生活美食館或富美海鮮火鍋。',
           mapQuery: '里海咖啡 宜蘭礁溪',
-          photo: 'img/lanyang.webp',
-          photoCaption: '頭城蘭陽博物館水岸風光',
           tag: '預約午餐'
         },
         {

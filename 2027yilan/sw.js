@@ -1,7 +1,7 @@
 // 2027 北海岸 × 宜蘭三日慢旅：離線瀏覽
 // 改版後跑一次 py -3 tools/build_sw.py 2027yilan
 const PREFIX = 'mytrips-2027yilan-';
-const CACHE = PREFIX + '79ef099a72ed';
+const CACHE = PREFIX + 'abc0e4e732d1';
 const PHOTO_CACHE = PREFIX + 'photo-da07176355de';
 const CDN_CACHE = PREFIX + 'cdn';
 const CDN = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com)\//;
@@ -36,7 +36,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     Promise.all([
       caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))),
-      caches.open(PHOTO_CACHE).then((c) => c.addAll(PHOTOS)),
+      caches.open(PHOTO_CACHE).then((c) => c.addAll(PHOTOS.map((f) => new Request(f, { cache: 'reload' })))),
     ]).then(() => self.skipWaiting())
   );
 });
@@ -65,8 +65,8 @@ self.addEventListener('fetch', (event) => {
   if (CDN.test(req.url)) {
     event.respondWith(
       caches.open(CDN_CACHE).then((cache) =>
-        cache.match(req).then((hit) => hit || fetch(req).then((res) => {
-          if (res.ok) cache.put(req, res.clone());
+        cache.match(req.url).then((hit) => hit || fetch(req.url, { mode: 'cors', credentials: 'omit' }).then((res) => {
+          if (res.ok || res.type === 'opaque') cache.put(req.url, res.clone());
           return res;
         }))
       )
