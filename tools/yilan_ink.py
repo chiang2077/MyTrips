@@ -3,12 +3,12 @@
 """2027 北海岸 × 宜蘭三日慢旅｜水墨縮圖與社群分享圖
 
 調用 tools/vietnam_ink/ 的寫意水墨引擎（ink.py、xieyi.py、vistas.py），
-以「北台灣海岸風情」為題：北海岸斷裂岩岸岬角、海中雙岩礁、遠方龜山島山影，
-配上一輪太平洋朱紅朝陽與水波倒影。
+以「太平洋海青 × 暖金朝陽 × 龜山島」為主軸，與越南頁（米白紙底＋黑崖＋朱紅帆）
+明確區隔，色彩呼應網頁本身的海霧青與暖湯琥珀。
 
 輸出：
   - 2027yilan/assets/icon-180.png / icon-192.png / icon-512.png（方圖主畫面／頁首圖示）
-  - 2027yilan/assets/share-card.png（1200×630 橫幅分享縮圖，供 LINE / Open Graph 使用）
+  - 2027yilan/assets/share-card.png / share-card.webp（1200×630 橫幅分享縮圖，供 LINE / Open Graph 使用）
 """
 import sys
 from pathlib import Path
@@ -19,13 +19,19 @@ sys.path.insert(0, str(ROOT / 'tools' / 'vietnam_ink'))
 import numpy as np
 from PIL import Image
 from xieyi import (
-    Ink, PAPER, SHADE, VERMILION, LEAF,
-    crag, cliff, far_hill, rocks, moss, wet, brush, line, ell,
+    Ink, PAPER, SHADE, VERMILION, LEAF, INDIGO, AZURE, JADE, GAMBOGE, OCHRE,
+    crag, cliff, far_hill, hill, rocks, moss, wet, brush, line, ell, lift,
 )
 from vistas import strokes
 
 SEA_DEEP = (68, 118, 132)
 SEA_MIST = (108, 156, 166)
+ICON_SEA_DEEP = (22, 68, 84)
+ICON_SEA_TEAL = (34, 106, 122)
+SKY_COOL = (132, 178, 192)
+SKY_WARM = (232, 186, 126)
+SUN_GOLD = (224, 142, 42)
+SUN_GLOW = (242, 188, 86)
 SUN_RED = (198, 58, 38)
 
 
@@ -34,7 +40,7 @@ def _rgb(g):
 
 
 def _sun_and_glow(g, cx, cy, r, sea_y):
-    """太平洋一輪朱紅朝陽與海面碎光倒影。"""
+    """太平洋一輪朱紅朝陽與海面碎光倒影（供橫幅 share-card 使用）。"""
     g.knock(ell(cx, cy, r * 1.05, r * 1.05), amt=.4)
     wet(g, ell(cx, cy, r, r), SUN_RED, .88, .18)
     # 中心微亮、邊緣微染
@@ -58,138 +64,207 @@ def _sun_and_glow(g, cx, cy, r, sea_y):
 
 
 def paint_square_icon(g):
-    """方圖（160×160）：右側北海岸岬角巨岩、左側遠望龜山島、一輪朱紅朝陽與青墨海浪。"""
+    """方圖主畫面圖示（160×160）：
+    與越南頁（米白紙底＋右側黑崖＋朱紅帆）徹底區隔——
+    採「青藍太平洋 × 暖金晨光 × 置中龜山島 × 白浪溫泉霧」水平全景構圖。
+    """
     W = g.w
-    sea_y = 112
+    sea_y = 92
+    yy = g.yy / g.k
 
-    # 遠景：太平洋淡青海面底色（由岸線向下暈開）
-    sea_mask = g.mask(f'M-4 {sea_y}H{W + 4}V{W + 4}H-4Z', 1.2)
-    wet(g, sea_mask, SEA_MIST, .18, 0, edge=0)
+    # 1. 上半天光：由天頂淡海青漸層暈入海平線暖金晨霧（非純白底）
+    sky_top = np.clip((58 - yy) / 58, 0, 1) ** 1.15
+    wet(g, sky_top, SKY_COOL, .46, 0, edge=0, var=.55)
+    sky_dawn = np.clip(1 - np.abs(yy - 78) / 40, 0, 1) ** 1.25 * (yy <= sea_y + 4)
+    wet(g, sky_dawn, SKY_WARM, .48, 0, edge=0, var=.50)
 
-    # 左側遠山：龜山島經典「龜首高、龜背緩」輪廓
-    guishan = crag([
-        (12, sea_y + 2),
-        (20, 102),
-        (30, 91),
-        (42, 87),
-        (54, 93),
-        (64, 99),
-        (74, 94),
-        (82, 103),
-        (88, sea_y + 2),
-    ], .07, 11, 4)
-    far_hill(g, guishan, sea_y + 2, 24, (78, 108, 116), .46, .75)
+    # 2. 暖湯琥珀朝陽（置於龜山島龜背右上方，呼應網頁 --gold 與礁溪暖湯色調）
+    sx, sy, sr = 108, 42, 18.5
+    # 柔和光暈
+    glow_m = g.blur(g.mask(ell(sx, sy, sr * 1.65, sr * 1.65), 1.4), 7 * g.k)
+    wet(g, glow_m, SUN_GLOW, .38, 0, edge=0, var=.35)
+    # 實心金陽
+    g.knock(ell(sx, sy, sr * 1.03, sr * 1.03), amt=.45)
+    wet(g, ell(sx, sy, sr, sr), SUN_GOLD, .96, .16, edge=.24)
+    wet(g, ell(sx - sr * .16, sy - sr * .16, sr * .58, sr * .58), SUN_GLOW, .50, .25, edge=0)
 
-    # 太平洋朱紅朝陽（視覺焦點一點紅）
-    _sun_and_glow(g, 48, 52, 14.5, sea_y)
-
-    # 右側近景：北海岸／東北角斷裂岩岸岬角（潑墨垂紋＋崖上小叢）
-    edge = crag([
-        (114, -8),
-        (109, 16),
-        (98, 28),
-        (102, 50),
-        (88, 66),
-        (94, 88),
-        (92, 112),
-        (100, 126),
-    ], .11, 17)
-    cliff(
-        g, edge, 130, 5, 1.05, 24,
-        [(W + 10, 132), (W + 10, -8)],
-        [
-            ('M126 -8 L118 36 106 72', (6, 10, 3), .48),
-            ('M146 -8 L138 56 128 106', (8, 14, 4), .42),
-        ],
+    # 3. 置中主角：龜山島經典「緩長龜尾＋圓聳龜甲＋低鞍＋昂首龜頭」剪影
+    guishan_top = crag([
+        (10, sea_y + 1),
+        (22, 87),
+        (36, 80),
+        (52, 65),
+        (66, 56),
+        (80, 62),
+        (94, 76),
+        (105, 77),
+        (116, 66),
+        (127, 68),
+        (134, 78),
+        (140, sea_y + 1),
+    ], .045, 29, 3)
+    guishan_base = [(10, sea_y + 2), (76, sea_y + 3), (140, sea_y + 2)]
+    hill(
+        g, guishan_top, guishan_base,
+        near=0.92,
+        green=(44, 110, 108),
+        blue=(24, 66, 88),
+        n=140,
+        foot=.24,
     )
-    moss(g, 98, 28, 8, 74)
-    moss(g, 89, 65, 5, 92)
+    # 島身左側受陰面再壓一層濃青墨，強化 60px 縮圖辨識度
+    island_poly = list(guishan_top) + list(guishan_base)[::-1]
+    island_m = g.mask(island_poly, .6)
+    wet(g, island_m * np.clip((92 - g.xx / g.k) / 72, 0, 1), (18, 52, 70), .42, .4, edge=0)
 
-    # 青墨海浪與礁岸水紋
+    # 4. 下半太平洋：飽滿層次海霧青 → 深海墨青（佔據下方 43%，在小圖示上視覺鮮明）
+    sea_mask = g.mask(f'M-4 {sea_y}H{W + 4}V{W + 4}H-4Z', .8)
+    wet(g, sea_mask, ICON_SEA_TEAL, .78, 0, edge=0, var=.65)
+    deep_grad = np.clip((yy - (sea_y + 8)) / (W - sea_y), 0, 1) ** 0.85 * sea_mask
+    wet(g, deep_grad, ICON_SEA_DEEP, .92, 0, edge=0, var=.60)
+
+    # 5. 海面暖金日影（先輕提白再疊琥珀金，呈碎波倒影而非硬線）
+    for dy, half_w, thick, amt in (
+        (9, 21, 3.2, .85),
+        (17, 16, 2.7, .74),
+        (26, 11, 2.2, .60),
+        (35, 6.5, 1.8, .44),
+    ):
+        y = sea_y + dy
+        d_ref = f'M{sx - half_w:.1f} {y:.1f}q{half_w:.1f} 1.3 {half_w * 2:.1f} 0'
+        lift(g, d_ref, thick * 1.15, amt=min(0.88, amt * .95))
+        brush(g, d_ref, (thick * .35, thick * 1.05, thick * .35), SUN_GOLD, amt, .42, .25)
+
+    # 6. 寫意白浪與海青湧紋（錯落收尖的浪頭，避免三條等寬橫條）
+    foams = (
+        ('M4 108 Q26 103 52 108', 2.0, .48),
+        ('M62 117 Q88 112 118 118', 2.1, .45),
+        ('M12 126 Q42 119 76 127', 2.5, .58),
+        ('M88 134 Q122 127 156 135', 2.7, .60),
+        ('M24 144 Q62 136 104 145', 2.8, .62),
+        ('M112 151 Q136 146 158 151', 2.2, .48),
+    )
+    for d, w, amt in foams:
+        lift(g, d, w, amt=amt)
     strokes(g, (
-        (10, 86, 122, 2.2, .24),
-        (64, 152, 128, 3.0, .28),
-        (18, 104, 140, 2.0, .18),
-        (78, 148, 148, 2.4, .16),
-    ), SEA_DEEP)
+        (6, 72, 114, 2.2, .32),
+        (78, 152, 122, 2.6, .34),
+        (10, 96, 134, 2.8, .38),
+        (64, 154, 146, 3.0, .36),
+        (18, 116, 154, 2.6, .32),
+    ), (12, 38, 48))
+
+    # 7. 海面輕霧帶：讓龜山島底座浮於薄嵐之上，兼有溫泉水氣意象
+    mist_band = np.clip(1 - np.abs(yy - (sea_y + 1)) / 6.5, 0, 1) ** 1.4
+    g.D = g.D * (1 - 0.36 * mist_band[..., None])
 
 
 def paint_share_card(g):
-    """橫幅分享縮圖（300×158 → 1200×630）：左遠龜山島、中北海岸雙岩礁、右東北角岬角與紅日海光。"""
+    """橫幅分享縮圖（300×158 → 1200×630）：
+    與新版主畫面圖示同一風格——天頂淡海青暈入暖金晨光、左中置龜山島、
+    右側暖金朝陽與北海岸金山「燭台雙嶼」、下方深邃太平洋海青與錯落白浪。
+    """
     W, H = g.w, g.h
-    sea_y = 104
+    sea_y = 94
+    yy = g.yy / g.k
 
-    # 天空極淡暖霧、海面青碧水色漸層
-    sea_mask = g.mask(f'M-6 {sea_y}H{W + 6}V{H + 6}H-6Z', 1.4)
-    wet(g, sea_mask, SEA_MIST, .22, 0, edge=0)
-    near_band = g.mask(f'M-6 {sea_y + 18}H{W + 6}V{H + 6}H-6Z', 2.0)
-    wet(g, near_band, SEA_DEEP, .14, 0, edge=0)
+    # 1. 上半天光：天頂淡海青漸層暈入海平線暖金晨霧
+    sky_top = np.clip((58 - yy) / 58, 0, 1) ** 1.15
+    wet(g, sky_top, SKY_COOL, .46, 0, edge=0, var=.52)
+    sky_dawn = np.clip(1 - np.abs(yy - 78) / 42, 0, 1) ** 1.25 * (yy <= sea_y + 4)
+    wet(g, sky_dawn, SKY_WARM, .48, 0, edge=0, var=.48)
 
-    # 遠景右後：淡墨遠岸山脈
+    # 2. 遠岸淡藍山影（右側遠方北海岸／東北角低緩海岸線，柔化地平線）
     far_ridge = crag([
-        (150, sea_y + 2), (172, 90), (196, 82), (222, 86), (244, 78), (270, 88), (304, sea_y + 2)
-    ], .08, 31, 4)
-    far_hill(g, far_ridge, sea_y + 2, 22, (104, 126, 130), .28, .8)
+        (210, sea_y + 1), (232, 84), (254, 78), (278, 82), (304, 75), (306, sea_y + 1),
+    ], .06, 37, 4)
+    far_hill(g, far_ridge, sea_y + 1, 18, (86, 124, 134), .32, .80)
 
-    # 左側主角一：龜山島漂浮海霧之上
-    guishan = crag([
-        (26, sea_y + 1),
-        (36, 94),
-        (50, 81),
-        (66, 75),
-        (82, 82),
-        (96, 90),
-        (110, 84),
-        (122, 95),
-        (132, sea_y + 1),
-    ], .07, 23, 4)
-    far_hill(g, guishan, sea_y + 1, 20, (66, 96, 106), .52, .72)
+    # 3. 暖湯琥珀朝陽（置於龜山島右上方黃金比例點）
+    sx, sy, sr = 194, 41, 17.5
+    glow_m = g.blur(g.mask(ell(sx, sy, sr * 1.75, sr * 1.75), 1.4), 7 * g.k)
+    wet(g, glow_m, SUN_GLOW, .38, 0, edge=0, var=.35)
+    g.knock(ell(sx, sy, sr * 1.03, sr * 1.03), amt=.45)
+    wet(g, ell(sx, sy, sr, sr), SUN_GOLD, .96, .16, edge=.24)
+    wet(g, ell(sx - sr * .16, sy - sr * .16, sr * .58, sr * .58), SUN_GLOW, .50, .25, edge=0)
 
-    # 一輪朱紅朝陽（落在龜山島右上方黃金比例點）
-    _sun_and_glow(g, 118, 46, 13.5, sea_y)
-
-    # 中景：北海岸金山「燭台雙嶼」意象小雙岩礁立於海中
-    rocks(g, [
-        (166, sea_y + 15, 11, 24, .88),
-        (180, sea_y + 17, 9.5, 20, .94),
-    ], .35)
-    # 雙礁腳下白色與青墨浪花線
-    brush(g, f'M154 {sea_y + 17}q19 2.2 38 0', (.5, 1.5, .5), SEA_DEEP, .52, .75, .4)
-
-    # 右側前景：東北角／北海岸斷裂岩岸岬角（氣勢壓住畫面右側）
-    edge = crag([
-        (252, -8),
-        (246, 18),
-        (234, 34),
-        (238, 56),
-        (224, 74),
-        (230, 96),
-        (222, 118),
-        (232, 136),
-    ], .12, 41)
-    cliff(
-        g, edge, 142, 6, 1.05, 26,
-        [(W + 10, 144), (W + 10, -8)],
-        [
-            ('M264 -8 L254 44 242 86', (6, 10, 3), .48),
-            ('M286 -8 L278 62 268 114', (8, 14, 4), .42),
-        ],
+    # 4. 左中主角：龜山島經典「緩長龜尾＋圓聳龜甲＋低鞍＋昂首龜頭」剪影
+    guishan_top = crag([
+        (34, sea_y + 1),
+        (48, 88),
+        (64, 80),
+        (82, 63),
+        (98, 54),
+        (114, 61),
+        (128, 76),
+        (140, 77),
+        (152, 66),
+        (164, 68),
+        (171, 78),
+        (178, sea_y + 1),
+    ], .045, 29, 3)
+    guishan_base = [(34, sea_y + 2), (106, sea_y + 3), (178, sea_y + 2)]
+    hill(
+        g, guishan_top, guishan_base,
+        near=0.92,
+        green=(44, 110, 108),
+        blue=(24, 66, 88),
+        n=170,
+        foot=.24,
     )
-    moss(g, 234, 34, 9, 78)
-    moss(g, 224, 74, 7, 86)
+    island_poly = list(guishan_top) + list(guishan_base)[::-1]
+    island_m = g.mask(island_poly, .6)
+    wet(g, island_m * np.clip((124 - g.xx / g.k) / 84, 0, 1), (18, 52, 70), .42, .4, edge=0)
 
-    # 左下角低礁與橫向太平洋海浪水紋（讓畫面重心沉穩、留白乾淨）
+    # 5. 下半太平洋：飽滿層次海霧青 → 深海墨青
+    sea_mask = g.mask(f'M-6 {sea_y}H{W + 6}V{H + 6}H-6Z', .8)
+    wet(g, sea_mask, ICON_SEA_TEAL, .78, 0, edge=0, var=.62)
+    deep_grad = np.clip((yy - (sea_y + 8)) / (H - sea_y), 0, 1) ** 0.85 * sea_mask
+    wet(g, deep_grad, ICON_SEA_DEEP, .92, 0, edge=0, var=.58)
+
+    # 6. 右側中景：北海岸金山「燭台雙嶼」雙岩礁立於海面
     rocks(g, [
-        (12, H + 4, 36, 22, .76),
-        (36, H + 6, 24, 15, .62),
-    ], .25)
+        (242, sea_y + 14, 11, 23, .90),
+        (257, sea_y + 16, 9.5, 19, .95),
+    ], .32)
+    # 雙礁腳下白色浪花提亮
+    lift(g, f'M228 {sea_y + 17}q21 2.2 44 0', 2.2, amt=.62)
+
+    # 7. 海面暖金日影（呼應朝陽的碎波金光）
+    for dy, half_w, thick, amt in (
+        (9, 24, 3.2, .85),
+        (17, 18, 2.7, .74),
+        (26, 13, 2.2, .60),
+        (35, 8, 1.8, .44),
+    ):
+        y = sea_y + dy
+        d_ref = f'M{sx - half_w:.1f} {y:.1f}q{half_w:.1f} 1.3 {half_w * 2:.1f} 0'
+        lift(g, d_ref, thick * 1.15, amt=min(0.88, amt * .95))
+        brush(g, d_ref, (thick * .35, thick * 1.05, thick * .35), SUN_GOLD, amt, .42, .25)
+
+    # 8. 寫意白浪與深青海紋（錯落收尖，營造開闊海平線節奏）
+    foams = (
+        ('M8 109 Q44 103 86 109', 2.1, .48),
+        ('M102 117 Q138 112 174 118', 2.2, .46),
+        ('M216 122 Q254 116 292 123', 2.2, .48),
+        ('M18 128 Q66 121 118 129', 2.6, .58),
+        ('M146 135 Q196 128 248 136', 2.7, .60),
+        ('M46 145 Q102 137 158 146', 2.8, .62),
+        ('M214 148 Q256 142 296 149', 2.4, .52),
+    )
+    for d, w, amt in foams:
+        lift(g, d, w, amt=amt)
     strokes(g, (
-        (22, 128, 114, 2.2, .22),
-        (134, 224, 120, 2.6, .26),
-        (48, 170, 130, 2.4, .22),
-        (178, 286, 136, 3.0, .28),
-        (68, 210, 144, 2.0, .16),
-    ), SEA_DEEP)
+        (10, 118, 115, 2.4, .32),
+        (132, 232, 124, 2.6, .34),
+        (24, 152, 136, 2.8, .38),
+        (168, 290, 142, 3.0, .36),
+        (56, 210, 151, 2.6, .32),
+    ), (12, 38, 48))
+
+    # 9. 海面輕霧帶：讓龜山島底座浮於晨嵐之上
+    mist_band = np.clip(1 - np.abs(yy - (sea_y + 1)) / 6.5, 0, 1) ** 1.4
+    g.D = g.D * (1 - 0.36 * mist_band[..., None])
 
 
 def main():
