@@ -966,9 +966,6 @@
     if (dayNum === 8 && m.dow === 1) {
       return { warn: true, text: '公休提醒：西湖永續品牌 Kilomet109 於週一公休，可調整順序或改訪其他工藝據點。' };
     }
-    if (dayNum === 9 && (m.dow === 1 || m.dow === 4 || m.dow === 6)) {
-      return { warn: true, text: '班機提醒：' + m.weekday + ' JX716 為 11:40 上午班機，改選週日或週三返台即享 15:40 午後班機。' };
-    }
     return { warn: false, text: baseNote || '' };
   }
 
@@ -1473,7 +1470,8 @@
     var nbStay = getNbStay();
     var hlStay = getHalongStay();
 
-    var flight = pick(10330, 13330);
+    /* 越航 VN579／VN578 每人來回含稅＋電子簽證約 830：低＝去程最便宜票種 12,105，高＝來回都買 Classic 票種 14,533（越航官網 2026-12-28 至 2027-01-02 查價） */
+    var flight = pick(12930, 15360);
     /* 雙人房 2 晚均攤每人 = pricePerNightTwd * 2 / 2 = pricePerNightTwd */
     var nbPerPerson = nbStay.pricePerNightTwd * mult;
     var hlHotelPerPerson = hlStay.pricePerNightTwd * mult;
